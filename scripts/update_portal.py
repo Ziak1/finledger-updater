@@ -2,8 +2,9 @@ import json
 import os
 import re
 from datetime import datetime, timezone
+from urllib.parse import quote
+from urllib.request import Request, urlopen
 import feedparser
-import httpx
 from google import genai
 from google.genai import types
 
@@ -28,13 +29,30 @@ Given a news/circular title, link, and summary snippet, return ONLY valid JSON w
 """
 
 
-def already_exists(client: httpx.Client, source_url: str) -> bool:
-    resp = client.get(
-        f"{SUPABASE_URL}/rest/v1/circulars",
-        params={"select": "id", "source_url": f"eq.{source_url}", "limit": "1"},
+def supabase_request(method: str, path: str, payload: dict | None = None):
+    url = f"{SUPABASE_URL}{path}"
+    headers = {
+        "apikey": SUPABASE_SERVICE_KEY,
+        "Authorization": f"Bearer {SUPABASE_SERVICE_KEY}",
+        "Content-Type": "application/json",
+    }
+    if method == "POST":
+        headers["Prefer"] = "resolution=ignore-duplicates,return=minimal"
+
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    req = Request(url, data=data, headers=headers, method=method)
+    with urlopen(req, timeout=30) as resp:
+        raw = resp.read().decode("utf-8")
+        return json.loads(raw) if raw.strip() else None
+
+
+def already_exists(source_url: str) -> bool:
+    encoded_url = quote(source_url, safe="")
+    rows = supabase_request(
+        "GET",
+        f"/rest/v1/circulars?select=id&source_url=eq.{encoded_url}&limit=1",
     )
-    resp.raise_for_status()
-    return len(resp.json()) > 0
+    return bool(rows)
 
 
 def summarize_with_gemini(ai_client: genai.Client, title: str, link: str, summary_text: str) -> dict:
@@ -45,7 +63,6 @@ def summarize_with_gemini(ai_client: genai.Client, title: str, link: str, summar
         config=types.GenerateContentConfig(
             system_instruction=SYSTEM_PROMPT,
             response_mime_type="application/json",
-            temperature=0.2,
         ),
     )
     raw = (response.text or "").strip()
@@ -59,54 +76,46 @@ def summarize_with_gemini(ai_client: genai.Client, title: str, link: str, summar
     }
 
 
-def insert_circular(client: httpx.Client, row: dict) -> None:
-    resp = client.post(
-        f"{SUPABASE_URL}/rest/v1/circulars",
-        headers={"Prefer": "resolution=ignore-duplicates,return=minimal"},
-        json=row,
-    )
-    resp.raise_for_status()
-
-
 def main() -> None:
     ai_client = genai.Client(api_key=GEMINI_API_KEY)
-    headers = {
-        "apikey": SUPABASE_SERVICE_KEY,
-        "Authorization": f"Bearer {SUPABASE_SERVICE_KEY}",
-        "Content-Type": "application/json",
-    }
-
     inserted_count = 0
-    with httpx.Client(headers=headers, timeout=30.0) as db:
-        for feed in FEEDS:
-            parsed = feedparser.parse(feed["url"])
-            for entry in parsed.entries[:5]:
-                link = (entry.get("link") or "").strip()
-                title = (entry.get("title") or "").strip()
-                if not link or not title:
-                    continue
-                if already_exists(db, link):
-                    continue
 
-                snippet = re.sub(r"<[^>]+>", " ", entry.get("summary") or "")
-                snippet = re.sub(r"\s+", " ", snippet).strip()
+    for feed in FEEDS:
+        print(f"Fetching feed: {feed['regulator_or_outlet']}")
+        parsed = feedparser.parse(feed["url"])
+        if getattr(parsed, "bozo", 0) and not parsed.entries:
+            print(f"Warning: Could not parse feed cleanly: {getattr(parsed, 'bozo_exception', 'unknown error')}")
+            continue
 
-                ai_data = summarize_with_gemini(ai_client, title, link, snippet)
+        for entry in parsed.entries[:3]:
+            link = (entry.get("link") or "").strip()
+            title = (entry.get("title") or "").strip()
+            if not link or not title:
+                continue
 
-                row = {
-                    "source_type": feed["source_type"],
-                    "regulator_or_outlet": feed["regulator_or_outlet"],
-                    "title": title,
-                    "source_url": link,
-                    "published_at": datetime.now(timezone.utc).isoformat(),
-                    "ai_summary": ai_data["ai_summary"],
-                    "key_figures": ai_data["key_figures"],
-                    "exam_takeaway": ai_data["exam_takeaway"],
-                    "tags": ai_data["tags"],
-                    "is_published": False,
-                }
-                insert_circular(db, row)
-                inserted_count += 1
+            if already_exists(link):
+                print(f"Skipping existing item: {title[:60]}")
+                continue
+
+            snippet = re.sub(r"<[^>]+>", " ", entry.get("summary") or "")
+            snippet = re.sub(r"\s+", " ", snippet).strip()
+
+            ai_data = summarize_with_gemini(ai_client, title, link, snippet)
+            row = {
+                "source_type": feed["source_type"],
+                "regulator_or_outlet": feed["regulator_or_outlet"],
+                "title": title,
+                "source_url": link,
+                "published_at": datetime.now(timezone.utc).isoformat(),
+                "ai_summary": ai_data["ai_summary"],
+                "key_figures": ai_data["key_figures"],
+                "exam_takeaway": ai_data["exam_takeaway"],
+                "tags": ai_data["tags"],
+                "is_published": False,
+            }
+            supabase_request("POST", "/rest/v1/circulars", row)
+            inserted_count += 1
+            print(f"Inserted draft: {title[:60]}")
 
     print(f"Done. Inserted {inserted_count} new draft circular(s).")
 
