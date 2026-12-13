@@ -3,122 +3,940 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FinLedger India — Regulatory Intelligence</title>
+  <title>FinLedger India — Regulatory Intelligence, Bullion &amp; Treasury Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    body { font-family: Inter, Arial, sans-serif; background: #0b0f17; color: #f1f5f9; margin: 0; padding: 24px; }
-    .wrap { max-width: 1180px; margin: 0 auto; }
-    h1 { margin: 0 0 6px; font-size: 30px; color: #facc15; }
-    .sub { color: #94a3b8; margin-bottom: 20px; font-size: 14px; }
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; align-items: center; }
-    button, input { padding: 9px 14px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 14px; }
-    input { min-width: 240px; flex: 1; max-width: 360px; }
-    button { cursor: pointer; }
-    button.active { background: #facc15; color: #0f172a; font-weight: 700; border-color: #facc15; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-    .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
-    .meta { font-size: 12px; color: #94a3b8; }
-    .title { font-size: 17px; font-weight: 700; line-height: 1.35; }
-    ul { margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 14px; }
-    li { margin-bottom: 4px; }
-    .box { font-size: 13px; color: #e2e8f0; background: #1e293b; padding: 10px; border-radius: 8px; }
-    a { color: #facc15; text-decoration: none; font-weight: 600; font-size: 13px; margin-top: auto; }
-    a:hover { text-decoration: underline; }
+    :root {
+      --bg: #06080d;
+      --surface: #0d121c;
+      --surface-2: #121927;
+      --surface-hover: #172032;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(229, 184, 75, 0.36);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #e5b84b;
+      --gold-bright: #fcd34d;
+      --gold-soft: rgba(229, 184, 75, 0.12);
+      --emerald: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(229, 184, 75, 0.09), transparent 38%),
+        radial-gradient(circle at 88% 6%, rgba(56, 189, 248, 0.07), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(6, 8, 13, 0.86);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 15px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 13px; }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f6d57a, #b48218);
+      color: #06080d;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-family: 'Instrument Serif', serif;
+      font-size: 24px;
+      box-shadow: 0 8px 24px rgba(229, 184, 75, 0.28);
+    }
+
+    .brand-name {
+      font-family: 'Instrument Serif', serif;
+      font-size: 29px;
+      letter-spacing: 0.2px;
+      line-height: 1;
+    }
+
+    .brand-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      margin-top: 2px;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    .edition-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: #6ee7b7;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+    .hero { padding: 44px 0 28px; }
+
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(38px, 5.2vw, 62px);
+      font-weight: 400;
+      line-height: 1.06;
+      max-width: 860px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span { font-style: italic; color: var(--gold); }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 15.5px;
+    }
+
+    .markets-section {
+      margin-bottom: 30px;
+      background: linear-gradient(180deg, rgba(18, 25, 39, 0.9), rgba(13, 18, 28, 0.95));
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 24px;
+      letter-spacing: 0.2px;
+    }
+
+    .section-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+    }
+
+    .desk-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.4fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .desk-grid { grid-template-columns: 1fr; }
+    }
+
+    .desk-panel {
+      background: rgba(6, 8, 13, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .panel-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .metals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .metals-grid { grid-template-columns: 1fr; }
+    }
+
+    .ticker-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 13px;
+    }
+
+    .ticker-name {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .ticker-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 4px 0 2px;
+    }
+
+    .ticker-unit {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: #6ee7b7;
+    }
+
+    .tbill-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .tbill-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .yield-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      align-items: end;
+      height: 76px;
+      padding-top: 8px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-fill {
+      width: 100%;
+      max-width: 44px;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, var(--gold-bright), rgba(229, 184, 75, 0.25));
+      border: 1px solid var(--border-gold);
+      transition: height 0.3s ease;
+    }
+
+    .bar-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .desk-note {
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .edit-rates-btn {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .edit-rates-btn:hover { background: rgba(229, 184, 75, 0.2); }
+
+    .stats {
+      margin-bottom: 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .stat-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 26px;
+      font-weight: 600;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    .controls {
+      margin-bottom: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.22); }
+
+    .filter-btn.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--border-gold);
+      font-weight: 600;
+    }
+
+    .search-box { min-width: 280px; flex: 1; max-width: 390px; }
+
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .search-box input:focus { border-color: var(--border-gold); }
+
+    .grid {
+      padding-bottom: 72px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(365px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 460px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      background: var(--surface-hover);
+      border-color: var(--border-gold);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .badge-REGULATOR { background: rgba(229, 184, 75, 0.14); color: #fcd34d; }
+    .badge-GOVT { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; }
+    .badge-NEWS { background: rgba(167, 139, 250, 0.14); color: #c4b5fd; }
+
+    .date-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .card-title {
+      font-size: 17.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text);
+      margin-top: 12px;
+    }
+
+    .summary-list {
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 13.8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .figures-box {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+    }
+
+    .figures-box strong {
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .takeaway {
+      background: rgba(16, 185, 129, 0.07);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #d1fae5;
+    }
+
+    .takeaway strong {
+      color: #6ee7b7;
+      font-size: 10.5px;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .source-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .source-link:hover { text-decoration: underline; }
+
+    .state-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal {
+      background: var(--surface-2);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 22px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .modal h3 { font-family: 'Instrument Serif', serif; font-size: 24px; margin-bottom: 12px; }
+
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+
+    .modal label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+
+    .modal input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+    }
+
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>FinLedger India</h1>
-    <div class="sub" id="status">Loading circulars...</div>
-    <div class="controls">
-      <button class="filter active" data-type="ALL">All</button>
-      <button class="filter" data-type="REGULATOR">RBI &amp; SEBI</button>
-      <button class="filter" data-type="GOVT">PIB Finance</button>
-      <button class="filter" data-type="NEWS">Banking News</button>
-      <input id="search" type="text" placeholder="Search title, figures, or tags..." />
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">F</div>
+        <div>
+          <div class="brand-name">FinLedger India</div>
+          <div class="brand-tag">Institutional Regulatory &amp; Treasury Desk</div>
+        </div>
+      </div>
+      <div class="nav-right">
+        <span class="edition-badge">ENGLISH EDITION • INDIA</span>
+        <div class="live-pill">
+          <span class="pulse"></span>
+          <span id="sync-status">Connecting to FinchGrid...</span>
+        </div>
+      </div>
     </div>
-    <div class="grid" id="grid"></div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">RBI • SEBI • Ministry of Finance • Sovereign Yields &amp; Bullion</div>
+      <h1>Indian financial regulation &amp; markets, distilled into <span>executive briefs</span>.</h1>
+      <p>Automated English-language regulatory briefs (including translated PIB releases), key figures, compliance takeaways, bullion benchmarks, and the Indian Treasury yield curve.</p>
+    </section>
+
+    <section class="markets-section" aria-label="Bullion and Treasury Rates">
+      <div class="section-head">
+        <div class="section-title">Bullion &amp; Sovereign Treasury Tracker</div>
+        <div class="section-sub">Indicative Spot Metals &amp; Treasury Tenor Yields</div>
+      </div>
+
+      <div class="desk-grid">
+        <div class="desk-panel">
+          <div class="panel-label">
+            <span>Precious Metals (INR)</span>
+            <span>Benchmark Rates</span>
+          </div>
+          <div class="metals-grid">
+            <div class="ticker-tile">
+              <div class="ticker-name">Gold 24K (999)</div>
+              <div class="ticker-price" id="rate-gold24">₹78,450</div>
+              <div class="ticker-unit">per 10 grams</div>
+            </div>
+            <div class="ticker-tile">
+              <div class="ticker-name">Gold 22K (916)</div>
+              <div class="ticker-price" id="rate-gold22">₹71,910</div>
+              <div class="ticker-unit">per 10 grams</div>
+            </div>
+            <div class="ticker-tile">
+              <div class="ticker-name">Silver (999)</div>
+              <div class="ticker-price" id="rate-silver">₹94,200</div>
+              <div class="ticker-unit">per 1 kilogram</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="desk-panel">
+          <div class="panel-label">
+            <span>India Treasury &amp; Sovereign Yield Curve</span>
+            <span>Annualized Yield (%)</span>
+          </div>
+          <div class="tbill-grid">
+            <div class="ticker-tile">
+              <div class="ticker-name">91-Day T-Bill</div>
+              <div class="ticker-price" id="rate-tb91">6.44%</div>
+              <div class="ticker-unit">3M Sovereign</div>
+            </div>
+            <div class="ticker-tile">
+              <div class="ticker-name">182-Day T-Bill</div>
+              <div class="ticker-price" id="rate-tb182">6.56%</div>
+              <div class="ticker-unit">6M Sovereign</div>
+            </div>
+            <div class="ticker-tile">
+              <div class="ticker-name">364-Day T-Bill</div>
+              <div class="ticker-price" id="rate-tb364">6.59%</div>
+              <div class="ticker-unit">1Y Sovereign</div>
+            </div>
+            <div class="ticker-tile">
+              <div class="ticker-name">10-Yr G-Sec</div>
+              <div class="ticker-price" id="rate-gsec10">6.78%</div>
+              <div class="ticker-unit">Benchmark Bond</div>
+            </div>
+          </div>
+          <div class="yield-bars" id="yield-bars">
+            <div class="bar-col"><div class="bar-fill" id="bar-91" style="height: 68%;"></div><span class="bar-tag">91D</span></div>
+            <div class="bar-col"><div class="bar-fill" id="bar-182" style="height: 76%;"></div><span class="bar-tag">182D</span></div>
+            <div class="bar-col"><div class="bar-fill" id="bar-364" style="height: 80%;"></div><span class="bar-tag">364D</span></div>
+            <div class="bar-col"><div class="bar-fill" id="bar-10y" style="height: 92%;"></div><span class="bar-tag">10Y G-Sec</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="desk-note">
+        <span>Use "Update Desk Rates" anytime to post fresh bullion or T-bill auction cut-off figures.</span>
+        <button class="edit-rates-btn" id="open-rate-modal">Update Desk Rates</button>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Published Briefs</div>
+        <div class="stat-value" id="stat-total">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">RBI &amp; SEBI Circulars</div>
+        <div class="stat-value" id="stat-reg">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Ministry &amp; PIB Releases</div>
+        <div class="stat-value" id="stat-govt">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Banking Sector Desk</div>
+        <div class="stat-value" id="stat-news">—</div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="ALL">All Briefs</button>
+        <button class="filter-btn" data-filter="REGULATOR">RBI &amp; SEBI</button>
+        <button class="filter-btn" data-filter="GOVT">PIB Finance</button>
+        <button class="filter-btn" data-filter="NEWS">Banking News</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search circulars, rates, tags, or regulators..." />
+      </div>
+    </section>
+
+    <section class="grid" id="cards-grid">
+      <div class="state-msg">Loading regulatory briefs from FinchGrid...</div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="rate-modal">
+    <div class="modal">
+      <h3>Update Bullion &amp; Treasury Rates</h3>
+      <div class="modal-grid">
+        <label>Gold 24K (₹/10g)<input id="in-gold24" type="text" value="₹78,450" /></label>
+        <label>Gold 22K (₹/10g)<input id="in-gold22" type="text" value="₹71,910" /></label>
+        <label>Silver (₹/kg)<input id="in-silver" type="text" value="₹94,200" /></label>
+        <label>91-Day T-Bill (%)<input id="in-tb91" type="text" value="6.44%" /></label>
+        <label>182-Day T-Bill (%)<input id="in-tb182" type="text" value="6.56%" /></label>
+        <label>364-Day T-Bill (%)<input id="in-tb364" type="text" value="6.59%" /></label>
+        <label>10-Yr G-Sec (%)<input id="in-gsec10" type="text" value="6.78%" /></label>
+      </div>
+      <div class="modal-actions">
+        <button class="filter-btn" id="close-rate-modal">Cancel</button>
+        <button class="edit-rates-btn" id="save-rate-modal">Save to Desk</button>
+      </div>
+    </div>
   </div>
+
+  <footer>
+    FinLedger India • Automated Regulatory, Bullion &amp; Treasury Intelligence Portal • English Edition
+  </footer>
 
   <script>
     const SUPABASE_URL = "https://flbzoycmfrmzeuhiucje.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_sRqGXkI_xbTy-mxmOvq9jw_xj0mio8O";
 
-    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
       global: { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } }
     });
 
-    let rows = [];
-    let activeType = "ALL";
-    let queryText = "";
+    let allCirculars = [];
+    let currentFilter = "ALL";
+    let searchQuery = "";
 
-    function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function render() {
-      const grid = document.getElementById("grid");
-      const q = queryText.trim().toLowerCase();
-      const filtered = rows.filter(r => {
-        const typeOk = activeType === "ALL" || r.source_type === activeType;
-        const textOk = !q || JSON.stringify(r).toLowerCase().includes(q);
-        return typeOk && textOk;
+    function formatDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function updateStats(items) {
+      document.getElementById("stat-total").textContent = items.length;
+      document.getElementById("stat-reg").textContent = items.filter(x => x.source_type === "REGULATOR").length;
+      document.getElementById("stat-govt").textContent = items.filter(x => x.source_type === "GOVT").length;
+      document.getElementById("stat-news").textContent = items.filter(x => x.source_type === "NEWS").length;
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cards-grid");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = allCirculars.filter(item => {
+        const matchesType = currentFilter === "ALL" || item.source_type === currentFilter;
+        if (!matchesType) return false;
+        if (!q) return true;
+        const hay = [
+          item.title,
+          item.regulator_or_outlet,
+          item.key_figures,
+          item.exam_takeaway,
+          ...(Array.isArray(item.ai_summary) ? item.ai_summary : []),
+          ...(Array.isArray(item.tags) ? item.tags : [])
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
       });
+
       if (!filtered.length) {
-        grid.innerHTML = `<div class="card">No matching circulars found.</div>`;
+        grid.innerHTML = `<div class="state-msg">No matching briefs found for this filter.</div>`;
         return;
       }
-      grid.innerHTML = filtered.map(r => {
-        const bullets = Array.isArray(r.ai_summary) && r.ai_summary.length
-          ? `<ul>${r.ai_summary.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`
+
+      grid.innerHTML = filtered.map(item => {
+        const bullets = Array.isArray(item.ai_summary) && item.ai_summary.length
+          ? `<ul class="summary-list">${item.ai_summary.map(b => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
           : "";
-        const figs = r.key_figures ? `<div class="box"><strong>Key Figures:</strong> ${esc(r.key_figures)}</div>` : "";
-        const take = r.exam_takeaway ? `<div class="box"><strong>Takeaway:</strong> ${esc(r.exam_takeaway)}</div>` : "";
+
+        const figures = item.key_figures && item.key_figures !== "None mentioned"
+          ? `<div class="figures-box"><strong>Key Figures &amp; Limits</strong>${escapeHtml(item.key_figures)}</div>`
+          : "";
+
+        const takeaway = item.exam_takeaway
+          ? `<div class="takeaway"><strong>Compliance &amp; Exam Takeaway</strong>${escapeHtml(item.exam_takeaway)}</div>`
+          : "";
+
+        const tags = Array.isArray(item.tags)
+          ? item.tags.map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join("")
+          : "";
+
         return `
           <article class="card">
-            <div class="meta">${esc(r.regulator_or_outlet || r.source_type || "")}</div>
-            <div class="title">${esc(r.title)}</div>
+            <div>
+              <div class="card-meta">
+                <span class="badge badge-${escapeHtml(item.source_type)}">${escapeHtml(item.regulator_or_outlet)}</span>
+                <span class="date-text">${formatDate(item.published_at)}</span>
+              </div>
+              <h2 class="card-title">${escapeHtml(item.title)}</h2>
+            </div>
+
             ${bullets}
-            ${figs}
-            ${take}
-            <a href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer">Open Source ↗</a>
+            ${figures}
+            ${takeaway}
+
+            <div class="card-footer">
+              <div class="tags">${tags}</div>
+              <a class="source-link" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener noreferrer">
+                Official Source ↗
+              </a>
+            </div>
           </article>
         `;
       }).join("");
     }
 
-    async function loadData() {
-      const status = document.getElementById("status");
-      const { data, error } = await client
+    async function loadCirculars() {
+      const statusEl = document.getElementById("sync-status");
+      const grid = document.getElementById("cards-grid");
+
+      const { data, error } = await db
         .from("circulars")
         .select("*")
         .order("published_at", { ascending: false })
-        .limit(60);
+        .limit(80);
 
       if (error) {
-        status.textContent = "Error loading data: " + error.message;
+        statusEl.textContent = "Feed Error";
+        grid.innerHTML = `<div class="state-msg">Could not load briefs: ${escapeHtml(error.message)}</div>`;
         return;
       }
-      rows = data || [];
-      status.textContent = `Showing ${rows.length} circulars from FinchGrid`;
-      render();
+
+      allCirculars = data || [];
+      statusEl.textContent = `Live • ${allCirculars.length} Briefs`;
+      updateStats(allCirculars);
+      renderCards();
     }
 
-    document.querySelectorAll(".filter").forEach(btn => {
+    function applyRates(r) {
+      document.getElementById("rate-gold24").textContent = r.gold24;
+      document.getElementById("rate-gold22").textContent = r.gold22;
+      document.getElementById("rate-silver").textContent = r.silver;
+      document.getElementById("rate-tb91").textContent = r.tb91;
+      document.getElementById("rate-tb182").textContent = r.tb182;
+      document.getElementById("rate-tb364").textContent = r.tb364;
+      document.getElementById("rate-gsec10").textContent = r.gsec10;
+
+      const scale = val => {
+        const num = parseFloat(String(val).replace(/[^0-9.]/g, "")) || 6.5;
+        return Math.max(25, Math.min(100, Math.round((num - 5.0) * 42))) + "%";
+      };
+      document.getElementById("bar-91").style.height = scale(r.tb91);
+      document.getElementById("bar-182").style.height = scale(r.tb182);
+      document.getElementById("bar-364").style.height = scale(r.tb364);
+      document.getElementById("bar-10y").style.height = scale(r.gsec10);
+    }
+
+    const savedRates = JSON.parse(localStorage.getItem("finledger_rates") || "null");
+    if (savedRates) applyRates(savedRates);
+
+    const modal = document.getElementById("rate-modal");
+    document.getElementById("open-rate-modal").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("close-rate-modal").addEventListener("click", () => modal.classList.remove("open"));
+    document.getElementById("save-rate-modal").addEventListener("click", () => {
+      const updated = {
+        gold24: document.getElementById("in-gold24").value,
+        gold22: document.getElementById("in-gold22").value,
+        silver: document.getElementById("in-silver").value,
+        tb91: document.getElementById("in-tb91").value,
+        tb182: document.getElementById("in-tb182").value,
+        tb364: document.getElementById("in-tb364").value,
+        gsec10: document.getElementById("in-gsec10").value
+      };
+      localStorage.setItem("finledger_rates", JSON.stringify(updated));
+      applyRates(updated);
+      modal.classList.remove("open");
+    });
+
+    document.querySelectorAll(".filter-btn[data-filter]").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".filter-btn[data-filter]").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        activeType = btn.dataset.type;
-        render();
+        currentFilter = btn.dataset.filter;
+        renderCards();
       });
     });
 
-    document.getElementById("search").addEventListener("input", e => {
-      queryText = e.target.value;
-      render();
+    document.getElementById("search-input").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderCards();
     });
 
-    loadData();
+    loadCirculars();
   </script>
 </body>
 </html>
