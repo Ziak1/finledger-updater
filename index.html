@@ -905,7 +905,7 @@
 
         <div class="peer-controls-right">
           <select class="quarter-select" id="quarter-select" aria-label="Select Quarter">
-            <option value="Q2 FY27">Quarter Ended Sep 30, 2026 (Q2 FY27)</option>
+            <option value="Q2 FY27">Q2 FY27 (Sep 2026)</option>
           </select>
           <div class="search-box" style="min-width: 210px;">
             <input type="text" id="peer-search" placeholder="Filter bank name or ticker..." />
@@ -1132,17 +1132,17 @@
 
     // Quarterly Bank Performance Comparison Sheet
     const FALLBACK_PEER_BANKS = [
-      // Public Sector Banks (PSBs)
-      { quarter_code: "Q2 FY27", category: "PSB", bank_name: "State Bank of India", ticker: "SBIN", deposits_cr: null, advances_cr: 4933000, operating_profit_cr: null, net_profit_cr: 23038, net_worth_cr: null, gnpa_pct: 1.49, nnpa_pct: 0.39, crar_pct: null },
+      // PSBs
+      { quarter_code: "Q2 FY27", category: "PSB", bank_name: "State Bank of India", ticker: "SBIN", deposits_cr: null, advances_cr: 4933000, operating_profit_cr: null, net_profit_cr: 26218, net_worth_cr: null, gnpa_pct: 1.49, nnpa_pct: 0.39, crar_pct: null },
       { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Punjab National Bank", ticker: "PNB", deposits_cr: 1777240, advances_cr: 1341194, operating_profit_cr: 7532, net_profit_cr: 5532, net_worth_cr: null, gnpa_pct: 2.55, nnpa_pct: 0.25, crar_pct: 17.95 },
       { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Bank of Baroda", ticker: "BANKBARODA", deposits_cr: 1745435, advances_cr: 1512448, operating_profit_cr: null, net_profit_cr: 6532, net_worth_cr: null, gnpa_pct: 1.78, nnpa_pct: 0.37, crar_pct: null },
       { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Canara Bank", ticker: "CANBK", deposits_cr: 1697305, advances_cr: 1375060, operating_profit_cr: 8758, net_profit_cr: 5175, net_worth_cr: null, gnpa_pct: 1.33, nnpa_pct: 0.30, crar_pct: 17.19 },
       { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Union Bank of India", ticker: "UNIONBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: 8108, net_profit_cr: 5537, net_worth_cr: null, gnpa_pct: 2.42, nnpa_pct: 0.42, crar_pct: 17.94 },
-      { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Indian Bank", ticker: "INDIANB", deposits_cr: 874000, advances_cr: 667000, operating_profit_cr: 7090.04, net_profit_cr: 3462.24, net_worth_cr: null, gnpa_pct: 1.61, nnpa_pct: 0.14, crar_pct: 16.21 },
+      { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Indian Bank", ticker: "INDIANB", deposits_cr: null, advances_cr: 667000, operating_profit_cr: 7090.04, net_profit_cr: 3462.24, net_worth_cr: null, gnpa_pct: 1.61, nnpa_pct: 0.14, crar_pct: null },
       { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Bank of India", ticker: "BANKINDIA", deposits_cr: null, advances_cr: 855000, operating_profit_cr: null, net_profit_cr: 3310, net_worth_cr: null, gnpa_pct: 1.60, nnpa_pct: 0.56, crar_pct: null },
-      { quarter_code: "Q2 FY27", category: "PSB", bank_name: "UCO Bank", ticker: "UCOBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: 786, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
       { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Central Bank of India", ticker: "CENTRALBK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
       { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Indian Overseas Bank", ticker: "IOB", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "PSB", bank_name: "UCO Bank", ticker: "UCOBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
       { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Bank of Maharashtra", ticker: "MAHABANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
       { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Punjab & Sind Bank", ticker: "PSB", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
 
@@ -1150,6 +1150,620 @@
       { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "HDFC Bank", ticker: "HDFCBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: 19510, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
       { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "ICICI Bank", ticker: "ICICIBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: 14843, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
       { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "Axis Bank", ticker: "AXISBANK", deposits_cr: 1452066, advances_cr: 1373727, operating_profit_cr: 10998, net_profit_cr: 7003, net_worth_cr: 218749, gnpa_pct: 1.16, nnpa_pct: 0.35, crar_pct: 16.27 },
-      { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "Kotak Mahindra Bank", ticker: "KOTAKBANK", deposits_cr: null, advances_cr: 577295, operating_profit_cr: 6382, net_profit_cr: 4212, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
-      { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "IndusInd Bank", ticker: "INDUSINDBK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: 1176, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
-      { quarter_code
+      { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "Kotak Mahindra Bank", ticker: "KOTAKBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "IndusInd Bank", ticker: "INDUSINDBK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "YES Bank", ticker: "YESBANK", deposits_cr: 354004, advances_cr: 309510, operating_profit_cr: 1678, net_profit_cr: 1080, net_worth_cr: null, gnpa_pct: 1.20, nnpa_pct: 0.20, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "IDFC First Bank", ticker: "IDFCFIRSTB", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "Bandhan Bank", ticker: "BANDHANBNK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "IDBI Bank", ticker: "IDBI", deposits_cr: 355684, advances_cr: 271533, operating_profit_cr: 2893, net_profit_cr: 2205, net_worth_cr: null, gnpa_pct: 2.12, nnpa_pct: 0.17, crar_pct: 27.10 },
+
+      // Old-Gen Private Sector Banks
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "Karur Vysya Bank", ticker: "KARURVYSYA", deposits_cr: 128123, advances_cr: 111589, operating_profit_cr: 1162, net_profit_cr: 787.69, net_worth_cr: null, gnpa_pct: 0.69, nnpa_pct: 0.18, crar_pct: 17.97 },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "Federal Bank", ticker: "FEDERALBNK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "City Union Bank", ticker: "CUB", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "South Indian Bank", ticker: "SOUTHBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "Karnataka Bank", ticker: "KTKBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "Tamilnad Mercantile Bank", ticker: "TMB", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "DCB Bank", ticker: "DCBBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "RBL Bank", ticker: "RBLBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "CSB Bank", ticker: "CSBBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "Dhanlaxmi Bank", ticker: "DHANBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "Jammu & Kashmir Bank", ticker: "J&KBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null }
+    ];
+
+    let allPeerRows = [...FALLBACK_PEER_BANKS];
+    let currentPeerCategory = "ALL";
+    let selectedQuarter = "Q2 FY27";
+    let peerSearchQuery = "";
+    let peerSortKey = null;
+    let peerSortDir = "desc";
+
+    const CATEGORY_META = {
+      PSB: { title: "Public Sector Banks (PSBs)", short: "PSB" },
+      NEW_PVB: { title: "New-Gen Private Sector Banks", short: "New-Gen PVB" },
+      OLD_PVB: { title: "Old-Gen Private Sector Banks", short: "Old-Gen PVB" }
+    };
+
+    function fmtCr(val) {
+      if (val === null || val === undefined || val === "" || Number.isNaN(Number(val))) {
+        return `<span class="dash-val">—</span>`;
+      }
+      const n = Number(val);
+      return Number.isInteger(n)
+        ? n.toLocaleString("en-IN")
+        : n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtPct(val) {
+      if (val === null || val === undefined || val === "" || Number.isNaN(Number(val))) {
+        return `<span class="dash-val">—</span>`;
+      }
+      return Number(val).toFixed(2) + "%";
+    }
+
+    function enrichRow(r) {
+      const hasDep = r.deposits_cr !== null && r.deposits_cr !== undefined && !Number.isNaN(Number(r.deposits_cr));
+      const hasAdv = r.advances_cr !== null && r.advances_cr !== undefined && !Number.isNaN(Number(r.advances_cr));
+      return {
+        ...r,
+        total_business_cr: hasDep && hasAdv ? Number(r.deposits_cr) + Number(r.advances_cr) : null
+      };
+    }
+
+    function renderPeerRow(r, showTag) {
+      const tag = showTag ? `<span class="cat-pill">${escapeHtml(CATEGORY_META[r.category]?.short || r.category)}</span>` : "";
+      return `
+        <tr>
+          <td>${escapeHtml(r.bank_name)}${tag}</td>
+          <td>${fmtCr(r.deposits_cr)}</td>
+          <td>${fmtCr(r.advances_cr)}</td>
+          <td class="biz-highlight">${fmtCr(r.total_business_cr)}</td>
+          <td>${fmtCr(r.operating_profit_cr)}</td>
+          <td>${fmtCr(r.net_profit_cr)}</td>
+          <td>${fmtCr(r.net_worth_cr)}</td>
+          <td>${fmtPct(r.gnpa_pct)}</td>
+          <td>${fmtPct(r.nnpa_pct)}</td>
+          <td>${fmtPct(r.crar_pct)}</td>
+        </tr>
+      `;
+    }
+
+    function renderPeerTable() {
+      const tbody = document.getElementById("peer-tbody");
+      const q = peerSearchQuery.trim().toLowerCase();
+
+      let rows = allPeerRows
+        .filter(r => r.quarter_code === selectedQuarter)
+        .map(enrichRow);
+
+      if (currentPeerCategory !== "ALL") {
+        rows = rows.filter(r => r.category === currentPeerCategory);
+      }
+
+      if (q) {
+        rows = rows.filter(r => `${r.bank_name} ${r.ticker || ""}`.toLowerCase().includes(q));
+      }
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:26px; color:var(--muted);">No banks match this filter.</td></tr>`;
+        return;
+      }
+
+      const sortRows = list => {
+        if (!peerSortKey) return list;
+        return [...list].sort((a, b) => {
+          const av = a[peerSortKey];
+          const bv = b[peerSortKey];
+          if (av === null || av === undefined) return 1;
+          if (bv === null || bv === undefined) return -1;
+          if (typeof av === "string") {
+            return peerSortDir === "asc" ? av.localeCompare(bv) : bv.localeCompare(av);
+          }
+          return peerSortDir === "asc" ? Number(av) - Number(bv) : Number(bv) - Number(av);
+        });
+      };
+
+      if (currentPeerCategory === "ALL" && !peerSortKey) {
+        const groups = ["PSB", "NEW_PVB", "OLD_PVB"];
+        tbody.innerHTML = groups.map(cat => {
+          const grpRows = rows.filter(r => r.category === cat);
+          if (!grpRows.length) return "";
+          const header = `<tr class="group-row"><td colspan="10">${escapeHtml(CATEGORY_META[cat].title)} (${grpRows.length})</td></tr>`;
+          return header + grpRows.map(r => renderPeerRow(r, false)).join("");
+        }).join("");
+      } else {
+        const sorted = sortRows(rows);
+        tbody.innerHTML = sorted.map(r => renderPeerRow(r, currentPeerCategory === "ALL")).join("");
+      }
+    }
+
+    async function loadPeerPerformance() {
+      const label = document.getElementById("peer-sync-label");
+      try {
+        const { data, error } = await db
+          .from("bank_quarterly_performance")
+          .select("*")
+          .order("bank_name", { ascending: true });
+
+        if (!error && Array.isArray(data) && data.length > 0) {
+          allPeerRows = data;
+          const quarters = [...new Set(data.map(d => d.quarter_code))];
+          const sel = document.getElementById("quarter-select");
+          sel.innerHTML = quarters.map(qCode => {
+            const sample = data.find(d => d.quarter_code === qCode);
+            return `<option value="${escapeHtml(qCode)}">${escapeHtml(sample?.quarter_label || qCode)}</option>`;
+          }).join("");
+          selectedQuarter = quarters[0];
+          label.textContent = `FinchGrid Live • ${data.length} Bank Records • (—) Indicates Pending Disclosure`;
+          renderPeerTable();
+          return;
+        }
+      } catch (_) {}
+      renderPeerTable();
+    }
+
+    document.querySelectorAll(".peer-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".peer-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentPeerCategory = btn.dataset.peerCat;
+        peerSortKey = null;
+        renderPeerTable();
+      });
+    });
+
+    document.getElementById("quarter-select").addEventListener("change", e => {
+      selectedQuarter = e.target.value;
+      renderPeerTable();
+    });
+
+    document.getElementById("peer-search").addEventListener("input", e => {
+      peerSearchQuery = e.target.value;
+      renderPeerTable();
+    });
+
+    document.querySelectorAll(".peer-table thead th[data-sort]").forEach(th => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        if (peerSortKey === key) {
+          peerSortDir = peerSortDir === "desc" ? "asc" : "desc";
+        } else {
+          peerSortKey = key;
+          peerSortDir = key === "bank_name" ? "asc" : "desc";
+        }
+        renderPeerTable();
+      });
+    });
+
+    // Banking Vacancies & Cadre Data
+    const FALLBACK_VACANCIES = [
+      {
+        cadre: "CLERICAL",
+        cadre_label: "Clerical / Office Assistant",
+        bank: "IBPS CRP-RRBs-XV (Regional Rural Banks)",
+        role: "Office Assistant (Multipurpose) — Group B",
+        eligibility: "Bachelor's degree in any discipline; local language proficiency; typical age 18–28 yrs (relaxation as per rules).",
+        application_window: "Mains / Allotment Cycle (Dec 2026 – Q1 2027)",
+        source_url: "https://www.ibps.in/index.php/recruitment/"
+      },
+      {
+        cadre: "SCALE_1",
+        cadre_label: "Scale I (PO / JMGS-I)",
+        bank: "IBPS CRP-RRBs-XV & State Bank of India",
+        role: "Officer Scale I & SBI SCO Rajbhasha Adhikari (JMGS-I)",
+        eligibility: "Bachelor's degree (relevant degree/post-grad for specialist posts); typical RRB Scale I age 18–30 yrs.",
+        application_window: "Active / Exam Cycle (Dec 2026)",
+        source_url: "https://sbi.bank.in/web/careers/current-openings"
+      },
+      {
+        cadre: "SCALE_2",
+        cadre_label: "Scale II (MMGS-II)",
+        bank: "IBPS RRBs, Bank of Baroda, Punjab & Sind Bank, India Exim Bank",
+        role: "Officer Scale II (General / IT / CA / Law / Treasury) & Lateral Managers",
+        eligibility: "Graduation / MBA / PGDM / CA / B.Tech / LLB plus relevant post-qualification banking or domain experience.",
+        application_window: "Active Notifications (Dec 2026)",
+        source_url: "https://www.ibps.in/index.php/recruitment/"
+      },
+      {
+        cadre: "SCALE_3",
+        cadre_label: "Scale III (MMGS-III)",
+        bank: "IBPS CRP-RRBs-XV & Public Sector Banks",
+        role: "Officer Scale III (Senior Manager) & Specialist Senior Roles",
+        eligibility: "Bachelor's / relevant professional or PG qualification with multi-year supervisory/banking experience (age 21–40 yrs for RRB Scale III).",
+        application_window: "Active / Exam Cycle (Dec 2026)",
+        source_url: "https://www.ibps.in/index.php/recruitment/"
+      },
+      {
+        cadre: "SCALE_4_PLUS",
+        cadre_label: "Scale IV & Above (SMGS-IV+)",
+        bank: "Reserve Bank of India & State Bank of India (SCO / Lateral)",
+        role: "RBI Officers & SBI Senior / Specialist Cadre Roles (Chief Manager / GM+)",
+        eligibility: "Relevant degree / MBA / CA / engineering or domain credential with substantial senior/specialist experience per notification.",
+        application_window: "Active / Rolling SCO Notices (Dec 2026)",
+        source_url: "https://sbi.bank.in/web/careers/current-openings"
+      }
+    ];
+
+    let allVacancies = [...FALLBACK_VACANCIES];
+    let currentCadre = "ALL";
+    let jobQuery = "";
+
+    function renderJobs() {
+      const grid = document.getElementById("jobs-grid");
+      const q = jobQuery.trim().toLowerCase();
+
+      const list = allVacancies.filter(j => {
+        const cadreOk = currentCadre === "ALL" || j.cadre === currentCadre;
+        if (!cadreOk) return false;
+        if (!q) return true;
+        return `${j.cadre_label} ${j.bank} ${j.role} ${j.eligibility} ${j.application_window}`.toLowerCase().includes(q);
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="state-msg">No banking openings match this cadre or search filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(j => `
+        <article class="job-card">
+          <div>
+            <div class="job-top">
+              <span class="cadre-pill">${escapeHtml(j.cadre_label)}</span>
+              <span class="window-tag">${escapeHtml(j.application_window)}</span>
+            </div>
+            <div class="job-bank" style="margin-top: 10px;">${escapeHtml(j.bank)}</div>
+            <h3 class="job-role" style="margin-top: 4px;">${escapeHtml(j.role)}</h3>
+          </div>
+          <div class="job-meta"><strong>Eligibility:</strong> ${escapeHtml(j.eligibility)}</div>
+          <div class="job-foot">
+            <span>Verify official PDF &amp; cut-off dates</span>
+            <a class="source-link" href="${escapeHtml(j.source_url)}" target="_blank" rel="noopener noreferrer">Official Portal ↗</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    async function loadVacancies() {
+      const label = document.getElementById("vacancies-sync-label");
+      try {
+        const { data, error } = await db
+          .from("bank_vacancies")
+          .select("*")
+          .eq("is_active", true)
+          .order("sort_order", { ascending: true });
+
+        if (!error && Array.isArray(data) && data.length > 0) {
+          allVacancies = data;
+          label.textContent = `FinchGrid Live • ${data.length} Active Cadre Tracks`;
+          renderJobs();
+          return;
+        }
+      } catch (_) {}
+      renderJobs();
+    }
+
+    document.querySelectorAll(".cadre-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cadre-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCadre = btn.dataset.cadre;
+        renderJobs();
+      });
+    });
+
+    document.getElementById("job-search").addEventListener("input", e => {
+      jobQuery = e.target.value;
+      renderJobs();
+    });
+
+    // Hindi -> English Translation Helper for Legacy PIB Rows
+    const translationCache = new Map();
+    function hasDevanagari(str) {
+      return /[\u0900-\u097F]/.test(String(str || ""));
+    }
+
+    async function toEnglishText(text) {
+      const clean = String(text || "").trim();
+      if (!clean || !hasDevanagari(clean)) return clean;
+      if (translationCache.has(clean)) return translationCache.get(clean);
+
+      try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=hi&tl=en&dt=t&q=${encodeURIComponent(clean)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const translated = Array.isArray(data?.[0])
+          ? data[0].map(part => part[0] || "").join("").trim()
+          : clean;
+        const result = translated || clean;
+        translationCache.set(clean, result);
+        return result;
+      } catch (_) {
+        return clean;
+      }
+    }
+
+    async function normalizeItemToEnglish(item) {
+      const title = await toEnglishText(item.title);
+      const keyFigures = await toEnglishText(item.key_figures);
+      const takeaway = await toEnglishText(item.exam_takeaway);
+      const summary = Array.isArray(item.ai_summary)
+        ? await Promise.all(item.ai_summary.map(b => toEnglishText(b)))
+        : [];
+      const tags = Array.isArray(item.tags)
+        ? await Promise.all(item.tags.map(t => toEnglishText(t)))
+        : [];
+
+      return { ...item, title, key_figures: keyFigures, exam_takeaway: takeaway, ai_summary: summary, tags };
+    }
+
+    // Morning Brief Quiz
+    const BASE_QUIZ_BANK = [
+      {
+        topic: "Sovereign Yield Curve",
+        question: "Which sovereign tenor in the India Treasury & G-Sec curve typically serves as the long-term benchmark yield rather than a short-term money-market Treasury Bill?",
+        options: ["10-Year G-Sec", "91-Day T-Bill", "182-Day T-Bill", "364-Day T-Bill"],
+        answer: 0,
+        explanation: "91-day, 182-day, and 364-day instruments are short-term Government of India Treasury Bills, while the 10-Year G-Sec acts as the benchmark sovereign bond."
+      },
+      {
+        topic: "Capital Markets & Banking",
+        question: "Which Indian regulator oversees securities and capital market intermediaries, while the Reserve Bank of India regulates commercial banks and monetary operations?",
+        options: ["SEBI (Securities and Exchange Board of India)", "IRDAI", "PFRDA", "IFSCA"],
+        answer: 0,
+        explanation: "SEBI regulates securities and capital markets, whereas the RBI regulates banking, payments, and monetary policy in India."
+      },
+      {
+        topic: "Fiscal & Policy Releases",
+        question: "Where do official press releases and policy announcements from Union Ministries, including the Ministry of Finance, get published centrally by the Government of India?",
+        options: ["Press Information Bureau (PIB)", "National Stock Exchange (NSE)", "Clearing Corporation of India (CCIL)", "Association of Mutual Funds (AMFI)"],
+        answer: 0,
+        explanation: "The Press Information Bureau (PIB) is the nodal agency of the Government of India for disseminating official ministerial releases."
+      },
+      {
+        topic: "Bullion Standards",
+        question: "In standard Indian bullion quoting, what purity level corresponds to 24-karat fine gold?",
+        options: ["999 fineness", "750 fineness", "585 fineness", "833 fineness"],
+        answer: 0,
+        explanation: "24-karat gold corresponds to 99.9% purity (999 fineness), whereas 22-karat gold corresponds to 91.6% purity (916 hallmark)."
+      }
+    ];
+
+    let activeQuizQuestions = [];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuizFromCirculars(items) {
+      const pool = [...BASE_QUIZ_BANK];
+      const validItems = (items || []).filter(x => x && x.title && x.regulator_or_outlet);
+
+      if (validItems.length >= 4) {
+        const picked = shuffleArray(validItems)[0];
+        const otherOutlets = [...new Set(
+          validItems.map(x => x.regulator_or_outlet).filter(o => o && o !== picked.regulator_or_outlet)
+        )];
+        const fallbackOutlets = ["RBI Press Releases", "SEBI", "PIB Finance", "ET Banking & Finance"]
+          .filter(o => o !== picked.regulator_or_outlet);
+
+        const distractors = shuffleArray([...otherOutlets, ...fallbackOutlets]).slice(0, 3);
+        if (distractors.length === 3) {
+          const shortTitle = picked.title.length > 105 ? picked.title.slice(0, 102) + "..." : picked.title;
+          const opts = shuffleArray([picked.regulator_or_outlet, ...distractors]);
+          pool.push({
+            topic: "Today's Brief Check",
+            question: `According to FinLedger's published briefs, which source/outlet covered: "${shortTitle}"?`,
+            options: opts,
+            answer: opts.indexOf(picked.regulator_or_outlet),
+            explanation: `This brief was filed under ${picked.regulator_or_outlet}.`
+          });
+        }
+      }
+
+      activeQuizQuestions = shuffleArray(pool).slice(0, 5);
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-questions");
+      const banner = document.getElementById("score-banner");
+      banner.classList.remove("show");
+      banner.textContent = "";
+
+      container.innerHTML = activeQuizQuestions.map((q, qIdx) => {
+        const optionsHtml = q.options.map((opt, oIdx) => `
+          <label class="q-option">
+            <input type="radio" name="quiz_q_${qIdx}" value="${oIdx}" />
+            <span>${escapeHtml(opt)}</span>
+          </label>
+        `).join("");
+
+        return `
+          <div class="q-card" id="q-card-${qIdx}">
+            <div class="q-top">
+              <span class="q-badge">Question ${qIdx + 1} • ${escapeHtml(q.topic)}</span>
+            </div>
+            <div class="q-prompt">${escapeHtml(q.question)}</div>
+            <div class="q-options">${optionsHtml}</div>
+            <div class="q-feedback" id="q-feedback-${qIdx}"></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      const total = activeQuizQuestions.length;
+
+      activeQuizQuestions.forEach((q, qIdx) => {
+        const card = document.getElementById(`q-card-${qIdx}`);
+        const fb = document.getElementById(`q-feedback-${qIdx}`);
+        const selected = document.querySelector(`input[name="quiz_q_${qIdx}"]:checked`);
+        const chosenIdx = selected ? Number(selected.value) : -1;
+
+        card.classList.remove("correct", "incorrect");
+
+        if (chosenIdx === q.answer) {
+          score += 1;
+          card.classList.add("correct");
+          fb.textContent = `Correct — ${q.explanation}`;
+        } else {
+          card.classList.add("incorrect");
+          const rightText = q.options[q.answer];
+          fb.textContent = chosenIdx === -1
+            ? `Unanswered — Correct answer: ${rightText}. ${q.explanation}`
+            : `Not quite — Correct answer: ${rightText}. ${q.explanation}`;
+        }
+      });
+
+      const pct = total ? Math.round((score / total) * 100) : 0;
+      const banner = document.getElementById("score-banner");
+      let remark = "Good start — review the briefs below and try another set.";
+      if (pct >= 80) remark = "Sharp desk command — your regulatory & market recall is spot-on.";
+      else if (pct >= 60) remark = "Solid grasp — you are catching key RBI, policy, and market details.";
+
+      banner.innerHTML = `<strong>Score: ${score} / ${total} (${pct}%)</strong> — ${escapeHtml(remark)}`;
+      banner.classList.add("show");
+    }
+
+    document.getElementById("submit-quiz-btn").addEventListener("click", gradeQuiz);
+    document.getElementById("new-quiz-btn").addEventListener("click", () => buildQuizFromCirculars(allCirculars));
+
+    // Circulars Feed
+    let allCirculars = [];
+    let currentFilter = "ALL";
+    let searchQuery = "";
+
+    function formatDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function updateStats(items) {
+      document.getElementById("stat-total").textContent = items.length;
+      document.getElementById("stat-reg").textContent = items.filter(x => x.source_type === "REGULATOR").length;
+      document.getElementById("stat-govt").textContent = items.filter(x => x.source_type === "GOVT").length;
+      document.getElementById("stat-news").textContent = items.filter(x => x.source_type === "NEWS").length;
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cards-grid");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = allCirculars.filter(item => {
+        const matchesType = currentFilter === "ALL" || item.source_type === currentFilter;
+        if (!matchesType) return false;
+        if (!q) return true;
+        const hay = [
+          item.title,
+          item.regulator_or_outlet,
+          item.key_figures,
+          item.exam_takeaway,
+          ...(Array.isArray(item.ai_summary) ? item.ai_summary : []),
+          ...(Array.isArray(item.tags) ? item.tags : [])
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="state-msg">No matching briefs found for this filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const bullets = Array.isArray(item.ai_summary) && item.ai_summary.length
+          ? `<ul class="summary-list">${item.ai_summary.map(b => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
+          : "";
+
+        const figures = item.key_figures && item.key_figures !== "None mentioned"
+          ? `<div class="figures-box"><strong>Key Figures &amp; Limits</strong>${escapeHtml(item.key_figures)}</div>`
+          : "";
+
+        const takeaway = item.exam_takeaway
+          ? `<div class="takeaway"><strong>Compliance &amp; Exam Takeaway</strong>${escapeHtml(item.exam_takeaway)}</div>`
+          : "";
+
+        const tags = Array.isArray(item.tags)
+          ? item.tags.map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join("")
+          : "";
+
+        return `
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="badge">${escapeHtml(item.regulator_or_outlet)}</span>
+                <span class="date-text">${formatDate(item.published_at)}</span>
+              </div>
+              <h2 class="card-title">${escapeHtml(item.title)}</h2>
+            </div>
+
+            ${bullets}
+            ${figures}
+            ${takeaway}
+
+            <div class="card-footer">
+              <div class="tags">${tags}</div>
+              <a class="source-link" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener noreferrer">
+                Official Source ↗
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function loadCirculars() {
+      const statusEl = document.getElementById("sync-status");
+      const grid = document.getElementById("cards-grid");
+
+      const { data, error } = await db
+        .from("circulars")
+        .select("*")
+        .order("published_at", { ascending: false })
+        .limit(80);
+
+      if (error) {
+        statusEl.textContent = "Feed Error";
+        grid.innerHTML = `<div class="state-msg">Could not load briefs: ${escapeHtml(error.message)}</div>`;
+        buildQuizFromCirculars([]);
+        return;
+      }
+
+      const rawItems = data || [];
+      allCirculars = await Promise.all(rawItems.map(normalizeItemToEnglish));
+      statusEl.textContent = `Live • ${allCirculars.length} Briefs`;
+      updateStats(allCirculars);
+      renderCards();
+      buildQuizFromCirculars(allCirculars);
+    }
+
+    document.querySelectorAll(".filter-btn[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn[data-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderCards();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    renderPeerTable();
+    loadPeerPerformance();
+    renderJobs();
+    loadVacancies();
+    buildQuizFromCirculars([]);
+    syncRatesInBackground();
+    loadCirculars();
+  </script>
+</body>
+</html>
