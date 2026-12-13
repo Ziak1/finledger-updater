@@ -329,11 +329,7 @@
 
     .bar-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); }
 
-    .desk-note {
-      margin-top: 12px;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
+    .desk-note { margin-top: 12px; font-size: 11.5px; color: var(--muted); }
 
     .stats {
       margin-bottom: 24px;
@@ -795,12 +791,57 @@
           applyRates(liveRates, `Auto-Synced ${nowStr} IST • RBI T-Bill Cut-Offs`);
           return;
         }
-      } catch (_) {
-        // Keep current benchmark figures if external spot endpoint is unreachable
-      }
+      } catch (_) {}
 
       modeTag.textContent = "Dec 2026 Desk";
       applyRates(DEFAULT_RATES, "Dec 2026 Bullion & RBI T-Bill Cut-Offs");
+    }
+
+    // Translate any legacy Hindi text automatically in the browser so Hindi PIB items still display in English
+    const translationCache = new Map();
+    function hasDevanagari(str) {
+      return /[\u0900-\u097F]/.test(String(str || ""));
+    }
+
+    async function toEnglishText(text) {
+      const clean = String(text || "").trim();
+      if (!clean || !hasDevanagari(clean)) return clean;
+      if (translationCache.has(clean)) return translationCache.get(clean);
+
+      try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=hi&tl=en&dt=t&q=${encodeURIComponent(clean)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const translated = Array.isArray(data?.[0])
+          ? data[0].map(part => part[0] || "").join("").trim()
+          : clean;
+        const result = translated || clean;
+        translationCache.set(clean, result);
+        return result;
+      } catch (_) {
+        return clean;
+      }
+    }
+
+    async function normalizeItemToEnglish(item) {
+      const title = await toEnglishText(item.title);
+      const keyFigures = await toEnglishText(item.key_figures);
+      const takeaway = await toEnglishText(item.exam_takeaway);
+      const summary = Array.isArray(item.ai_summary)
+        ? await Promise.all(item.ai_summary.map(b => toEnglishText(b)))
+        : [];
+      const tags = Array.isArray(item.tags)
+        ? await Promise.all(item.tags.map(t => toEnglishText(t)))
+        : [];
+
+      return {
+        ...item,
+        title,
+        key_figures: keyFigures,
+        exam_takeaway: takeaway,
+        ai_summary: summary,
+        tags
+      };
     }
 
     // Circulars Feed
@@ -911,7 +952,8 @@
         return;
       }
 
-      allCirculars = data || [];
+      const rawItems = data || [];
+      allCirculars = await Promise.all(rawItems.map(normalizeItemToEnglish));
       statusEl.textContent = `Live • ${allCirculars.length} Briefs`;
       updateStats(allCirculars);
       renderCards();
