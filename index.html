@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,37 +9,76 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root {
+    :root,
+    [data-theme="dark"] {
       --bg: #06080d;
+      --bg-glow-1: rgba(229, 184, 75, 0.09);
+      --bg-glow-2: rgba(56, 189, 248, 0.07);
       --surface: #0d121c;
       --surface-2: #121927;
       --surface-hover: #172032;
+      --panel-bg: rgba(6, 8, 13, 0.55);
+      --tile-bg: #0d121c;
       --border: rgba(255, 255, 255, 0.08);
       --border-gold: rgba(229, 184, 75, 0.36);
       --text: #f8fafc;
+      --text-body: #cbd5e1;
       --muted: #94a3b8;
       --gold: #e5b84b;
       --gold-bright: #fcd34d;
       --gold-soft: rgba(229, 184, 75, 0.12);
       --emerald: #10b981;
+      --emerald-text: #6ee7b7;
+      --takeaway-bg: rgba(16, 185, 129, 0.07);
+      --takeaway-border: rgba(16, 185, 129, 0.22);
+      --takeaway-text: #d1fae5;
+      --brand-ink: #06080d;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f4ef;
+      --bg-glow-1: rgba(180, 123, 16, 0.08);
+      --bg-glow-2: rgba(15, 118, 110, 0.05);
+      --surface: #fffdf9;
+      --surface-2: #f1ede4;
+      --surface-hover: #eae4d7;
+      --panel-bg: rgba(246, 244, 239, 0.85);
+      --tile-bg: #fffdf9;
+      --border: rgba(20, 24, 32, 0.11);
+      --border-gold: rgba(154, 103, 0, 0.35);
+      --text: #141820;
+      --text-body: #2c3545;
+      --muted: #556070;
+      --gold: #9a6700;
+      --gold-bright: #b47b10;
+      --gold-soft: rgba(154, 103, 0, 0.1);
+      --emerald: #0d9488;
+      --emerald-text: #0f766e;
+      --takeaway-bg: rgba(13, 148, 136, 0.08);
+      --takeaway-border: rgba(13, 148, 136, 0.24);
+      --takeaway-text: #134e4a;
+      --brand-ink: #fffdf9;
+      --shadow: 0 14px 32px rgba(20, 24, 32, 0.07);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background:
-        radial-gradient(circle at 12% 0%, rgba(229, 184, 75, 0.09), transparent 38%),
-        radial-gradient(circle at 88% 6%, rgba(56, 189, 248, 0.07), transparent 36%),
+        radial-gradient(circle at 12% 0%, var(--bg-glow-1), transparent 38%),
+        radial-gradient(circle at 88% 6%, var(--bg-glow-2), transparent 36%),
         var(--bg);
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.6;
       min-height: 100vh;
+      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
     .topbar {
       border-bottom: 1px solid var(--border);
-      background: rgba(6, 8, 13, 0.86);
+      background: var(--surface);
       backdrop-filter: blur(16px);
       position: sticky;
       top: 0;
@@ -49,7 +88,7 @@
     .topbar-inner {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 15px 24px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -63,14 +102,14 @@
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #f6d57a, #b48218);
-      color: #06080d;
+      background: linear-gradient(135deg, #f6d57a, #9a6700);
+      color: var(--brand-ink);
       font-weight: 800;
       display: grid;
       place-items: center;
       font-family: 'Instrument Serif', serif;
       font-size: 24px;
-      box-shadow: 0 8px 24px rgba(229, 184, 75, 0.28);
+      box-shadow: 0 6px 18px rgba(154, 103, 0, 0.22);
     }
 
     .brand-name {
@@ -89,17 +128,25 @@
       margin-top: 2px;
     }
 
-    .nav-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    .edition-badge {
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border-gold);
+      padding: 6px 12px;
+      border-radius: 9px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--muted);
-      padding: 6px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
     }
+
+    .theme-toggle:hover { background: var(--gold-soft); color: var(--gold); }
 
     .live-pill {
       display: inline-flex;
@@ -107,11 +154,11 @@
       gap: 8px;
       padding: 6px 13px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.28);
+      background: var(--takeaway-bg);
+      border: 1px solid var(--takeaway-border);
       font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
-      color: #6ee7b7;
+      color: var(--emerald-text);
     }
 
     .pulse {
@@ -123,14 +170,14 @@
     }
 
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
       70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
       100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
     .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 
-    .hero { padding: 44px 0 28px; }
+    .hero { padding: 40px 0 24px; }
 
     .hero-eyebrow {
       font-family: 'JetBrains Mono', monospace;
@@ -138,33 +185,29 @@
       color: var(--gold);
       text-transform: uppercase;
       letter-spacing: 1.6px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .hero h1 {
       font-family: 'Instrument Serif', serif;
-      font-size: clamp(38px, 5.2vw, 62px);
+      font-size: clamp(38px, 5.2vw, 60px);
       font-weight: 400;
       line-height: 1.06;
       max-width: 860px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero h1 span { font-style: italic; color: var(--gold); }
 
-    .hero p {
-      color: var(--muted);
-      max-width: 720px;
-      font-size: 15.5px;
-    }
+    .hero p { color: var(--muted); max-width: 720px; font-size: 15.5px; }
 
     .markets-section {
-      margin-bottom: 30px;
-      background: linear-gradient(180deg, rgba(18, 25, 39, 0.9), rgba(13, 18, 28, 0.95));
+      margin-bottom: 28px;
+      background: var(--surface);
       border: 1px solid var(--border-gold);
       border-radius: 18px;
       padding: 22px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--shadow);
     }
 
     .section-head {
@@ -178,32 +221,26 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .section-title {
-      font-family: 'Instrument Serif', serif;
-      font-size: 24px;
-      letter-spacing: 0.2px;
-    }
+    .section-title { font-family: 'Instrument Serif', serif; font-size: 25px; letter-spacing: 0.2px; }
 
     .section-sub {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.8px;
     }
 
     .desk-grid {
       display: grid;
-      grid-template-columns: 1.1fr 1.4fr;
+      grid-template-columns: 1.15fr 1.35fr;
       gap: 18px;
     }
 
-    @media (max-width: 960px) {
-      .desk-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 960px) { .desk-grid { grid-template-columns: 1fr; } }
 
     .desk-panel {
-      background: rgba(6, 8, 13, 0.55);
+      background: var(--panel-bg);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
@@ -214,7 +251,7 @@
       font-size: 11px;
       color: var(--gold);
       text-transform: uppercase;
-      letter-spacing: 1.1px;
+      letter-spacing: 1px;
       margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
@@ -229,22 +266,16 @@
       gap: 10px;
     }
 
-    @media (max-width: 560px) {
-      .metals-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 560px) { .metals-grid { grid-template-columns: 1fr; } }
 
     .ticker-tile {
-      background: var(--surface);
+      background: var(--tile-bg);
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 12px 13px;
     }
 
-    .ticker-name {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .ticker-name { font-size: 12px; color: var(--muted); font-weight: 500; }
 
     .ticker-price {
       font-family: 'JetBrains Mono', monospace;
@@ -257,7 +288,7 @@
     .ticker-unit {
       font-family: 'JetBrains Mono', monospace;
       font-size: 10.5px;
-      color: #6ee7b7;
+      color: var(--emerald-text);
     }
 
     .tbill-grid {
@@ -267,16 +298,14 @@
       margin-bottom: 14px;
     }
 
-    @media (max-width: 640px) {
-      .tbill-grid { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media (max-width: 640px) { .tbill-grid { grid-template-columns: repeat(2, 1fr); } }
 
     .yield-bars {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
       align-items: end;
-      height: 76px;
+      height: 74px;
       padding-top: 8px;
     }
 
@@ -293,16 +322,12 @@
       width: 100%;
       max-width: 44px;
       border-radius: 6px 6px 2px 2px;
-      background: linear-gradient(180deg, var(--gold-bright), rgba(229, 184, 75, 0.25));
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold-soft));
       border: 1px solid var(--border-gold);
       transition: height 0.3s ease;
     }
 
-    .bar-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      color: var(--muted);
-    }
+    .bar-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); }
 
     .desk-note {
       margin-top: 12px;
@@ -315,6 +340,8 @@
       gap: 8px;
     }
 
+    .desk-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
     .edit-rates-btn {
       background: var(--gold-soft);
       color: var(--gold);
@@ -323,13 +350,14 @@
       border-radius: 7px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
+      font-weight: 500;
       cursor: pointer;
     }
 
-    .edit-rates-btn:hover { background: rgba(229, 184, 75, 0.2); }
+    .edit-rates-btn:hover { filter: brightness(1.08); }
 
     .stats {
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 14px;
@@ -340,6 +368,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px 18px;
+      box-shadow: var(--shadow);
     }
 
     .stat-label {
@@ -359,7 +388,7 @@
     }
 
     .controls {
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
@@ -381,7 +410,7 @@
       transition: all 0.18s ease;
     }
 
-    .filter-btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.22); }
+    .filter-btn:hover { color: var(--text); border-color: var(--border-gold); }
 
     .filter-btn.active {
       background: var(--gold-soft);
@@ -412,9 +441,7 @@
       gap: 20px;
     }
 
-    @media (max-width: 460px) {
-      .grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 460px) { .grid { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--surface);
@@ -425,6 +452,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
+      box-shadow: var(--shadow);
       transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
@@ -434,13 +462,7 @@
       border-color: var(--border-gold);
     }
 
-    .card-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
     .badge {
       font-family: 'JetBrains Mono', monospace;
@@ -448,30 +470,17 @@
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 6px;
-      letter-spacing: 0.4px;
+      background: var(--gold-soft);
+      color: var(--gold);
     }
 
-    .badge-REGULATOR { background: rgba(229, 184, 75, 0.14); color: #fcd34d; }
-    .badge-GOVT { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; }
-    .badge-NEWS { background: rgba(167, 139, 250, 0.14); color: #c4b5fd; }
+    .date-text { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
 
-    .date-text {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .card-title {
-      font-size: 17.5px;
-      font-weight: 600;
-      line-height: 1.4;
-      color: var(--text);
-      margin-top: 12px;
-    }
+    .card-title { font-size: 17.5px; font-weight: 600; line-height: 1.4; color: var(--text); margin-top: 12px; }
 
     .summary-list {
       padding-left: 18px;
-      color: #cbd5e1;
+      color: var(--text-body);
       font-size: 13.8px;
       display: flex;
       flex-direction: column;
@@ -479,11 +488,12 @@
     }
 
     .figures-box {
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--panel-bg);
       border-left: 3px solid var(--gold);
       padding: 10px 12px;
       border-radius: 0 8px 8px 0;
       font-size: 13px;
+      color: var(--text-body);
     }
 
     .figures-box strong {
@@ -496,16 +506,16 @@
     }
 
     .takeaway {
-      background: rgba(16, 185, 129, 0.07);
-      border: 1px solid rgba(16, 185, 129, 0.22);
+      background: var(--takeaway-bg);
+      border: 1px solid var(--takeaway-border);
       padding: 10px 12px;
       border-radius: 10px;
       font-size: 13px;
-      color: #d1fae5;
+      color: var(--takeaway-text);
     }
 
     .takeaway strong {
-      color: #6ee7b7;
+      color: var(--emerald-text);
       font-size: 10.5px;
       font-family: 'JetBrains Mono', monospace;
       text-transform: uppercase;
@@ -529,18 +539,13 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--panel-bg);
       padding: 3px 8px;
       border-radius: 6px;
+      border: 1px solid var(--border);
     }
 
-    .source-link {
-      color: var(--gold);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
+    .source-link { color: var(--gold); text-decoration: none; font-size: 13px; font-weight: 600; }
     .source-link:hover { text-decoration: underline; }
 
     .state-msg {
@@ -556,7 +561,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.65);
       display: none;
       place-items: center;
       z-index: 100;
@@ -566,22 +571,21 @@
     .modal-backdrop.open { display: grid; }
 
     .modal {
-      background: var(--surface-2);
+      background: var(--surface);
       border: 1px solid var(--border-gold);
       border-radius: 16px;
       padding: 22px;
       width: 100%;
       max-width: 480px;
+      box-shadow: var(--shadow);
     }
 
     .modal h3 { font-family: 'Instrument Serif', serif; font-size: 24px; margin-bottom: 12px; }
-
     .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-
     .modal label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
 
     .modal input {
-      background: var(--bg);
+      background: var(--panel-bg);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 8px 10px;
@@ -613,7 +617,10 @@
         </div>
       </div>
       <div class="nav-right">
-        <span class="edition-badge">ENGLISH EDITION • INDIA</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle Light or Dark Theme">
+          <span id="theme-icon">☀</span>
+          <span id="theme-label">Warm Light Mode</span>
+        </button>
         <div class="live-pill">
           <span class="pulse"></span>
           <span id="sync-status">Connecting to FinchGrid...</span>
@@ -626,35 +633,35 @@
     <section class="hero">
       <div class="hero-eyebrow">RBI • SEBI • Ministry of Finance • Sovereign Yields &amp; Bullion</div>
       <h1>Indian financial regulation &amp; markets, distilled into <span>executive briefs</span>.</h1>
-      <p>Automated English-language regulatory briefs (including translated PIB releases), key figures, compliance takeaways, bullion benchmarks, and the Indian Treasury yield curve.</p>
+      <p>Automated English-language regulatory briefs (including translated PIB releases), key figures, compliance takeaways, live bullion benchmarks, and the Indian Treasury yield curve.</p>
     </section>
 
     <section class="markets-section" aria-label="Bullion and Treasury Rates">
       <div class="section-head">
         <div class="section-title">Bullion &amp; Sovereign Treasury Tracker</div>
-        <div class="section-sub">Indicative Spot Metals &amp; Treasury Tenor Yields</div>
+        <div class="section-sub" id="rates-updated-label">Syncing live market benchmarks...</div>
       </div>
 
       <div class="desk-grid">
         <div class="desk-panel">
           <div class="panel-label">
             <span>Precious Metals (INR)</span>
-            <span>Benchmark Rates</span>
+            <span id="metals-mode-tag">Live Spot + INR</span>
           </div>
           <div class="metals-grid">
             <div class="ticker-tile">
               <div class="ticker-name">Gold 24K (999)</div>
-              <div class="ticker-price" id="rate-gold24">₹78,450</div>
+              <div class="ticker-price" id="rate-gold24">₹1,29,530</div>
               <div class="ticker-unit">per 10 grams</div>
             </div>
             <div class="ticker-tile">
               <div class="ticker-name">Gold 22K (916)</div>
-              <div class="ticker-price" id="rate-gold22">₹71,910</div>
+              <div class="ticker-price" id="rate-gold22">₹1,18,740</div>
               <div class="ticker-unit">per 10 grams</div>
             </div>
             <div class="ticker-tile">
               <div class="ticker-name">Silver (999)</div>
-              <div class="ticker-price" id="rate-silver">₹94,200</div>
+              <div class="ticker-price" id="rate-silver">₹1,53,560</div>
               <div class="ticker-unit">per 1 kilogram</div>
             </div>
           </div>
@@ -668,17 +675,17 @@
           <div class="tbill-grid">
             <div class="ticker-tile">
               <div class="ticker-name">91-Day T-Bill</div>
-              <div class="ticker-price" id="rate-tb91">6.44%</div>
+              <div class="ticker-price" id="rate-tb91">6.14%</div>
               <div class="ticker-unit">3M Sovereign</div>
             </div>
             <div class="ticker-tile">
               <div class="ticker-name">182-Day T-Bill</div>
-              <div class="ticker-price" id="rate-tb182">6.56%</div>
+              <div class="ticker-price" id="rate-tb182">6.65%</div>
               <div class="ticker-unit">6M Sovereign</div>
             </div>
             <div class="ticker-tile">
               <div class="ticker-name">364-Day T-Bill</div>
-              <div class="ticker-price" id="rate-tb364">6.59%</div>
+              <div class="ticker-price" id="rate-tb364">6.75%</div>
               <div class="ticker-unit">1Y Sovereign</div>
             </div>
             <div class="ticker-tile">
@@ -688,17 +695,20 @@
             </div>
           </div>
           <div class="yield-bars" id="yield-bars">
-            <div class="bar-col"><div class="bar-fill" id="bar-91" style="height: 68%;"></div><span class="bar-tag">91D</span></div>
-            <div class="bar-col"><div class="bar-fill" id="bar-182" style="height: 76%;"></div><span class="bar-tag">182D</span></div>
-            <div class="bar-col"><div class="bar-fill" id="bar-364" style="height: 80%;"></div><span class="bar-tag">364D</span></div>
-            <div class="bar-col"><div class="bar-fill" id="bar-10y" style="height: 92%;"></div><span class="bar-tag">10Y G-Sec</span></div>
+            <div class="bar-col"><div class="bar-fill" id="bar-91" style="height: 55%;"></div><span class="bar-tag">91D</span></div>
+            <div class="bar-col"><div class="bar-fill" id="bar-182" style="height: 78%;"></div><span class="bar-tag">182D</span></div>
+            <div class="bar-col"><div class="bar-fill" id="bar-364" style="height: 83%;"></div><span class="bar-tag">364D</span></div>
+            <div class="bar-col"><div class="bar-fill" id="bar-10y" style="height: 85%;"></div><span class="bar-tag">10Y G-Sec</span></div>
           </div>
         </div>
       </div>
 
       <div class="desk-note">
-        <span>Use "Update Desk Rates" anytime to post fresh bullion or T-bill auction cut-off figures.</span>
-        <button class="edit-rates-btn" id="open-rate-modal">Update Desk Rates</button>
+        <span>Auto-fetches live spot gold/silver &amp; USD/INR on load; you can also refresh or override rates anytime.</span>
+        <div class="desk-actions">
+          <button class="edit-rates-btn" id="refresh-live-rates" type="button">Refresh Live Rates</button>
+          <button class="edit-rates-btn" id="open-rate-modal" type="button">Edit Rates</button>
+        </div>
       </div>
     </section>
 
@@ -742,23 +752,23 @@
     <div class="modal">
       <h3>Update Bullion &amp; Treasury Rates</h3>
       <div class="modal-grid">
-        <label>Gold 24K (₹/10g)<input id="in-gold24" type="text" value="₹78,450" /></label>
-        <label>Gold 22K (₹/10g)<input id="in-gold22" type="text" value="₹71,910" /></label>
-        <label>Silver (₹/kg)<input id="in-silver" type="text" value="₹94,200" /></label>
-        <label>91-Day T-Bill (%)<input id="in-tb91" type="text" value="6.44%" /></label>
-        <label>182-Day T-Bill (%)<input id="in-tb182" type="text" value="6.56%" /></label>
-        <label>364-Day T-Bill (%)<input id="in-tb364" type="text" value="6.59%" /></label>
-        <label>10-Yr G-Sec (%)<input id="in-gsec10" type="text" value="6.78%" /></label>
+        <label>Gold 24K (₹/10g)<input id="in-gold24" type="text" /></label>
+        <label>Gold 22K (₹/10g)<input id="in-gold22" type="text" /></label>
+        <label>Silver (₹/kg)<input id="in-silver" type="text" /></label>
+        <label>91-Day T-Bill (%)<input id="in-tb91" type="text" /></label>
+        <label>182-Day T-Bill (%)<input id="in-tb182" type="text" /></label>
+        <label>364-Day T-Bill (%)<input id="in-tb364" type="text" /></label>
+        <label>10-Yr G-Sec (%)<input id="in-gsec10" type="text" /></label>
       </div>
       <div class="modal-actions">
-        <button class="filter-btn" id="close-rate-modal">Cancel</button>
-        <button class="edit-rates-btn" id="save-rate-modal">Save to Desk</button>
+        <button class="filter-btn" id="close-rate-modal" type="button">Cancel</button>
+        <button class="edit-rates-btn" id="save-rate-modal" type="button">Save to Desk</button>
       </div>
     </div>
   </div>
 
   <footer>
-    FinLedger India • Automated Regulatory, Bullion &amp; Treasury Intelligence Portal • English Edition
+    FinLedger India • Automated Regulatory, Bullion &amp; Treasury Intelligence Portal • Dual Theme • English Edition
   </footer>
 
   <script>
@@ -769,6 +779,120 @@
       global: { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } }
     });
 
+    // Theme Toggle (Warm Light vs Obsidian Dark)
+    const rootEl = document.documentElement;
+    const themeToggleBtn = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+
+    function setTheme(theme) {
+      rootEl.setAttribute("data-theme", theme);
+      localStorage.setItem("finledger_theme", theme);
+      if (theme === "light") {
+        themeIcon.textContent = "☾";
+        themeLabel.textContent = "Dark Obsidian";
+      } else {
+        themeIcon.textContent = "☀";
+        themeLabel.textContent = "Warm Light Mode";
+      }
+    }
+
+    setTheme(localStorage.getItem("finledger_theme") || "dark");
+    themeToggleBtn.addEventListener("click", () => {
+      const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      setTheme(next);
+    });
+
+    // Bullion & Treasury Rates
+    const DEFAULT_RATES = {
+      gold24: "₹1,29,530",
+      gold22: "₹1,18,740",
+      silver: "₹1,53,560",
+      tb91: "6.14%",
+      tb182: "6.65%",
+      tb364: "6.75%",
+      gsec10: "6.78%"
+    };
+
+    function formatINR(num) {
+      return "₹" + Math.round(num).toLocaleString("en-IN");
+    }
+
+    function applyRates(r, labelText) {
+      document.getElementById("rate-gold24").textContent = r.gold24;
+      document.getElementById("rate-gold22").textContent = r.gold22;
+      document.getElementById("rate-silver").textContent = r.silver;
+      document.getElementById("rate-tb91").textContent = r.tb91;
+      document.getElementById("rate-tb182").textContent = r.tb182;
+      document.getElementById("rate-tb364").textContent = r.tb364;
+      document.getElementById("rate-gsec10").textContent = r.gsec10;
+
+      const scale = val => {
+        const n = parseFloat(String(val).replace(/[^0-9.]/g, "")) || 6.5;
+        return Math.max(25, Math.min(100, Math.round((n - 5.0) * 42))) + "%";
+      };
+      document.getElementById("bar-91").style.height = scale(r.tb91);
+      document.getElementById("bar-182").style.height = scale(r.tb182);
+      document.getElementById("bar-364").style.height = scale(r.tb364);
+      document.getElementById("bar-10y").style.height = scale(r.gsec10);
+
+      if (labelText) {
+        document.getElementById("rates-updated-label").textContent = labelText;
+      }
+    }
+
+    async function fetchLiveBullionRates() {
+      const statusLabel = document.getElementById("rates-updated-label");
+      const modeTag = document.getElementById("metals-mode-tag");
+      const manualOverride = JSON.parse(localStorage.getItem("finledger_manual_rates") || "null");
+      const base = manualOverride || DEFAULT_RATES;
+      applyRates(base, manualOverride ? "Custom Desk Override Active" : "Fetching live spot & FX...");
+
+      if (manualOverride) return;
+
+      try {
+        // Fetch live USD/INR from open exchange rate API and XAU/XAG spot via metals.live
+        const [fxRes, metalsRes] = await Promise.all([
+          fetch("https://open.er-api.com/v6/latest/USD"),
+          fetch("https://api.metals.live/v1/spot")
+        ]);
+        const fxData = await fxRes.json();
+        const metalsData = await metalsRes.json();
+
+        const usdInr = fxData?.rates?.INR;
+        const goldRow = Array.isArray(metalsData) ? metalsData.find(m => (m.gold || m.metal === "gold")) : null;
+        const silverRow = Array.isArray(metalsData) ? metalsData.find(m => (m.silver || m.metal === "silver")) : null;
+
+        const goldOzUsd = goldRow?.gold ?? goldRow?.price;
+        const silverOzUsd = silverRow?.silver ?? silverRow?.price;
+
+        if (usdInr && goldOzUsd && silverOzUsd) {
+          // 1 troy ounce = 31.1035 grams; ~1.06 duty/basis factor for domestic India retail parity
+          const gold24Per10g = (Number(goldOzUsd) * Number(usdInr) / 31.1035) * 10 * 1.06;
+          const gold22Per10g = gold24Per10g * (22 / 24);
+          const silverPerKg = (Number(silverOzUsd) * Number(usdInr) / 31.1035) * 1000 * 1.06;
+
+          const liveRates = {
+            ...DEFAULT_RATES,
+            gold24: formatINR(gold24Per10g),
+            gold22: formatINR(gold22Per10g),
+            silver: formatINR(silverPerKg)
+          };
+
+          const nowStr = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+          modeTag.textContent = `Live Spot • ₹${Number(usdInr).toFixed(2)}/$`;
+          applyRates(liveRates, `Live Bullion Synced (${nowStr} IST) • RBI T-Bill Cut-Offs`);
+          return;
+        }
+      } catch (_) {
+        // Fall through gracefully to current benchmark rates
+      }
+
+      modeTag.textContent = "Dec 2026 Benchmark";
+      applyRates(DEFAULT_RATES, "Dec 2026 India Bullion & RBI T-Bill Benchmark");
+    }
+
+    // Circulars Feed
     let allCirculars = [];
     let currentFilter = "ALL";
     let searchQuery = "";
@@ -839,7 +963,7 @@
           <article class="card">
             <div>
               <div class="card-meta">
-                <span class="badge badge-${escapeHtml(item.source_type)}">${escapeHtml(item.regulator_or_outlet)}</span>
+                <span class="badge">${escapeHtml(item.regulator_or_outlet)}</span>
                 <span class="date-text">${formatDate(item.published_at)}</span>
               </div>
               <h2 class="card-title">${escapeHtml(item.title)}</h2>
@@ -882,31 +1006,26 @@
       renderCards();
     }
 
-    function applyRates(r) {
-      document.getElementById("rate-gold24").textContent = r.gold24;
-      document.getElementById("rate-gold22").textContent = r.gold22;
-      document.getElementById("rate-silver").textContent = r.silver;
-      document.getElementById("rate-tb91").textContent = r.tb91;
-      document.getElementById("rate-tb182").textContent = r.tb182;
-      document.getElementById("rate-tb364").textContent = r.tb364;
-      document.getElementById("rate-gsec10").textContent = r.gsec10;
-
-      const scale = val => {
-        const num = parseFloat(String(val).replace(/[^0-9.]/g, "")) || 6.5;
-        return Math.max(25, Math.min(100, Math.round((num - 5.0) * 42))) + "%";
-      };
-      document.getElementById("bar-91").style.height = scale(r.tb91);
-      document.getElementById("bar-182").style.height = scale(r.tb182);
-      document.getElementById("bar-364").style.height = scale(r.tb364);
-      document.getElementById("bar-10y").style.height = scale(r.gsec10);
-    }
-
-    const savedRates = JSON.parse(localStorage.getItem("finledger_rates") || "null");
-    if (savedRates) applyRates(savedRates);
-
+    // Rate Modal Controls
     const modal = document.getElementById("rate-modal");
-    document.getElementById("open-rate-modal").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("refresh-live-rates").addEventListener("click", () => {
+      localStorage.removeItem("finledger_manual_rates");
+      fetchLiveBullionRates();
+    });
+
+    document.getElementById("open-rate-modal").addEventListener("click", () => {
+      document.getElementById("in-gold24").value = document.getElementById("rate-gold24").textContent;
+      document.getElementById("in-gold22").value = document.getElementById("rate-gold22").textContent;
+      document.getElementById("in-silver").value = document.getElementById("rate-silver").textContent;
+      document.getElementById("in-tb91").value = document.getElementById("rate-tb91").textContent;
+      document.getElementById("in-tb182").value = document.getElementById("rate-tb182").textContent;
+      document.getElementById("in-tb364").value = document.getElementById("rate-tb364").textContent;
+      document.getElementById("in-gsec10").value = document.getElementById("rate-gsec10").textContent;
+      modal.classList.add("open");
+    });
+
     document.getElementById("close-rate-modal").addEventListener("click", () => modal.classList.remove("open"));
+
     document.getElementById("save-rate-modal").addEventListener("click", () => {
       const updated = {
         gold24: document.getElementById("in-gold24").value,
@@ -917,8 +1036,8 @@
         tb364: document.getElementById("in-tb364").value,
         gsec10: document.getElementById("in-gsec10").value
       };
-      localStorage.setItem("finledger_rates", JSON.stringify(updated));
-      applyRates(updated);
+      localStorage.setItem("finledger_manual_rates", JSON.stringify(updated));
+      applyRates(updated, "Custom Desk Rates Saved");
       modal.classList.remove("open");
     });
 
@@ -936,6 +1055,7 @@
       renderCards();
     });
 
+    fetchLiveBullionRates();
     loadCirculars();
   </script>
 </body>
