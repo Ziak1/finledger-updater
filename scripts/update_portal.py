@@ -66,12 +66,15 @@ FEEDS = [
 
 MAX_ITEMS_PER_FEED = 3
 
-SYSTEM_PROMPT = """You are an Indian banking, regulatory, and exam-prep analyst.
+SYSTEM_PROMPT = """You are a senior Indian banking, regulatory, and financial editorial analyst writing in the clear, crisp, factual style of Mint.
+Do NOT skip Hindi or non-English items; translate all Hindi or non-English source text into clear, standard English while keeping every number, rupee amount, percentage, basis point, date, and policy name exact.
+
 Given a news/circular title, link, and summary snippet, return ONLY valid JSON with keys:
-- "ai_summary": array of 2 to 3 short, neutral bullet strings
-- "key_figures": short string of key numbers, rates, dates, or limits (or "None mentioned")
-- "exam_takeaway": 1 concise sentence on why it matters for banking exams/interviews or compliance
-- "tags": array of up to 3 short tags (e.g. ["RBI", "Credit", "Policy"])
+- "title": headline in clear English (translated into English if the input title is in Hindi or another language)
+- "ai_summary": array of 2 to 3 short, neutral, Mint-style English bullet strings
+- "key_figures": short string in English of key numbers, rates, dates, or limits (or "None mentioned")
+- "exam_takeaway": 1 concise sentence in English on why it matters for banking/finance, compliance, or exams
+- "tags": array of up to 3 short English tags (e.g. ["RBI", "Credit", "Policy"])
 """
 
 
@@ -144,7 +147,9 @@ def summarize_with_gemini(ai_client: genai.Client, title: str, link: str, summar
     raw = (response.text or "").strip()
     raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.IGNORECASE).strip()
     data = json.loads(raw)
+    clean_title = " ".join(str(data.get("title") or title).split()).strip()
     return {
+        "title": clean_title or title,
         "ai_summary": [str(x) for x in data.get("ai_summary", [])][:4],
         "key_figures": str(data.get("key_figures", "None mentioned")),
         "exam_takeaway": str(data.get("exam_takeaway", "")),
@@ -170,41 +175,42 @@ def main() -> None:
 
         for entry in entries[:MAX_ITEMS_PER_FEED]:
             link = re.sub(r"\s+", "", entry.get("link") or "")
-            title = " ".join((entry.get("title") or "").split())
-            if not link or not title:
+            raw_title = " ".join((entry.get("title") or "").split())
+            if not link or not raw_title:
                 continue
 
             if already_exists(link):
-                print(f"Already exists, skipping: {title[:60]}")
+                print(f"Already exists, skipping: {raw_title[:60]}")
                 continue
 
             snippet = re.sub(r"<[^>]+>", " ", entry.get("summary") or "")
             snippet = " ".join(snippet.split())
 
             try:
-                ai_data = summarize_with_gemini(ai_client, title, link, snippet)
+                ai_data = summarize_with_gemini(ai_client, raw_title, link, snippet)
             except Exception as exc:
-                print(f"Gemini error on '{title[:50]}': {exc}")
+                print(f"Gemini error on '{raw_title[:50]}': {exc}")
                 continue
 
+            final_title = ai_data["title"]
             row = {
                 "source_type": feed["source_type"],
                 "regulator_or_outlet": name,
-                "title": title,
+                "title": final_title,
                 "source_url": link,
                 "published_at": datetime.now(timezone.utc).isoformat(),
                 "ai_summary": ai_data["ai_summary"],
                 "key_figures": ai_data["key_figures"],
                 "exam_takeaway": ai_data["exam_takeaway"],
                 "tags": ai_data["tags"],
-                "is_published": False,
+                "is_published": True,
             }
             supabase_request("POST", "/rest/v1/circulars", row)
             inserted_count += 1
-            print(f"Inserted draft: {title[:60]}")
+            print(f"Inserted & published: {final_title[:60]}")
             time.sleep(1)
 
-    print(f"Done. Inserted {inserted_count} new draft circular(s).")
+    print(f"Done. Inserted & published {inserted_count} new circular(s).")
 
 
 if __name__ == "__main__":
