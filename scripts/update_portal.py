@@ -3,51 +3,38 @@ import os
 import re
 import time
 from datetime import datetime, timezone
-from urllib.parse import quote, urlsplit
+from urllib.error import HTTPError
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 import feedparser
 from google import genai
 from google.genai import types
 
-DEFAULT_SUPABASE_URL = "https://flbzoycmfrmzeuhiucje.supabase.co"
+SUPABASE_URL = "https://flbzoycmfrmzeuhiucje.supabase.co"
 
 
 def clean_secret(name: str) -> str:
     return re.sub(r"\s+", "", os.environ.get(name, ""))
 
 
-def clean_supabase_url() -> str:
-    value = clean_secret("SUPABASE_URL")
-    try:
-        parsed = urlsplit(value)
-        if (
-            parsed.scheme in {"http", "https"}
-            and parsed.netloc
-            and not parsed.query
-            and not parsed.fragment
-        ):
-            return value.rstrip("/")
-    except (TypeError, ValueError):
-        pass
-    return DEFAULT_SUPABASE_URL
+svc_key = clean_secret("SUPABASE_SERVICE_KEY")
+sec_key = clean_secret("SUPABASE_SECRET_KEY")
+gem_key = clean_secret("GEMINI_API_KEY")
 
+print(
+    f"Key lengths -> SUPABASE_SERVICE_KEY: {len(svc_key)}, "
+    f"SUPABASE_SECRET_KEY: {len(sec_key)}, GEMINI_API_KEY: {len(gem_key)}"
+)
 
-SUPABASE_URL = clean_supabase_url()
-SUPABASE_SERVICE_KEY = clean_secret("SUPABASE_SERVICE_KEY")
-SUPABASE_KEY_NAME = "SUPABASE_SERVICE_KEY"
-if not SUPABASE_SERVICE_KEY:
-    SUPABASE_SERVICE_KEY = clean_secret("SUPABASE_SECRET_KEY")
-    SUPABASE_KEY_NAME = "SUPABASE_SECRET_KEY"
-GEMINI_API_KEY = clean_secret("GEMINI_API_KEY")
+SUPABASE_API_KEY = sec_key or svc_key
+GEMINI_API_KEY = gem_key
 
-if not SUPABASE_SERVICE_KEY:
-    raise RuntimeError("Missing SUPABASE_SERVICE_KEY or SUPABASE_SECRET_KEY secret.")
+if not SUPABASE_API_KEY:
+    raise RuntimeError(
+        "Both SUPABASE_SECRET_KEY and SUPABASE_SERVICE_KEY arrived with length 0."
+    )
 if not GEMINI_API_KEY:
-    raise RuntimeError("Missing GEMINI_API_KEY secret.")
-
-print(f"Supabase URL: {SUPABASE_URL}")
-print(f"{SUPABASE_KEY_NAME} length: {len(SUPABASE_SERVICE_KEY)}")
-print(f"GEMINI_API_KEY length: {len(GEMINI_API_KEY)}")
+    raise RuntimeError("GEMINI_API_KEY arrived with length 0.")
 
 FEEDS = [
     {
@@ -91,18 +78,28 @@ Given a news/circular title, link, and summary snippet, return ONLY valid JSON w
 def supabase_request(method: str, path: str, payload: dict | None = None):
     url = f"{SUPABASE_URL}{path}"
     headers = {
-        "apikey": SUPABASE_SERVICE_KEY,
-        "Authorization": f"Bearer {SUPABASE_SERVICE_KEY}",
+        "apikey": SUPABASE_API_KEY,
         "Content-Type": "application/json",
+        "User-Agent": "FinLedger-Updater/1.0",
     }
+    if SUPABASE_API_KEY.startswith("eyJ"):
+        headers["Authorization"] = f"Bearer {SUPABASE_API_KEY}"
     if method == "POST":
         headers["Prefer"] = "resolution=ignore-duplicates,return=minimal"
 
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
     req = Request(url, data=data, headers=headers, method=method)
-    with urlopen(req, timeout=30) as resp:
-        raw = resp.read().decode("utf-8")
-        return json.loads(raw) if raw.strip() else None
+    try:
+        with urlopen(req, timeout=30) as resp:
+            raw = resp.read().decode("utf-8")
+            return json.loads(raw) if raw.strip() else None
+    except HTTPError as exc:
+        body = ""
+        try:
+            body = exc.read().decode("utf-8", errors="replace")
+        except Exception:
+            pass
+        raise RuntimeError(f"Supabase HTTP {exc.code} on {method} {path}: {body}") from exc
 
 
 def already_exists(source_url: str) -> bool:
