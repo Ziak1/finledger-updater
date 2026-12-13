@@ -147,7 +147,6 @@
       font-size: 11.5px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.18s ease;
     }
 
     .theme-toggle:hover { background: var(--gold-soft); color: var(--gold); }
@@ -197,7 +196,7 @@
       font-size: clamp(38px, 5.2vw, 60px);
       font-weight: 400;
       line-height: 1.06;
-      max-width: 860px;
+      max-width: 880px;
       margin-bottom: 12px;
     }
 
@@ -205,9 +204,7 @@
 
     .hero p { color: var(--muted); max-width: 740px; font-size: 15.5px; }
 
-    .markets-section,
-    .quiz-section,
-    .jobs-section {
+    .section-box {
       margin-bottom: 28px;
       background: var(--surface);
       border: 1px solid var(--border-gold);
@@ -266,12 +263,7 @@
       flex-wrap: wrap;
     }
 
-    .metals-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
+    .metals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     @media (max-width: 560px) { .metals-grid { grid-template-columns: 1fr; } }
 
     .ticker-tile {
@@ -282,48 +274,14 @@
     }
 
     .ticker-name { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .ticker-price { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 600; color: var(--text); margin: 4px 0 2px; }
+    .ticker-unit { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--emerald-text); }
 
-    .ticker-price {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--text);
-      margin: 4px 0 2px;
-    }
-
-    .ticker-unit {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      color: var(--emerald-text);
-    }
-
-    .tbill-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
+    .tbill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
     @media (max-width: 640px) { .tbill-grid { grid-template-columns: repeat(2, 1fr); } }
 
-    .yield-bars {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      align-items: end;
-      height: 74px;
-      padding-top: 8px;
-    }
-
-    .bar-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      height: 100%;
-      justify-content: flex-end;
-    }
-
+    .yield-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: end; height: 74px; padding-top: 8px; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
     .bar-fill {
       width: 100%;
       max-width: 44px;
@@ -332,22 +290,20 @@
       border: 1px solid var(--border-gold);
       transition: height 0.3s ease;
     }
-
     .bar-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); }
-
     .desk-note { margin-top: 12px; font-size: 11.5px; color: var(--muted); }
 
-    /* Banking Jobs & Cadre Desk */
-    .jobs-toolbar {
+    /* Vacancies & Cadre Desk */
+    .cadre-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .cadre-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cadre-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .cadre-btn {
       background: var(--panel-bg);
@@ -355,14 +311,13 @@
       border: 1px solid var(--border);
       padding: 8px 14px;
       border-radius: 9px;
-      font-size: 12.5px;
-      font-weight: 500;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
       cursor: pointer;
       transition: all 0.16s ease;
     }
 
     .cadre-btn:hover { color: var(--text); border-color: var(--border-gold); }
-
     .cadre-btn.active {
       background: var(--gold-soft);
       color: var(--gold);
@@ -370,51 +325,30 @@
       font-weight: 600;
     }
 
-    .jobs-search { min-width: 240px; flex: 1; max-width: 320px; }
-
-    .jobs-search input {
-      width: 100%;
-      background: var(--panel-bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 9px;
-      font-size: 13px;
-      outline: none;
-    }
-
-    .jobs-search input:focus { border-color: var(--border-gold); }
-
     .jobs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
     }
-
-    @media (max-width: 460px) { .jobs-grid { grid-template-columns: 1fr; } }
 
     .job-card {
       background: var(--panel-bg);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      gap: 10px;
     }
 
-    .job-card:hover {
-      transform: translateY(-2px);
-      background: var(--surface-hover);
-      border-color: var(--border-gold);
-    }
+    .job-card:hover { border-color: var(--border-gold); }
 
     .job-top {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
     }
@@ -427,79 +361,52 @@
       border-radius: 6px;
       background: var(--gold-soft);
       color: var(--gold);
+      border: 1px solid var(--border-gold);
     }
 
-    .status-tag {
+    .window-tag {
       font-family: 'JetBrains Mono', monospace;
       font-size: 10.5px;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: var(--takeaway-bg);
-      border: 1px solid var(--takeaway-border);
       color: var(--emerald-text);
     }
 
-    .job-title { font-size: 16.5px; font-weight: 700; color: var(--text); line-height: 1.35; margin-top: 8px; }
-    .job-bank { font-size: 13px; color: var(--gold); font-weight: 600; margin-top: 2px; }
-
-    .job-specs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      font-size: 12.5px;
-      color: var(--text-body);
-    }
-
-    @media (max-width: 500px) { .job-specs { grid-template-columns: 1fr; } }
-
-    .spec-box {
-      background: var(--tile-bg);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 11px;
-    }
-
-    .spec-box strong {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
+    .job-bank { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .job-role { font-size: 16px; font-weight: 600; color: var(--text); line-height: 1.35; }
+    .job-meta { font-size: 13px; color: var(--text-body); }
+    .job-meta strong { color: var(--gold); font-weight: 600; }
 
     .job-foot {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
       font-size: 12px;
       color: var(--muted);
-      flex-wrap: wrap;
     }
 
-    /* Quiz Styling */
-    .quiz-questions {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
+    .source-link { color: var(--gold); text-decoration: none; font-size: 12.5px; font-weight: 600; }
+    .source-link:hover { text-decoration: underline; }
 
-    .q-card {
+    .benchmark-strip {
       background: var(--panel-bg);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
     }
 
+    .benchmark-strip strong { color: var(--text); }
+
+    /* Quiz Styling */
+    .quiz-questions { display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+    .q-card { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
     .q-card.correct { border-color: var(--takeaway-border); background: var(--takeaway-bg); }
     .q-card.incorrect { border-color: var(--wrong-border); background: var(--wrong-bg); }
-
     .q-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
-
     .q-badge {
       font-family: 'JetBrains Mono', monospace;
       font-size: 10.5px;
@@ -509,11 +416,8 @@
       border-radius: 6px;
       text-transform: uppercase;
     }
-
     .q-prompt { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
-
     .q-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
-
     .q-option {
       display: flex;
       align-items: center;
@@ -526,13 +430,11 @@
       color: var(--text-body);
       cursor: pointer;
     }
-
     .q-option:hover { border-color: var(--border-gold); }
     .q-option input { accent-color: var(--gold); cursor: pointer; }
-
     .q-feedback { margin-top: 10px; font-size: 12.8px; color: var(--text-body); display: none; }
-    .q-card.correct .q-feedback, .q-card.incorrect .q-feedback { display: block; }
-
+    .q-card.correct .q-feedback,
+    .q-card.incorrect .q-feedback { display: block; }
     .quiz-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
     .quiz-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
@@ -624,11 +526,9 @@
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.18s ease;
     }
 
     .filter-btn:hover { color: var(--text); border-color: var(--border-gold); }
-
     .filter-btn.active {
       background: var(--gold-soft);
       color: var(--gold);
@@ -636,16 +536,16 @@
       font-weight: 600;
     }
 
-    .search-box { min-width: 280px; flex: 1; max-width: 390px; }
+    .search-box { min-width: 260px; flex: 1; max-width: 360px; }
 
     .search-box input {
       width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 14px;
+      padding: 9px 14px;
       border-radius: 10px;
-      font-size: 13.5px;
+      font-size: 13px;
       outline: none;
     }
 
@@ -692,7 +592,6 @@
     }
 
     .date-text { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
-
     .card-title { font-size: 17.5px; font-weight: 600; line-height: 1.4; color: var(--text); margin-top: 12px; }
 
     .summary-list {
@@ -762,9 +661,6 @@
       border: 1px solid var(--border);
     }
 
-    .source-link { color: var(--gold); text-decoration: none; font-size: 13px; font-weight: 600; }
-    .source-link:hover { text-decoration: underline; }
-
     .state-msg {
       grid-column: 1 / -1;
       text-align: center;
@@ -792,7 +688,7 @@
         <div class="brand-mark">F</div>
         <div>
           <div class="brand-name">FinLedger India</div>
-          <div class="brand-tag">Institutional Regulatory, Markets &amp; Banking Careers</div>
+          <div class="brand-tag">Regulatory, Treasury &amp; Banking Careers Desk</div>
         </div>
       </div>
       <div class="nav-right">
@@ -810,13 +706,12 @@
 
   <main class="container">
     <section class="hero">
-      <div class="hero-eyebrow">RBI • SEBI • Ministry of Finance • Sovereign Yields, Bullion &amp; PSB Careers</div>
+      <div class="hero-eyebrow">RBI • SEBI • Ministry of Finance • Sovereign Yields • Bullion • Banking Careers</div>
       <h1>Indian financial regulation, markets &amp; banking roles, distilled into <span>executive briefs</span>.</h1>
-      <p>English-language regulatory briefs (including translated PIB releases), background-synced bullion and T-Bill yields, morning comprehension quizzes, and structured Public Sector Bank vacancies across cadres.</p>
+      <p>Automated English-language regulatory briefs, live bullion &amp; sovereign yield tracking, a morning self-check quiz, and database-backed banking vacancies across cadres.</p>
     </section>
 
-    <!-- Bullion & Sovereign Treasury Tracker -->
-    <section class="markets-section" aria-label="Bullion and Treasury Rates">
+    <section class="section-box" aria-label="Bullion and Treasury Rates">
       <div class="section-head">
         <div class="section-title">Bullion &amp; Sovereign Treasury Tracker</div>
         <div class="section-sub" id="rates-updated-label">Background sync active</div>
@@ -888,39 +783,39 @@
       </div>
     </section>
 
-    <!-- Public Sector Banking Jobs & Cadre Desk -->
-    <section class="jobs-section" aria-label="Public Sector Banking Jobs and Cadre Tracker">
+    <!-- Banking Vacancies & Cadre Desk -->
+    <section class="section-box" id="vacancies-section" aria-label="Banking Vacancies and Cadre Eligibility">
       <div class="section-head">
-        <div class="section-title">Public Sector Banking Jobs &amp; Cadre Desk</div>
-        <div class="section-sub">Clerical • Officer Scale I • Scale II • Scale III • Scale IV / Chief Mgr &amp; Above</div>
+        <div class="section-title">Banking Vacancies &amp; Cadre Desk</div>
+        <div class="section-sub" id="vacancies-sync-label">Clerical • Scale I • Scale II • Scale III • Scale IV &amp; Above</div>
       </div>
 
-      <div class="jobs-toolbar">
-        <div class="cadre-filters">
-          <button class="cadre-btn active" data-cadre="ALL" type="button">All Cadres</button>
-          <button class="cadre-btn" data-cadre="CLERICAL" type="button">Clerical</button>
-          <button class="cadre-btn" data-cadre="SCALE_1" type="button">Officer Scale I (PO)</button>
-          <button class="cadre-btn" data-cadre="SCALE_2" type="button">Officer Scale II</button>
-          <button class="cadre-btn" data-cadre="SCALE_3" type="button">Scale III</button>
-          <button class="cadre-btn" data-cadre="SCALE_4_ABOVE" type="button">Scale IV / Chief Mgr &amp; Above</button>
+      <div class="cadre-controls">
+        <div class="cadre-tabs">
+          <button class="cadre-btn active" data-cadre="ALL">All Cadres</button>
+          <button class="cadre-btn" data-cadre="CLERICAL">Clerical / OA</button>
+          <button class="cadre-btn" data-cadre="SCALE_1">Scale I (PO / JMGS-I)</button>
+          <button class="cadre-btn" data-cadre="SCALE_2">Scale II (MMGS-II)</button>
+          <button class="cadre-btn" data-cadre="SCALE_3">Scale III (MMGS-III)</button>
+          <button class="cadre-btn" data-cadre="SCALE_4_PLUS">Scale IV &amp; Above</button>
         </div>
-        <div class="jobs-search">
-          <input type="text" id="job-search-input" placeholder="Filter bank, role, qualification, or age..." />
+        <div class="search-box">
+          <input type="text" id="job-search" placeholder="Search bank, cadre, degree, or role..." />
         </div>
       </div>
 
       <div class="jobs-grid" id="jobs-grid"></div>
 
-      <div class="desk-note">
-        <span>Tracks active PSB/RRB/SBI recruitment cycles and cadre eligibility norms; always verify current dates and rules on official bank/IBPS/SBI notifications.</span>
+      <div class="benchmark-strip">
+        <strong>How FinLedger's Cadre Desk Compares to Sarkari Naukri Portals:</strong> Unlike broad multi-sector job aggregators (such as FreeJobAlert, SarkariResult, or Adda247) that mix police, railways, and defence with ad-heavy tables, FinLedger isolates <strong>banking, RBI/SEBI, and financial institution openings by cadre scale</strong>—pairing qualification, age/experience benchmarks, and direct official recruitment links in a distraction-free layout. Always verify live window status and category relaxations on the official notification.
       </div>
     </section>
 
     <!-- Morning Brief Check & Regulatory Quiz -->
-    <section class="quiz-section" aria-label="Morning Regulatory and Banking Quiz">
+    <section class="section-box" aria-label="Morning Regulatory and Banking Quiz">
       <div class="section-head">
         <div class="section-title">Morning Brief Check &amp; Regulatory Quiz</div>
-        <div class="section-sub" id="quiz-edition-label">5 Questions • Instant Score on Submit</div>
+        <div class="section-sub">5 Questions • Instant Score on Submit</div>
       </div>
 
       <div class="quiz-questions" id="quiz-questions"></div>
@@ -971,7 +866,7 @@
   </main>
 
   <footer>
-    FinLedger India • Automated Regulatory, Bullion, Treasury &amp; PSB Careers Portal • Dual Theme • English Edition
+    FinLedger India • Regulatory Intelligence, Bullion, Treasury &amp; Banking Careers Desk • Dual Theme • English Edition
   </footer>
 
   <script>
@@ -1086,101 +981,80 @@
       applyRates(DEFAULT_RATES, "Dec 2026 Bullion & RBI T-Bill Cut-Offs");
     }
 
-    // Public Sector Banking Jobs & Cadre Data
-    const BANKING_JOBS = [
+    // Banking Vacancies & Cadre Data (Supabase-backed with Dec 2026 Fallback)
+    const FALLBACK_VACANCIES = [
       {
         cadre: "CLERICAL",
-        cadreLabel: "Clerical Cadre",
-        status: "2027-28 Cycle / Active Track",
-        title: "Customer Service Associate (CRP CSA-XVI)",
-        bank: "Participating PSBs (BoB, Canara, IOB, UCO & others)",
-        qualification: "Bachelor's degree in any discipline; local language proficiency",
-        age: "20–28 yrs (relaxations for SC/ST/OBC/PwBD/Ex-SM)",
-        experience: "Freshers eligible (No prior experience required)",
-        payOrStage: "State/UT-wise allotment • Prelims & Mains",
-        url: "https://www.ibps.in/"
-      },
-      {
-        cadre: "CLERICAL",
-        cadreLabel: "Clerical Cadre",
-        status: "2026 Exam Cycle",
-        title: "Junior Associate & RRB Office Assistant",
-        bank: "SBI & Regional Rural Banks (IBPS RRB - 8,222 OA posts)",
-        qualification: "Graduate in any discipline (local language for RRB OA)",
-        age: "18–28 yrs (RRB OA) / 20–28 yrs (SBI JA, category relaxations)",
-        experience: "Freshers eligible",
-        payOrStage: "Indicative ~₹35k–₹37k/mo (RRB OA) • Prelims & Mains",
-        url: "https://sbi.bank.in/web/careers/current-openings"
+        cadre_label: "Clerical / Office Assistant",
+        bank: "IBPS CRP-RRBs-XV (Regional Rural Banks)",
+        role: "Office Assistant (Multipurpose) — Group B",
+        eligibility: "Bachelor's degree in any discipline; local language proficiency; typical age 18–28 yrs (relaxation as per rules).",
+        application_window: "Mains / Allotment Cycle (Dec 2026 – Q1 2027)",
+        source_url: "https://www.ibps.in/index.php/recruitment/"
       },
       {
         cadre: "SCALE_1",
-        cadreLabel: "Officer Scale I (PO)",
-        status: "2026 Cycle / Interview & Mains",
-        title: "Probationary Officer / Officer Scale I",
-        bank: "SBI PO (1,500 posts) & IBPS RRB Scale I (4,256 posts)",
-        qualification: "Graduation in any discipline from a recognized university",
-        age: "18–30 yrs (RRB Scale I) / 21–30 yrs norms (SBI PO, relaxations)",
-        experience: "Freshers eligible; 2-yr probation",
-        payOrStage: "SBI PO CTC ~₹21.97L p.a. • Prelims, Mains & Interview",
-        url: "https://www.ibps.in/"
+        cadre_label: "Scale I (PO / JMGS-I)",
+        bank: "IBPS CRP-RRBs-XV & State Bank of India",
+        role: "Officer Scale I & SBI SCO Rajbhasha Adhikari (JMGS-I)",
+        eligibility: "Bachelor's degree (relevant degree/post-grad for specialist posts); typical RRB Scale I age 18–30 yrs.",
+        application_window: "Active / Exam Cycle (Dec 2026)",
+        source_url: "https://sbi.bank.in/web/careers/current-openings"
       },
       {
         cadre: "SCALE_2",
-        cadreLabel: "Officer Scale II",
-        status: "Active Specialist & RRB Track",
-        title: "Officer Scale II (GBO, IT, CA, Law, Treasury) & Specialist Officers",
-        bank: "IBPS RRB Scale II (1,040 posts) & Bank of Baroda (Dec 2026)",
-        qualification: "Degree / B.E./B.Tech/MCA / CA / LLB / MBA as per stream",
-        age: "21–32 yrs (RRB Scale II) / 23–37 yrs (role-wise BoB norms)",
-        experience: "Typically 1–3+ yrs relevant post-qualification experience",
-        payOrStage: "Scale II / Officer pay & specialist bands • Test & Interview",
-        url: "https://www.bankofbaroda.in/career"
+        cadre_label: "Scale II (MMGS-II)",
+        bank: "IBPS RRBs, Bank of Baroda, Punjab & Sind Bank, India Exim Bank",
+        role: "Officer Scale II (General / IT / CA / Law / Treasury) & Lateral Managers",
+        eligibility: "Graduation / MBA / PGDM / CA / B.Tech / LLB plus relevant post-qualification banking or domain experience.",
+        application_window: "Active Notifications (Dec 2026)",
+        source_url: "https://www.ibps.in/index.php/recruitment/"
       },
       {
         cadre: "SCALE_3",
-        cadreLabel: "Scale III (Senior Manager)",
-        status: "RRB Scale III & Bank Channels",
-        title: "Officer Scale III / Senior Manager",
-        bank: "IBPS RRB Scale III (220 posts) & Public Sector Banks",
-        qualification: "Bachelor's degree in any discipline (desirable banking/finance)",
-        age: "21–40 yrs (RRB Scale III; category relaxations as applicable)",
-        experience: "Minimum 5 yrs experience as Officer in a bank/FI",
-        payOrStage: "Indicative ~₹80k–₹90k/mo (RRB Scale III) • Single Exam & Interview",
-        url: "https://www.ibps.in/"
+        cadre_label: "Scale III (MMGS-III)",
+        bank: "IBPS CRP-RRBs-XV & Public Sector Banks",
+        role: "Officer Scale III (Senior Manager) & Specialist Senior Roles",
+        eligibility: "Bachelor's / relevant professional or PG qualification with multi-year supervisory/banking experience (age 21–40 yrs for RRB Scale III).",
+        application_window: "Active / Exam Cycle (Dec 2026)",
+        source_url: "https://www.ibps.in/index.php/recruitment/"
       },
       {
-        cadre: "SCALE_4_ABOVE",
-        cadreLabel: "Scale IV / Chief Mgr & Above",
-        status: "Promotion & Lateral Specialist",
-        title: "Scale IV (Chief Manager), AGM / DVP / VP & Lateral Leadership",
-        bank: "Public Sector Banks (Lateral / Specialist & Internal Cadre)",
-        qualification: "Graduate / MBA / CA / CFA / FRM / Tech degree per mandate",
-        age: "Role-specific (typically 28–45 yrs for lateral/AVP-VP specialist tracks)",
-        experience: "Substantial credit, risk, treasury, digital, or banking experience",
-        payOrStage: "Scale IV–VII / Specialist CTC • Screening, GD/Case & Interview",
-        url: "https://sbi.bank.in/web/careers/current-openings"
+        cadre: "SCALE_4_PLUS",
+        cadre_label: "Scale IV & Above (SMGS-IV+)",
+        bank: "Reserve Bank of India & State Bank of India (SCO / Lateral)",
+        role: "RBI Officers & SBI Senior / Specialist Cadre Roles (Chief Manager / GM+)",
+        eligibility: "Relevant degree / MBA / CA / engineering or domain credential with substantial senior/specialist experience per notification.",
+        application_window: "Active / Rolling SCO Notices (Dec 2026)",
+        source_url: "https://sbi.bank.in/web/careers/current-openings"
       }
     ];
 
-    let activeCadre = "ALL";
+    let allVacancies = [...FALLBACK_VACANCIES];
+    let currentCadre = "ALL";
     let jobQuery = "";
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function renderJobs() {
       const grid = document.getElementById("jobs-grid");
       const q = jobQuery.trim().toLowerCase();
 
-      const list = BANKING_JOBS.filter(j => {
-        const cadreOk = activeCadre === "ALL" || j.cadre === activeCadre;
+      const list = allVacancies.filter(j => {
+        const cadreOk = currentCadre === "ALL" || j.cadre === currentCadre;
         if (!cadreOk) return false;
         if (!q) return true;
-        return [j.cadreLabel, j.title, j.bank, j.qualification, j.age, j.experience, j.payOrStage]
-          .join(" ")
-          .toLowerCase()
-          .includes(q);
+        return `${j.cadre_label} ${j.bank} ${j.role} ${j.eligibility} ${j.application_window}`.toLowerCase().includes(q);
       });
 
       if (!list.length) {
-        grid.innerHTML = `<div class="state-msg">No banking positions match this cadre or search filter.</div>`;
+        grid.innerHTML = `<div class="state-msg">No banking openings match this cadre or search filter.</div>`;
         return;
       }
 
@@ -1188,38 +1062,52 @@
         <article class="job-card">
           <div>
             <div class="job-top">
-              <span class="cadre-pill">${escapeHtml(j.cadreLabel)}</span>
-              <span class="status-tag">${escapeHtml(j.status)}</span>
+              <span class="cadre-pill">${escapeHtml(j.cadre_label)}</span>
+              <span class="window-tag">${escapeHtml(j.application_window)}</span>
             </div>
-            <h3 class="job-title">${escapeHtml(j.title)}</h3>
-            <div class="job-bank">${escapeHtml(j.bank)}</div>
+            <div class="job-bank" style="margin-top: 10px;">${escapeHtml(j.bank)}</div>
+            <h3 class="job-role" style="margin-top: 4px;">${escapeHtml(j.role)}</h3>
           </div>
-
-          <div class="job-specs">
-            <div class="spec-box"><strong>Qualification</strong>${escapeHtml(j.qualification)}</div>
-            <div class="spec-box"><strong>Age Limit</strong>${escapeHtml(j.age)}</div>
-            <div class="spec-box"><strong>Experience</strong>${escapeHtml(j.experience)}</div>
-            <div class="spec-box"><strong>Pay / Selection</strong>${escapeHtml(j.payOrStage)}</div>
-          </div>
-
+          <div class="job-meta"><strong>Eligibility:</strong> ${escapeHtml(j.eligibility)}</div>
           <div class="job-foot">
-            <span>Verify official notification</span>
-            <a class="source-link" href="${escapeHtml(j.url)}" target="_blank" rel="noopener noreferrer">Official Portal ↗</a>
+            <span>Verify official PDF &amp; cut-off dates</span>
+            <a class="source-link" href="${escapeHtml(j.source_url)}" target="_blank" rel="noopener noreferrer">Official Portal ↗</a>
           </div>
         </article>
       `).join("");
     }
 
-    document.querySelectorAll(".cadre-btn[data-cadre]").forEach(btn => {
+    async function loadVacancies() {
+      const label = document.getElementById("vacancies-sync-label");
+      try {
+        const { data, error } = await db
+          .from("bank_vacancies")
+          .select("*")
+          .eq("is_active", true)
+          .order("sort_order", { ascending: true });
+
+        if (!error && Array.isArray(data) && data.length > 0) {
+          allVacancies = data;
+          label.textContent = `FinchGrid Live • ${data.length} Active Cadre Tracks`;
+          renderJobs();
+          return;
+        }
+      } catch (_) {}
+
+      label.textContent = "Clerical • Scale I • Scale II • Scale III • Scale IV & Above";
+      renderJobs();
+    }
+
+    document.querySelectorAll(".cadre-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".cadre-btn[data-cadre]").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".cadre-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        activeCadre = btn.dataset.cadre;
+        currentCadre = btn.dataset.cadre;
         renderJobs();
       });
     });
 
-    document.getElementById("job-search-input").addEventListener("input", e => {
+    document.getElementById("job-search").addEventListener("input", e => {
       jobQuery = e.target.value;
       renderJobs();
     });
@@ -1338,24 +1226,6 @@
             explanation: `This brief was filed under ${picked.regulator_or_outlet}.`
           });
         }
-
-        const withFigures = validItems.find(x => x.key_figures && x.key_figures !== "None mentioned" && String(x.key_figures).length < 90);
-        if (withFigures) {
-          const shortT = withFigures.title.length > 90 ? withFigures.title.slice(0, 87) + "..." : withFigures.title;
-          const figOpts = shuffleArray([
-            withFigures.key_figures,
-            "No numerical limits or rates specified",
-            "Applicable only to overseas branches",
-            "Deferred to next financial year"
-          ]);
-          pool.push({
-            topic: "Key Figures Check",
-            question: `Which key figure or limit is highlighted for "${shortT}"?`,
-            options: figOpts,
-            answer: figOpts.indexOf(withFigures.key_figures),
-            explanation: `Key figures recorded in the brief: ${withFigures.key_figures}.`
-          });
-        }
       }
 
       activeQuizQuestions = shuffleArray(pool).slice(0, 5);
@@ -1432,9 +1302,129 @@
     let currentFilter = "ALL";
     let searchQuery = "";
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g,
+    function formatDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function updateStats(items) {
+      document.getElementById("stat-total").textContent = items.length;
+      document.getElementById("stat-reg").textContent = items.filter(x => x.source_type === "REGULATOR").length;
+      document.getElementById("stat-govt").textContent = items.filter(x => x.source_type === "GOVT").length;
+      document.getElementById("stat-news").textContent = items.filter(x => x.source_type === "NEWS").length;
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cards-grid");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = allCirculars.filter(item => {
+        const matchesType = currentFilter === "ALL" || item.source_type === currentFilter;
+        if (!matchesType) return false;
+        if (!q) return true;
+        const hay = [
+          item.title,
+          item.regulator_or_outlet,
+          item.key_figures,
+          item.exam_takeaway,
+          ...(Array.isArray(item.ai_summary) ? item.ai_summary : []),
+          ...(Array.isArray(item.tags) ? item.tags : [])
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="state-msg">No matching briefs found for this filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const bullets = Array.isArray(item.ai_summary) && item.ai_summary.length
+          ? `<ul class="summary-list">${item.ai_summary.map(b => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
+          : "";
+
+        const figures = item.key_figures && item.key_figures !== "None mentioned"
+          ? `<div class="figures-box"><strong>Key Figures &amp; Limits</strong>${escapeHtml(item.key_figures)}</div>`
+          : "";
+
+        const takeaway = item.exam_takeaway
+          ? `<div class="takeaway"><strong>Compliance &amp; Exam Takeaway</strong>${escapeHtml(item.exam_takeaway)}</div>`
+          : "";
+
+        const tags = Array.isArray(item.tags)
+          ? item.tags.map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join("")
+          : "";
+
+        return `
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="badge">${escapeHtml(item.regulator_or_outlet)}</span>
+                <span class="date-text">${formatDate(item.published_at)}</span>
+              </div>
+              <h2 class="card-title">${escapeHtml(item.title)}</h2>
+            </div>
+
+            ${bullets}
+            ${figures}
+            ${takeaway}
+
+            <div class="card-footer">
+              <div class="tags">${tags}</div>
+              <a class="source-link" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener noreferrer">
+                Official Source ↗
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function loadCirculars() {
+      const statusEl = document.getElementById("sync-status");
+      const grid = document.getElementById("cards-grid");
+
+      const { data, error } = await db
+        .from("circulars")
+        .select("*")
+        .order("published_at", { ascending: false })
+        .limit(80);
+
+      if (error) {
+        statusEl.textContent = "Feed Error";
+        grid.innerHTML = `<div class="state-msg">Could not load briefs: ${escapeHtml(error.message)}</div>`;
+        buildQuizFromCirculars([]);
+        return;
+      }
+
+      const rawItems = data || [];
+      allCirculars = await Promise.all(rawItems.map(normalizeItemToEnglish));
+      statusEl.textContent = `Live • ${allCirculars.length} Briefs`;
+      updateStats(allCirculars);
+      renderCards();
+      buildQuizFromCirculars(allCirculars);
+    }
+
+    document.querySelectorAll(".filter-btn[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn[data-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderCards();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    renderJobs();
+    loadVacancies();
+    buildQuizFromCirculars([]);
+    syncRatesInBackground();
+    loadCirculars();
+  </script>
+</body>
+</html>
