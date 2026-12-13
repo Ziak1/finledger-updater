@@ -3,28 +3,51 @@ import os
 import re
 import time
 from datetime import datetime, timezone
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 import feedparser
 from google import genai
 from google.genai import types
 
-SUPABASE_URL = "https://flbzoycmfrmzeuhiucje.supabase.co"
+DEFAULT_SUPABASE_URL = "https://flbzoycmfrmzeuhiucje.supabase.co"
 
 
 def clean_secret(name: str) -> str:
     return re.sub(r"\s+", "", os.environ.get(name, ""))
 
 
-SUPABASE_SERVICE_KEY = (
-    clean_secret("SUPABASE_SERVICE_KEY") or clean_secret("SUPABASE_SECRET_KEY")
-)
+def clean_supabase_url() -> str:
+    value = clean_secret("SUPABASE_URL")
+    try:
+        parsed = urlsplit(value)
+        if (
+            parsed.scheme in {"http", "https"}
+            and parsed.netloc
+            and not parsed.query
+            and not parsed.fragment
+        ):
+            return value.rstrip("/")
+    except (TypeError, ValueError):
+        pass
+    return DEFAULT_SUPABASE_URL
+
+
+SUPABASE_URL = clean_supabase_url()
+SUPABASE_SERVICE_KEY = clean_secret("SUPABASE_SERVICE_KEY")
+SUPABASE_KEY_NAME = "SUPABASE_SERVICE_KEY"
+if not SUPABASE_SERVICE_KEY:
+    SUPABASE_SERVICE_KEY = clean_secret("SUPABASE_SECRET_KEY")
+    SUPABASE_KEY_NAME = "SUPABASE_SECRET_KEY"
 GEMINI_API_KEY = clean_secret("GEMINI_API_KEY")
 
 if not SUPABASE_SERVICE_KEY:
     raise RuntimeError("Missing SUPABASE_SERVICE_KEY or SUPABASE_SECRET_KEY secret.")
 if not GEMINI_API_KEY:
     raise RuntimeError("Missing GEMINI_API_KEY secret.")
+
+print(f"Supabase URL: {SUPABASE_URL}")
+print(f"{SUPABASE_KEY_NAME} length: {len(SUPABASE_SERVICE_KEY)}")
+print(f"GEMINI_API_KEY length: {len(GEMINI_API_KEY)}")
 
 FEEDS = [
     {
