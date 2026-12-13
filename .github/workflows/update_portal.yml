@@ -1,12 +1,10 @@
 name: Update Banking Portal Data
 
 on:
-  schedule:
-    - cron: "0 */3 * * *"
   workflow_dispatch:
-
-permissions:
-  contents: read
+  schedule:
+    - cron: "30 1 * * *"
+    - cron: "30 13 * * *"
 
 jobs:
   ingest-and-summarize:
@@ -21,8 +19,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: |
-          pip install feedparser httpx google-genai
+        run: pip install --upgrade pip && pip install feedparser google-genai
 
       - name: Run ingestion & summarization script
         env:
