@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import time
 from datetime import datetime, timezone
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -14,11 +15,33 @@ GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 
 FEEDS = [
     {
+        "source_type": "REGULATOR",
+        "regulator_or_outlet": "RBI Press Releases",
+        "url": "https://rbi.org.in/pressreleases_rss.xml",
+    },
+    {
+        "source_type": "REGULATOR",
+        "regulator_or_outlet": "RBI Notifications",
+        "url": "https://rbi.org.in/notifications_rss.xml",
+    },
+    {
+        "source_type": "REGULATOR",
+        "regulator_or_outlet": "SEBI",
+        "url": "https://www.sebi.gov.in/sebirss.xml",
+    },
+    {
         "source_type": "GOVT",
         "regulator_or_outlet": "PIB Finance",
         "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
     },
+    {
+        "source_type": "NEWS",
+        "regulator_or_outlet": "ET Banking & Finance",
+        "url": "https://economictimes.indiatimes.com/industry/banking/finance/rssfeeds/13358259.cms",
+    },
 ]
+
+MAX_ITEMS_PER_FEED = 3
 
 SYSTEM_PROMPT = """You are an Indian banking, regulatory, and exam-prep analyst.
 Given a news/circular title, link, and summary snippet, return ONLY valid JSON with keys:
@@ -55,6 +78,23 @@ def already_exists(source_url: str) -> bool:
     return bool(rows)
 
 
+def fetch_feed(url: str):
+    req = Request(
+        url,
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/131.0.0.0 Safari/537.36"
+            ),
+            "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+        },
+    )
+    with urlopen(req, timeout=25) as resp:
+        xml_bytes = resp.read()
+    return feedparser.parse(xml_bytes)
+
+
 def summarize_with_gemini(ai_client: genai.Client, title: str, link: str, summary_text: str) -> dict:
     prompt = f"Title: {title}\nURL: {link}\nSnippet: {summary_text[:1500]}"
     response = ai_client.models.generate_content(
@@ -63,6 +103,7 @@ def summarize_with_gemini(ai_client: genai.Client, title: str, link: str, summar
         config=types.GenerateContentConfig(
             system_instruction=SYSTEM_PROMPT,
             response_mime_type="application/json",
+            temperature=0.2,
         ),
     )
     raw = (response.text or "").strip()
@@ -81,29 +122,39 @@ def main() -> None:
     inserted_count = 0
 
     for feed in FEEDS:
-        print(f"Fetching feed: {feed['regulator_or_outlet']}")
-        parsed = feedparser.parse(feed["url"])
-        if getattr(parsed, "bozo", 0) and not parsed.entries:
-            print(f"Warning: Could not parse feed cleanly: {getattr(parsed, 'bozo_exception', 'unknown error')}")
+        name = feed["regulator_or_outlet"]
+        print(f"Fetching feed: {name}")
+        try:
+            parsed = fetch_feed(feed["url"])
+        except Exception as exc:
+            print(f"Skipping {name} due to fetch error: {exc}")
             continue
 
-        for entry in parsed.entries[:3]:
+        entries = getattr(parsed, "entries", []) or []
+        print(f"Found {len(entries)} entries in {name}")
+
+        for entry in entries[:MAX_ITEMS_PER_FEED]:
             link = (entry.get("link") or "").strip()
             title = (entry.get("title") or "").strip()
             if not link or not title:
                 continue
 
             if already_exists(link):
-                print(f"Skipping existing item: {title[:60]}")
+                print(f"Already exists, skipping: {title[:60]}")
                 continue
 
             snippet = re.sub(r"<[^>]+>", " ", entry.get("summary") or "")
             snippet = re.sub(r"\s+", " ", snippet).strip()
 
-            ai_data = summarize_with_gemini(ai_client, title, link, snippet)
+            try:
+                ai_data = summarize_with_gemini(ai_client, title, link, snippet)
+            except Exception as exc:
+                print(f"Gemini error on '{title[:50]}': {exc}")
+                continue
+
             row = {
                 "source_type": feed["source_type"],
-                "regulator_or_outlet": feed["regulator_or_outlet"],
+                "regulator_or_outlet": name,
                 "title": title,
                 "source_url": link,
                 "published_at": datetime.now(timezone.utc).isoformat(),
@@ -116,6 +167,7 @@ def main() -> None:
             supabase_request("POST", "/rest/v1/circulars", row)
             inserted_count += 1
             print(f"Inserted draft: {title[:60]}")
+            time.sleep(1)
 
     print(f"Done. Inserted {inserted_count} new draft circular(s).")
 
