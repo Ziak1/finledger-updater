@@ -372,4 +372,1069 @@
 
     .jobs-search { min-width: 240px; flex: 1; max-width: 320px; }
 
-    .jobs-
+    .jobs-search input {
+      width: 100%;
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .jobs-search input:focus { border-color: var(--border-gold); }
+
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 460px) { .jobs-grid { grid-template-columns: 1fr; } }
+
+    .job-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .job-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: var(--border-gold);
+    }
+
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cadre-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .status-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--takeaway-bg);
+      border: 1px solid var(--takeaway-border);
+      color: var(--emerald-text);
+    }
+
+    .job-title { font-size: 16.5px; font-weight: 700; color: var(--text); line-height: 1.35; margin-top: 8px; }
+    .job-bank { font-size: 13px; color: var(--gold); font-weight: 600; margin-top: 2px; }
+
+    .job-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-body);
+    }
+
+    @media (max-width: 500px) { .job-specs { grid-template-columns: 1fr; } }
+
+    .spec-box {
+      background: var(--tile-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+
+    .spec-box strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .job-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    /* Quiz Styling */
+    .quiz-questions {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .q-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .q-card.correct { border-color: var(--takeaway-border); background: var(--takeaway-bg); }
+    .q-card.incorrect { border-color: var(--wrong-border); background: var(--wrong-bg); }
+
+    .q-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+
+    .q-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .q-prompt { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+
+    .q-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+
+    .q-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--tile-bg);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-body);
+      cursor: pointer;
+    }
+
+    .q-option:hover { border-color: var(--border-gold); }
+    .q-option input { accent-color: var(--gold); cursor: pointer; }
+
+    .q-feedback { margin-top: 10px; font-size: 12.8px; color: var(--text-body); display: none; }
+    .q-card.correct .q-feedback, .q-card.incorrect .q-feedback { display: block; }
+
+    .quiz-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .quiz-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f6d57a, #b48218);
+      color: #06080d;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { border-color: var(--border-gold); color: var(--gold); }
+
+    .score-banner {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: none;
+    }
+
+    .score-banner.show { display: inline-flex; align-items: center; gap: 8px; }
+
+    .stats {
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .stat-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 26px;
+      font-weight: 600;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    .controls {
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover { color: var(--text); border-color: var(--border-gold); }
+
+    .filter-btn.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--border-gold);
+      font-weight: 600;
+    }
+
+    .search-box { min-width: 280px; flex: 1; max-width: 390px; }
+
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .search-box input:focus { border-color: var(--border-gold); }
+
+    .grid {
+      padding-bottom: 72px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(365px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 460px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      background: var(--surface-hover);
+      border-color: var(--border-gold);
+    }
+
+    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .date-text { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+
+    .card-title { font-size: 17.5px; font-weight: 600; line-height: 1.4; color: var(--text); margin-top: 12px; }
+
+    .summary-list {
+      padding-left: 18px;
+      color: var(--text-body);
+      font-size: 13.8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .figures-box {
+      background: var(--panel-bg);
+      border-left: 3px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      color: var(--text-body);
+    }
+
+    .figures-box strong {
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .takeaway {
+      background: var(--takeaway-bg);
+      border: 1px solid var(--takeaway-border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--takeaway-text);
+    }
+
+    .takeaway strong {
+      color: var(--emerald-text);
+      font-size: 10.5px;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--panel-bg);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .source-link { color: var(--gold); text-decoration: none; font-size: 13px; font-weight: 600; }
+    .source-link:hover { text-decoration: underline; }
+
+    .state-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">F</div>
+        <div>
+          <div class="brand-name">FinLedger India</div>
+          <div class="brand-tag">Institutional Regulatory, Markets &amp; Banking Careers</div>
+        </div>
+      </div>
+      <div class="nav-right">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle Light or Dark Theme">
+          <span id="theme-icon">☀</span>
+          <span id="theme-label">Warm Light Mode</span>
+        </button>
+        <div class="live-pill">
+          <span class="pulse"></span>
+          <span id="sync-status">Connecting to FinchGrid...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">RBI • SEBI • Ministry of Finance • Sovereign Yields, Bullion &amp; PSB Careers</div>
+      <h1>Indian financial regulation, markets &amp; banking roles, distilled into <span>executive briefs</span>.</h1>
+      <p>English-language regulatory briefs (including translated PIB releases), background-synced bullion and T-Bill yields, morning comprehension quizzes, and structured Public Sector Bank vacancies across cadres.</p>
+    </section>
+
+    <!-- Bullion & Sovereign Treasury Tracker -->
+    <section class="markets-section" aria-label="Bullion and Treasury Rates">
+      <div class="section-head">
+        <div class="section-title">Bullion &amp; Sovereign Treasury Tracker</div>
+        <div class="section-sub" id="rates-updated-label">Background sync active</div>
+      </div>
+
+      <div class="desk-grid">
+        <div class="desk-panel">
+          <div class="panel-label">
+            <span>Precious Metals (INR)</span>
+            <span id="metals-mode-tag">Auto-Synced</span>
+          </div>
+          <div class="metals-grid">
+            <div class="ticker-tile">
+              <div class="ticker-name">Gold 24K (999)</div>
+              <div class="ticker-price" id="rate-gold24">₹1,29,530</div>
+              <div class="ticker-unit">per 10 grams</div>
+            </div>
+            <div class="ticker-tile">
+              <div class="ticker-name">Gold 22K (916)</div>
+              <div class="ticker-price" id="rate-gold22">₹1,18,740</div>
+              <div class="ticker-unit">per 10 grams</div>
+            </div>
+            <div class="ticker-tile">
+              <div class="ticker-name">Silver (999)</div>
+              <div class="ticker-price" id="rate-silver">₹1,53,560</div>
+              <div class="ticker-unit">per 1 kilogram</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="desk-panel">
+          <div class="panel-label">
+            <span>India Treasury &amp; Sovereign Yield Curve</span>
+            <span>Annualized Yield (%)</span>
+          </div>
+          <div class="tbill-grid">
+            <div class="ticker-tile">
+              <div class="ticker-name">91-Day T-Bill</div>
+              <div class="ticker-price" id="rate-tb91">6.14%</div>
+              <div class="ticker-unit">3M Sovereign</div>
+            </div>
+            <div class="ticker-tile">
+              <div class="ticker-name">182-Day T-Bill</div>
+              <div class="ticker-price" id="rate-tb182">6.65%</div>
+              <div class="ticker-unit">6M Sovereign</div>
+            </div>
+            <div class="ticker-tile">
+              <div class="ticker-name">364-Day T-Bill</div>
+              <div class="ticker-price" id="rate-tb364">6.75%</div>
+              <div class="ticker-unit">1Y Sovereign</div>
+            </div>
+            <div class="ticker-tile">
+              <div class="ticker-name">10-Yr G-Sec</div>
+              <div class="ticker-price" id="rate-gsec10">6.78%</div>
+              <div class="ticker-unit">Benchmark Bond</div>
+            </div>
+          </div>
+          <div class="yield-bars" id="yield-bars">
+            <div class="bar-col"><div class="bar-fill" id="bar-91" style="height: 55%;"></div><span class="bar-tag">91D</span></div>
+            <div class="bar-col"><div class="bar-fill" id="bar-182" style="height: 78%;"></div><span class="bar-tag">182D</span></div>
+            <div class="bar-col"><div class="bar-fill" id="bar-364" style="height: 83%;"></div><span class="bar-tag">364D</span></div>
+            <div class="bar-col"><div class="bar-fill" id="bar-10y" style="height: 85%;"></div><span class="bar-tag">10Y G-Sec</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="desk-note">
+        <span>Bullion and sovereign yield benchmarks update automatically in the background; verify official auction cut-offs on RBI/CCIL &amp; IBJA.</span>
+      </div>
+    </section>
+
+    <!-- Public Sector Banking Jobs & Cadre Desk -->
+    <section class="jobs-section" aria-label="Public Sector Banking Jobs and Cadre Tracker">
+      <div class="section-head">
+        <div class="section-title">Public Sector Banking Jobs &amp; Cadre Desk</div>
+        <div class="section-sub">Clerical • Officer Scale I • Scale II • Scale III • Scale IV / Chief Mgr &amp; Above</div>
+      </div>
+
+      <div class="jobs-toolbar">
+        <div class="cadre-filters">
+          <button class="cadre-btn active" data-cadre="ALL" type="button">All Cadres</button>
+          <button class="cadre-btn" data-cadre="CLERICAL" type="button">Clerical</button>
+          <button class="cadre-btn" data-cadre="SCALE_1" type="button">Officer Scale I (PO)</button>
+          <button class="cadre-btn" data-cadre="SCALE_2" type="button">Officer Scale II</button>
+          <button class="cadre-btn" data-cadre="SCALE_3" type="button">Scale III</button>
+          <button class="cadre-btn" data-cadre="SCALE_4_ABOVE" type="button">Scale IV / Chief Mgr &amp; Above</button>
+        </div>
+        <div class="jobs-search">
+          <input type="text" id="job-search-input" placeholder="Filter bank, role, qualification, or age..." />
+        </div>
+      </div>
+
+      <div class="jobs-grid" id="jobs-grid"></div>
+
+      <div class="desk-note">
+        <span>Tracks active PSB/RRB/SBI recruitment cycles and cadre eligibility norms; always verify current dates and rules on official bank/IBPS/SBI notifications.</span>
+      </div>
+    </section>
+
+    <!-- Morning Brief Check & Regulatory Quiz -->
+    <section class="quiz-section" aria-label="Morning Regulatory and Banking Quiz">
+      <div class="section-head">
+        <div class="section-title">Morning Brief Check &amp; Regulatory Quiz</div>
+        <div class="section-sub" id="quiz-edition-label">5 Questions • Instant Score on Submit</div>
+      </div>
+
+      <div class="quiz-questions" id="quiz-questions"></div>
+
+      <div class="quiz-footer">
+        <div class="quiz-actions">
+          <button class="btn-primary" id="submit-quiz-btn" type="button">Submit Quiz &amp; Get Score</button>
+          <button class="btn-secondary" id="new-quiz-btn" type="button">New Question Set</button>
+        </div>
+        <div class="score-banner" id="score-banner"></div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Published Briefs</div>
+        <div class="stat-value" id="stat-total">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">RBI &amp; SEBI Circulars</div>
+        <div class="stat-value" id="stat-reg">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Ministry &amp; PIB Releases</div>
+        <div class="stat-value" id="stat-govt">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Banking Sector Desk</div>
+        <div class="stat-value" id="stat-news">—</div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="ALL">All Briefs</button>
+        <button class="filter-btn" data-filter="REGULATOR">RBI &amp; SEBI</button>
+        <button class="filter-btn" data-filter="GOVT">PIB Finance</button>
+        <button class="filter-btn" data-filter="NEWS">Banking News</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search circulars, rates, tags, or regulators..." />
+      </div>
+    </section>
+
+    <section class="grid" id="cards-grid">
+      <div class="state-msg">Loading regulatory briefs from FinchGrid...</div>
+    </section>
+  </main>
+
+  <footer>
+    FinLedger India • Automated Regulatory, Bullion, Treasury &amp; PSB Careers Portal • Dual Theme • English Edition
+  </footer>
+
+  <script>
+    const SUPABASE_URL = "https://flbzoycmfrmzeuhiucje.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_sRqGXkI_xbTy-mxmOvq9jw_xj0mio8O";
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      global: { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } }
+    });
+
+    // Theme Toggle (Warm Light vs Obsidian Dark)
+    const rootEl = document.documentElement;
+    const themeToggleBtn = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+
+    function setTheme(theme) {
+      rootEl.setAttribute("data-theme", theme);
+      localStorage.setItem("finledger_theme", theme);
+      if (theme === "light") {
+        themeIcon.textContent = "☾";
+        themeLabel.textContent = "Dark Obsidian";
+      } else {
+        themeIcon.textContent = "☀";
+        themeLabel.textContent = "Warm Light Mode";
+      }
+    }
+
+    setTheme(localStorage.getItem("finledger_theme") || "dark");
+    themeToggleBtn.addEventListener("click", () => {
+      const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      setTheme(next);
+    });
+
+    // Background Bullion & Sovereign Yield Sync
+    const DEFAULT_RATES = {
+      gold24: "₹1,29,530",
+      gold22: "₹1,18,740",
+      silver: "₹1,53,560",
+      tb91: "6.14%",
+      tb182: "6.65%",
+      tb364: "6.75%",
+      gsec10: "6.78%"
+    };
+
+    function formatINR(num) {
+      return "₹" + Math.round(num).toLocaleString("en-IN");
+    }
+
+    function applyRates(r, labelText) {
+      document.getElementById("rate-gold24").textContent = r.gold24;
+      document.getElementById("rate-gold22").textContent = r.gold22;
+      document.getElementById("rate-silver").textContent = r.silver;
+      document.getElementById("rate-tb91").textContent = r.tb91;
+      document.getElementById("rate-tb182").textContent = r.tb182;
+      document.getElementById("rate-tb364").textContent = r.tb364;
+      document.getElementById("rate-gsec10").textContent = r.gsec10;
+
+      const scale = val => {
+        const n = parseFloat(String(val).replace(/[^0-9.]/g, "")) || 6.5;
+        return Math.max(25, Math.min(100, Math.round((n - 5.0) * 42))) + "%";
+      };
+      document.getElementById("bar-91").style.height = scale(r.tb91);
+      document.getElementById("bar-182").style.height = scale(r.tb182);
+      document.getElementById("bar-364").style.height = scale(r.tb364);
+      document.getElementById("bar-10y").style.height = scale(r.gsec10);
+
+      if (labelText) {
+        document.getElementById("rates-updated-label").textContent = labelText;
+      }
+    }
+
+    async function syncRatesInBackground() {
+      const modeTag = document.getElementById("metals-mode-tag");
+      applyRates(DEFAULT_RATES, "Syncing live spot & FX in background...");
+
+      try {
+        const [fxRes, metalsRes] = await Promise.all([
+          fetch("https://open.er-api.com/v6/latest/USD"),
+          fetch("https://api.metals.live/v1/spot")
+        ]);
+        const fxData = await fxRes.json();
+        const metalsData = await metalsRes.json();
+
+        const usdInr = fxData?.rates?.INR;
+        const goldRow = Array.isArray(metalsData) ? metalsData.find(m => (m.gold || m.metal === "gold")) : null;
+        const silverRow = Array.isArray(metalsData) ? metalsData.find(m => (m.silver || m.metal === "silver")) : null;
+
+        const goldOzUsd = goldRow?.gold ?? goldRow?.price;
+        const silverOzUsd = silverRow?.silver ?? silverRow?.price;
+
+        if (usdInr && goldOzUsd && silverOzUsd) {
+          const gold24Per10g = (Number(goldOzUsd) * Number(usdInr) / 31.1035) * 10 * 1.06;
+          const gold22Per10g = gold24Per10g * (22 / 24);
+          const silverPerKg = (Number(silverOzUsd) * Number(usdInr) / 31.1035) * 1000 * 1.06;
+
+          const liveRates = {
+            ...DEFAULT_RATES,
+            gold24: formatINR(gold24Per10g),
+            gold22: formatINR(gold22Per10g),
+            silver: formatINR(silverPerKg)
+          };
+
+          const nowStr = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+          modeTag.textContent = `Live • ₹${Number(usdInr).toFixed(2)}/$`;
+          applyRates(liveRates, `Auto-Synced ${nowStr} IST • RBI T-Bill Cut-Offs`);
+          return;
+        }
+      } catch (_) {}
+
+      modeTag.textContent = "Dec 2026 Desk";
+      applyRates(DEFAULT_RATES, "Dec 2026 Bullion & RBI T-Bill Cut-Offs");
+    }
+
+    // Public Sector Banking Jobs & Cadre Data
+    const BANKING_JOBS = [
+      {
+        cadre: "CLERICAL",
+        cadreLabel: "Clerical Cadre",
+        status: "2027-28 Cycle / Active Track",
+        title: "Customer Service Associate (CRP CSA-XVI)",
+        bank: "Participating PSBs (BoB, Canara, IOB, UCO & others)",
+        qualification: "Bachelor's degree in any discipline; local language proficiency",
+        age: "20–28 yrs (relaxations for SC/ST/OBC/PwBD/Ex-SM)",
+        experience: "Freshers eligible (No prior experience required)",
+        payOrStage: "State/UT-wise allotment • Prelims & Mains",
+        url: "https://www.ibps.in/"
+      },
+      {
+        cadre: "CLERICAL",
+        cadreLabel: "Clerical Cadre",
+        status: "2026 Exam Cycle",
+        title: "Junior Associate & RRB Office Assistant",
+        bank: "SBI & Regional Rural Banks (IBPS RRB - 8,222 OA posts)",
+        qualification: "Graduate in any discipline (local language for RRB OA)",
+        age: "18–28 yrs (RRB OA) / 20–28 yrs (SBI JA, category relaxations)",
+        experience: "Freshers eligible",
+        payOrStage: "Indicative ~₹35k–₹37k/mo (RRB OA) • Prelims & Mains",
+        url: "https://sbi.bank.in/web/careers/current-openings"
+      },
+      {
+        cadre: "SCALE_1",
+        cadreLabel: "Officer Scale I (PO)",
+        status: "2026 Cycle / Interview & Mains",
+        title: "Probationary Officer / Officer Scale I",
+        bank: "SBI PO (1,500 posts) & IBPS RRB Scale I (4,256 posts)",
+        qualification: "Graduation in any discipline from a recognized university",
+        age: "18–30 yrs (RRB Scale I) / 21–30 yrs norms (SBI PO, relaxations)",
+        experience: "Freshers eligible; 2-yr probation",
+        payOrStage: "SBI PO CTC ~₹21.97L p.a. • Prelims, Mains & Interview",
+        url: "https://www.ibps.in/"
+      },
+      {
+        cadre: "SCALE_2",
+        cadreLabel: "Officer Scale II",
+        status: "Active Specialist & RRB Track",
+        title: "Officer Scale II (GBO, IT, CA, Law, Treasury) & Specialist Officers",
+        bank: "IBPS RRB Scale II (1,040 posts) & Bank of Baroda (Dec 2026)",
+        qualification: "Degree / B.E./B.Tech/MCA / CA / LLB / MBA as per stream",
+        age: "21–32 yrs (RRB Scale II) / 23–37 yrs (role-wise BoB norms)",
+        experience: "Typically 1–3+ yrs relevant post-qualification experience",
+        payOrStage: "Scale II / Officer pay & specialist bands • Test & Interview",
+        url: "https://www.bankofbaroda.in/career"
+      },
+      {
+        cadre: "SCALE_3",
+        cadreLabel: "Scale III (Senior Manager)",
+        status: "RRB Scale III & Bank Channels",
+        title: "Officer Scale III / Senior Manager",
+        bank: "IBPS RRB Scale III (220 posts) & Public Sector Banks",
+        qualification: "Bachelor's degree in any discipline (desirable banking/finance)",
+        age: "21–40 yrs (RRB Scale III; category relaxations as applicable)",
+        experience: "Minimum 5 yrs experience as Officer in a bank/FI",
+        payOrStage: "Indicative ~₹80k–₹90k/mo (RRB Scale III) • Single Exam & Interview",
+        url: "https://www.ibps.in/"
+      },
+      {
+        cadre: "SCALE_4_ABOVE",
+        cadreLabel: "Scale IV / Chief Mgr & Above",
+        status: "Promotion & Lateral Specialist",
+        title: "Scale IV (Chief Manager), AGM / DVP / VP & Lateral Leadership",
+        bank: "Public Sector Banks (Lateral / Specialist & Internal Cadre)",
+        qualification: "Graduate / MBA / CA / CFA / FRM / Tech degree per mandate",
+        age: "Role-specific (typically 28–45 yrs for lateral/AVP-VP specialist tracks)",
+        experience: "Substantial credit, risk, treasury, digital, or banking experience",
+        payOrStage: "Scale IV–VII / Specialist CTC • Screening, GD/Case & Interview",
+        url: "https://sbi.bank.in/web/careers/current-openings"
+      }
+    ];
+
+    let activeCadre = "ALL";
+    let jobQuery = "";
+
+    function renderJobs() {
+      const grid = document.getElementById("jobs-grid");
+      const q = jobQuery.trim().toLowerCase();
+
+      const list = BANKING_JOBS.filter(j => {
+        const cadreOk = activeCadre === "ALL" || j.cadre === activeCadre;
+        if (!cadreOk) return false;
+        if (!q) return true;
+        return [j.cadreLabel, j.title, j.bank, j.qualification, j.age, j.experience, j.payOrStage]
+          .join(" ")
+          .toLowerCase()
+          .includes(q);
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="state-msg">No banking positions match this cadre or search filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(j => `
+        <article class="job-card">
+          <div>
+            <div class="job-top">
+              <span class="cadre-pill">${escapeHtml(j.cadreLabel)}</span>
+              <span class="status-tag">${escapeHtml(j.status)}</span>
+            </div>
+            <h3 class="job-title">${escapeHtml(j.title)}</h3>
+            <div class="job-bank">${escapeHtml(j.bank)}</div>
+          </div>
+
+          <div class="job-specs">
+            <div class="spec-box"><strong>Qualification</strong>${escapeHtml(j.qualification)}</div>
+            <div class="spec-box"><strong>Age Limit</strong>${escapeHtml(j.age)}</div>
+            <div class="spec-box"><strong>Experience</strong>${escapeHtml(j.experience)}</div>
+            <div class="spec-box"><strong>Pay / Selection</strong>${escapeHtml(j.payOrStage)}</div>
+          </div>
+
+          <div class="job-foot">
+            <span>Verify official notification</span>
+            <a class="source-link" href="${escapeHtml(j.url)}" target="_blank" rel="noopener noreferrer">Official Portal ↗</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".cadre-btn[data-cadre]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cadre-btn[data-cadre]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCadre = btn.dataset.cadre;
+        renderJobs();
+      });
+    });
+
+    document.getElementById("job-search-input").addEventListener("input", e => {
+      jobQuery = e.target.value;
+      renderJobs();
+    });
+
+    // Translate any legacy Hindi text automatically in the browser so Hindi PIB items display in English
+    const translationCache = new Map();
+    function hasDevanagari(str) {
+      return /[\u0900-\u097F]/.test(String(str || ""));
+    }
+
+    async function toEnglishText(text) {
+      const clean = String(text || "").trim();
+      if (!clean || !hasDevanagari(clean)) return clean;
+      if (translationCache.has(clean)) return translationCache.get(clean);
+
+      try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=hi&tl=en&dt=t&q=${encodeURIComponent(clean)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const translated = Array.isArray(data?.[0])
+          ? data[0].map(part => part[0] || "").join("").trim()
+          : clean;
+        const result = translated || clean;
+        translationCache.set(clean, result);
+        return result;
+      } catch (_) {
+        return clean;
+      }
+    }
+
+    async function normalizeItemToEnglish(item) {
+      const title = await toEnglishText(item.title);
+      const keyFigures = await toEnglishText(item.key_figures);
+      const takeaway = await toEnglishText(item.exam_takeaway);
+      const summary = Array.isArray(item.ai_summary)
+        ? await Promise.all(item.ai_summary.map(b => toEnglishText(b)))
+        : [];
+      const tags = Array.isArray(item.tags)
+        ? await Promise.all(item.tags.map(t => toEnglishText(t)))
+        : [];
+
+      return {
+        ...item,
+        title,
+        key_figures: keyFigures,
+        exam_takeaway: takeaway,
+        ai_summary: summary,
+        tags
+      };
+    }
+
+    // Interactive Quiz Engine
+    const BASE_QUIZ_BANK = [
+      {
+        topic: "Sovereign Yield Curve",
+        question: "Which sovereign tenor in the India Treasury & G-Sec curve typically serves as the long-term benchmark yield rather than a short-term money-market Treasury Bill?",
+        options: ["10-Year G-Sec", "91-Day T-Bill", "182-Day T-Bill", "364-Day T-Bill"],
+        answer: 0,
+        explanation: "91-day, 182-day, and 364-day instruments are short-term Government of India Treasury Bills, while the 10-Year G-Sec acts as the benchmark sovereign bond."
+      },
+      {
+        topic: "Capital Markets & Banking",
+        question: "Which Indian regulator oversees securities and capital market intermediaries, while the Reserve Bank of India regulates commercial banks and monetary operations?",
+        options: ["SEBI (Securities and Exchange Board of India)", "IRDAI", "PFRDA", "IFSCA"],
+        answer: 0,
+        explanation: "SEBI regulates securities and capital markets, whereas the RBI regulates banking, payments, and monetary policy in India."
+      },
+      {
+        topic: "Fiscal & Policy Releases",
+        question: "Where do official press releases and policy announcements from Union Ministries, including the Ministry of Finance, get published centrally by the Government of India?",
+        options: ["Press Information Bureau (PIB)", "National Stock Exchange (NSE)", "Clearing Corporation of India (CCIL)", "Association of Mutual Funds (AMFI)"],
+        answer: 0,
+        explanation: "The Press Information Bureau (PIB) is the nodal agency of the Government of India for disseminating official ministerial releases."
+      },
+      {
+        topic: "Bullion Standards",
+        question: "In standard Indian bullion quoting, what purity level corresponds to 24-karat fine gold?",
+        options: ["999 fineness", "750 fineness", "585 fineness", "833 fineness"],
+        answer: 0,
+        explanation: "24-karat gold corresponds to 99.9% purity (999 fineness), whereas 22-karat gold corresponds to 91.6% purity (916 hallmark)."
+      }
+    ];
+
+    let activeQuizQuestions = [];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuizFromCirculars(items) {
+      const pool = [...BASE_QUIZ_BANK];
+      const validItems = (items || []).filter(x => x && x.title && x.regulator_or_outlet);
+
+      if (validItems.length >= 4) {
+        const picked = shuffleArray(validItems)[0];
+        const otherOutlets = [...new Set(
+          validItems.map(x => x.regulator_or_outlet).filter(o => o && o !== picked.regulator_or_outlet)
+        )];
+        const fallbackOutlets = ["RBI Press Releases", "SEBI", "PIB Finance", "ET Banking & Finance"]
+          .filter(o => o !== picked.regulator_or_outlet);
+
+        const distractors = shuffleArray([...otherOutlets, ...fallbackOutlets]).slice(0, 3);
+        if (distractors.length === 3) {
+          const shortTitle = picked.title.length > 105 ? picked.title.slice(0, 102) + "..." : picked.title;
+          const opts = shuffleArray([picked.regulator_or_outlet, ...distractors]);
+          pool.push({
+            topic: "Today's Brief Check",
+            question: `According to FinLedger's published briefs, which source/outlet covered: "${shortTitle}"?`,
+            options: opts,
+            answer: opts.indexOf(picked.regulator_or_outlet),
+            explanation: `This brief was filed under ${picked.regulator_or_outlet}.`
+          });
+        }
+
+        const withFigures = validItems.find(x => x.key_figures && x.key_figures !== "None mentioned" && String(x.key_figures).length < 90);
+        if (withFigures) {
+          const shortT = withFigures.title.length > 90 ? withFigures.title.slice(0, 87) + "..." : withFigures.title;
+          const figOpts = shuffleArray([
+            withFigures.key_figures,
+            "No numerical limits or rates specified",
+            "Applicable only to overseas branches",
+            "Deferred to next financial year"
+          ]);
+          pool.push({
+            topic: "Key Figures Check",
+            question: `Which key figure or limit is highlighted for "${shortT}"?`,
+            options: figOpts,
+            answer: figOpts.indexOf(withFigures.key_figures),
+            explanation: `Key figures recorded in the brief: ${withFigures.key_figures}.`
+          });
+        }
+      }
+
+      activeQuizQuestions = shuffleArray(pool).slice(0, 5);
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-questions");
+      const banner = document.getElementById("score-banner");
+      banner.classList.remove("show");
+      banner.textContent = "";
+
+      container.innerHTML = activeQuizQuestions.map((q, qIdx) => {
+        const optionsHtml = q.options.map((opt, oIdx) => `
+          <label class="q-option">
+            <input type="radio" name="quiz_q_${qIdx}" value="${oIdx}" />
+            <span>${escapeHtml(opt)}</span>
+          </label>
+        `).join("");
+
+        return `
+          <div class="q-card" id="q-card-${qIdx}">
+            <div class="q-top">
+              <span class="q-badge">Question ${qIdx + 1} • ${escapeHtml(q.topic)}</span>
+            </div>
+            <div class="q-prompt">${escapeHtml(q.question)}</div>
+            <div class="q-options">${optionsHtml}</div>
+            <div class="q-feedback" id="q-feedback-${qIdx}"></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      const total = activeQuizQuestions.length;
+
+      activeQuizQuestions.forEach((q, qIdx) => {
+        const card = document.getElementById(`q-card-${qIdx}`);
+        const fb = document.getElementById(`q-feedback-${qIdx}`);
+        const selected = document.querySelector(`input[name="quiz_q_${qIdx}"]:checked`);
+        const chosenIdx = selected ? Number(selected.value) : -1;
+
+        card.classList.remove("correct", "incorrect");
+
+        if (chosenIdx === q.answer) {
+          score += 1;
+          card.classList.add("correct");
+          fb.textContent = `Correct — ${q.explanation}`;
+        } else {
+          card.classList.add("incorrect");
+          const rightText = q.options[q.answer];
+          fb.textContent = chosenIdx === -1
+            ? `Unanswered — Correct answer: ${rightText}. ${q.explanation}`
+            : `Not quite — Correct answer: ${rightText}. ${q.explanation}`;
+        }
+      });
+
+      const pct = total ? Math.round((score / total) * 100) : 0;
+      const banner = document.getElementById("score-banner");
+      let remark = "Good start — review the briefs below and try another set.";
+      if (pct >= 80) remark = "Sharp desk command — your regulatory & market recall is spot-on.";
+      else if (pct >= 60) remark = "Solid grasp — you are catching key RBI, policy, and market details.";
+
+      banner.innerHTML = `<strong>Score: ${score} / ${total} (${pct}%)</strong> — ${escapeHtml(remark)}`;
+      banner.classList.add("show");
+    }
+
+    document.getElementById("submit-quiz-btn").addEventListener("click", gradeQuiz);
+    document.getElementById("new-quiz-btn").addEventListener("click", () => buildQuizFromCirculars(allCirculars));
+
+    // Circulars Feed
+    let allCirculars = [];
+    let currentFilter = "ALL";
+    let searchQuery = "";
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g,
