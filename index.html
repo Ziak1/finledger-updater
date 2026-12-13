@@ -6,21 +6,24 @@
   <title>FinLedger India — Regulatory Intelligence</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    body { font-family: Arial, sans-serif; background: #0b0f17; color: #f1f5f9; margin: 0; padding: 24px; }
-    .wrap { max-width: 1120px; margin: 0 auto; }
-    h1 { margin: 0 0 8px; font-size: 28px; color: #facc15; }
-    .sub { color: #94a3b8; margin-bottom: 20px; }
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+    body { font-family: Inter, Arial, sans-serif; background: #0b0f17; color: #f1f5f9; margin: 0; padding: 24px; }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 30px; color: #facc15; }
+    .sub { color: #94a3b8; margin-bottom: 20px; font-size: 14px; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; align-items: center; }
     button, input { padding: 9px 14px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 14px; }
+    input { min-width: 240px; flex: 1; max-width: 360px; }
     button { cursor: pointer; }
     button.active { background: #facc15; color: #0f172a; font-weight: 700; border-color: #facc15; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-    .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 18px; }
-    .meta { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
-    .title { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
-    ul { margin: 0 0 12px; padding-left: 18px; color: #cbd5e1; font-size: 14px; }
-    .box { font-size: 13px; color: #e2e8f0; background: #1e293b; padding: 10px; border-radius: 8px; margin-bottom: 10px; }
-    a { color: #facc15; text-decoration: none; font-weight: 600; font-size: 13px; }
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .meta { font-size: 12px; color: #94a3b8; }
+    .title { font-size: 17px; font-weight: 700; line-height: 1.35; }
+    ul { margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 14px; }
+    li { margin-bottom: 4px; }
+    .box { font-size: 13px; color: #e2e8f0; background: #1e293b; padding: 10px; border-radius: 8px; }
+    a { color: #facc15; text-decoration: none; font-weight: 600; font-size: 13px; margin-top: auto; }
+    a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -39,9 +42,12 @@
 
   <script>
     const SUPABASE_URL = "https://flbzoycmfrmzeuhiucje.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_01U1GfFuV5P_-eZ3fydZ1Q_DooVu36C";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_sRqGXkI_xbTy-mxmOvq9jw_xj0mio8O";
 
-    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      global: { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } }
+    });
+
     let rows = [];
     let activeType = "ALL";
     let queryText = "";
@@ -63,7 +69,9 @@
         return;
       }
       grid.innerHTML = filtered.map(r => {
-        const bullets = Array.isArray(r.ai_summary) ? `<ul>${r.ai_summary.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : "";
+        const bullets = Array.isArray(r.ai_summary) && r.ai_summary.length
+          ? `<ul>${r.ai_summary.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`
+          : "";
         const figs = r.key_figures ? `<div class="box"><strong>Key Figures:</strong> ${esc(r.key_figures)}</div>` : "";
         const take = r.exam_takeaway ? `<div class="box"><strong>Takeaway:</strong> ${esc(r.exam_takeaway)}</div>` : "";
         return `
@@ -73,7 +81,7 @@
             ${bullets}
             ${figs}
             ${take}
-            <a href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer">Open Source</a>
+            <a href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer">Open Source ↗</a>
           </article>
         `;
       }).join("");
@@ -81,17 +89,18 @@
 
     async function loadData() {
       const status = document.getElementById("status");
-      if (!SUPABASE_PUBLISHABLE_KEY || SUPABASE_PUBLISHABLE_KEY.includes("PASTE_YOUR")) {
-        status.textContent = "Add your sb_publishable_... key in index.html to load data.";
-        return;
-      }
-      const { data, error } = await client.from("circulars").select("*").order("published_at", { ascending: false }).limit(60);
+      const { data, error } = await client
+        .from("circulars")
+        .select("*")
+        .order("published_at", { ascending: false })
+        .limit(60);
+
       if (error) {
         status.textContent = "Error loading data: " + error.message;
         return;
       }
       rows = data || [];
-      status.textContent = `Showing ${rows.length} circulars from Supabase`;
+      status.textContent = `Showing ${rows.length} circulars from FinchGrid`;
       render();
     }
 
