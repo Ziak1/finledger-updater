@@ -1,0 +1,102 @@
+name: Daily website update
+on:
+  schedule:
+    - cron: "30 13 * * *"   # every day, 7:00 PM India time
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/daily-update.yml"]
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch today's data and update index.html
+        run: |
+          python3 - <<'PY'
+          import re, json, datetime, urllib.request
+          import xml.etree.ElementTree as ET
+
+          def get(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              return urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+
+          page = open("index.html", encoding="utf-8").read()
+          failed = []
+
+          def put(key, value):
+              global page
+              page, n = re.subn(r'(\b%s: ")[^"]*(")' % key, lambda m: m[1] + value + m[2], page, count=1)
+              if n == 0: failed.append("not found in index.html: " + key)
+
+          try:
+              m = re.search(r"IBJA gold rate for ([^:]+):.*?\(999\) ₹([\d,]+).*?\(916\) ₹([\d,]+)", get("https://meltvalue.com/in/ibja-rates.md"))
+              put("gold24", "₹" + m[2]); put("gold22", "₹" + m[3])
+              s = re.search(r"IBJA silver 999 rate for [^:]+: ₹([\d,]+) per kg", get("https://meltvalue.com/in/ibja-silver-rate.md"))
+              put("silver", "₹" + s[1])
+              label = "IBJA " + m[1]
+              page = re.sub(r'(modeTag\.textContent = ")[^"`]*(";)', lambda x: x[1] + label + x[2], page)
+              page = re.sub(r'(applyRates\(DEFAULT_RATES, ")(?!Syncing)[^"]*("\);)', lambda x: x[1] + "Gold & silver: " + label + x[2], page)
+          except Exception as e:
+              failed.append("gold/silver: %s" % e)
+
+          try:
+              text = re.sub(r"<[^>]+>|&nbsp;", " ", get("https://www.rbi.org.in/"))
+              found = 0
+              for d in ("91", "182", "364"):
+                  t = re.search(d + r"\s*day\s*T-bills[\s:]*([\d.]+)\s*%", text, re.I)
+                  if t:
+                      put("tb" + d, "%.2f%%" % float(t[1])); found += 1
+              if not found: failed.append("T-bills: no figures found on RBI page")
+          except Exception as e:
+              failed.append("T-bills: %s" % e)
+
+          def cadre(t):
+              for code, label, words in [
+                  ("CLERICAL", "Clerical", r"clerk|clerical|office assistant"),
+                  ("SCALE_4_PLUS", "Scale IV+", r"scale[ -]?(iv|4|v)\b|chief manager|general manager"),
+                  ("SCALE_3", "Scale III", r"scale[ -]?(iii|3)\b|senior manager"),
+                  ("SCALE_1", "Scale I", r"\bPO\b|probationary|scale[ -]?(i|1)\b"),
+                  ("SCALE_2", "Scale II", r"scale[ -]?(ii|2)\b|manager")]:
+                  if re.search(words, t, re.I): return code, label
+              return "OTHER", "General"
+
+          try:
+              rss = ET.fromstring(get("https://news.google.com/rss/search?q=bank+recruitment+notification+India+when:7d&hl=en-IN&gl=IN&ceid=IN:en"))
+              jobs = []
+              for i in rss.findall(".//item")[:18]:
+                  title, _, outlet = i.findtext("title").rpartition(" - ")
+                  code, name = cadre(title)
+                  jobs.append({"cadre": code, "cadre_label": name, "bank": outlet, "role": title or outlet,
+                               "eligibility": "Please check the official notification.",
+                               "application_window": "News: " + i.findtext("pubDate")[5:16],
+                               "source_url": i.findtext("link")})
+              if not jobs: raise ValueError("no vacancy news")
+              block = "const FALLBACK_VACANCIES = " + json.dumps(jobs, ensure_ascii=False).replace("</", "<\\/") + ";"
+              page, n = re.subn(r"const FALLBACK_VACANCIES = \[.*?\];(?=\s*let allVacancies)", lambda x: block, page, flags=re.S)
+              if n == 0: raise ValueError("vacancy list not found in index.html")
+              page = re.sub(r"\n[ \t]*loadVacancies\(\);", "", page)
+          except Exception as e:
+              failed.append("vacancies: %s" % e)
+
+          page = page.replace('<script src="live-update.js"></script>', "")
+          open("index.html", "w", encoding="utf-8").write(page)
+          open("/tmp/problems.txt", "w").write("\n".join(failed))
+          PY
+      - name: Save and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "website-bot"
+          git config user.email "website-bot@users.noreply.github.com"
+          git add index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Daily data update"
+            git push
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
+          fi
+      - name: Report any section that failed
+        run: |
+          if [ -s /tmp/problems.txt ]; then cat /tmp/problems.txt; exit 1; fi
