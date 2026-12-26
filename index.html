@@ -1840,3 +1840,45 @@
   </script>
 </body>
 </html>
+<script>
+(function () {
+  const grid = document.getElementById("jobs-grid");
+  if (!grid) return;
+
+  const clean = (v) =>
+    String(v || "")
+      .toLowerCase()
+      .replace(/\b(recruitment|notification|apply online|vacancy|vacancies|official|portal|source|view|more)\b/g, " ")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+
+  function dedupeDomJobs() {
+    const seen = new Set();
+    const cards = Array.from(grid.children);
+    for (const card of cards) {
+      if (card.dataset.dedupeHidden === "1") continue;
+      const bank = clean(card.querySelector(".job-bank")?.textContent);
+      const cadre = clean(card.querySelector(".cadre-pill")?.textContent);
+      const role = clean(card.querySelector(".job-role")?.textContent);
+      const win = clean(card.querySelector(".window-tag")?.textContent);
+      const fallback = clean(card.textContent).slice(0, 120);
+      const key = [bank, cadre, role, win].filter(Boolean).join("|") || fallback;
+      if (!key) continue;
+      if (seen.has(key)) {
+        card.style.display = "none";
+        card.dataset.dedupeHidden = "1";
+      } else {
+        seen.add(key);
+      }
+    }
+  }
+
+  dedupeDomJobs();
+  new MutationObserver(() => {
+    for (const card of grid.children) {
+      if (card.dataset.dedupeHidden === "1") card.dataset.dedupeHidden = "";
+    }
+    dedupeDomJobs();
+  }).observe(grid, { childList: true, subtree: true });
+})();
+</script>
