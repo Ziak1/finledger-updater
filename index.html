@@ -32,6 +32,8 @@
       --takeaway-bg: rgba(16, 185, 129, 0.07);
       --takeaway-border: rgba(16, 185, 129, 0.22);
       --takeaway-text: #d1fae5;
+      --wrong-bg: rgba(244, 63, 94, 0.09);
+      --wrong-border: rgba(244, 63, 94, 0.32);
       --brand-ink: #06080d;
       --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     }
@@ -58,6 +60,8 @@
       --takeaway-bg: rgba(13, 148, 136, 0.08);
       --takeaway-border: rgba(13, 148, 136, 0.24);
       --takeaway-text: #134e4a;
+      --wrong-bg: rgba(190, 24, 93, 0.07);
+      --wrong-border: rgba(190, 24, 93, 0.28);
       --brand-ink: #fffdf9;
       --shadow: 0 14px 32px rgba(20, 24, 32, 0.07);
     }
@@ -283,6 +287,7 @@
     .bar-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); }
     .desk-note { margin-top: 12px; font-size: 11.5px; color: var(--muted); }
 
+    /* Quarterly Peer Comparison Sheet */
     .peer-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -417,6 +422,7 @@
     .dash-val { color: var(--muted); opacity: 0.7; }
     .biz-highlight { color: var(--text); font-weight: 600; }
 
+    /* Vacancies & Cadre Desk */
     .cadre-controls {
       display: flex;
       flex-wrap: wrap;
@@ -499,6 +505,80 @@
 
     .source-link { color: var(--gold); text-decoration: none; font-size: 12.5px; font-weight: 600; }
     .source-link:hover { text-decoration: underline; }
+
+    /* Quiz Styling */
+    .quiz-questions { display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+    .q-card { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .q-card.correct { border-color: var(--takeaway-border); background: var(--takeaway-bg); }
+    .q-card.incorrect { border-color: var(--wrong-border); background: var(--wrong-bg); }
+    .q-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .q-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .q-prompt { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+    .q-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+    .q-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--tile-bg);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-body);
+      cursor: pointer;
+    }
+    .q-option:hover { border-color: var(--border-gold); }
+    .q-option input { accent-color: var(--gold); cursor: pointer; }
+    .q-feedback { margin-top: 10px; font-size: 12.8px; color: var(--text-body); display: none; }
+    .q-card.correct .q-feedback,
+    .q-card.incorrect .q-feedback { display: block; }
+    .quiz-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .quiz-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f6d57a, #b48218);
+      color: #06080d;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { border-color: var(--border-gold); color: var(--gold); }
+
+    .score-banner {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: none;
+    }
+
+    .score-banner.show { display: inline-flex; align-items: center; gap: 8px; }
 
     .stats {
       margin-bottom: 24px;
@@ -733,7 +813,7 @@
     <section class="hero">
       <div class="hero-eyebrow">RBI • SEBI • Bank Quarterly Results • Sovereign Yields • Bullion • Banking Careers</div>
       <h1>Indian financial regulation, bank earnings &amp; markets, distilled into <span>executive briefs</span>.</h1>
-      <p>Automated English-language regulatory briefs, peer-group bank financial comparison sheets (PSBs, New-Gen &amp; Old-Gen Private Banks), bullion &amp; G-Sec yields, and deduplicated banking vacancies.</p>
+      <p>Automated English-language regulatory briefs, peer-group bank financial comparison sheets (PSBs, New-Gen &amp; Old-Gen Private Banks), bullion &amp; G-Sec yields, morning self-check quiz, and banking vacancies.</p>
     </section>
 
     <section class="section-box" aria-label="Bullion and Treasury Rates">
@@ -808,6 +888,7 @@
       </div>
     </section>
 
+    <!-- Quarterly Bank Peer Comparison Sheet -->
     <section class="section-box" id="peer-comparison-section" aria-label="Quarterly Bank Peer Comparison Sheet">
       <div class="section-head">
         <div class="section-title">Quarterly Bank Performance Comparison Sheet</div>
@@ -857,10 +938,11 @@
       </div>
     </section>
 
+    <!-- Banking Vacancies & Cadre Desk -->
     <section class="section-box" id="vacancies-section" aria-label="Banking Vacancies and Cadre Eligibility">
       <div class="section-head">
         <div class="section-title">Banking Vacancies &amp; Cadre Desk</div>
-        <div class="section-sub" id="vacancies-sync-label">Deduplicated • One Entry Per Bank Notification • Official Source Only</div>
+        <div class="section-sub" id="vacancies-sync-label">Clerical • Scale I • Scale II • Scale III • Scale IV &amp; Above</div>
       </div>
 
       <div class="cadre-controls">
@@ -880,411 +962,923 @@
       <div class="jobs-grid" id="jobs-grid"></div>
     </section>
 
+    <!-- Morning Brief Check & Regulatory Quiz -->
+    <section class="section-box" aria-label="Morning Regulatory and Banking Quiz">
+      <div class="section-head">
+        <div class="section-title">Morning Brief Check &amp; Regulatory Quiz</div>
+        <div class="section-sub">5 Questions • Instant Score on Submit</div>
+      </div>
+
+      <div class="quiz-questions" id="quiz-questions"></div>
+
+      <div class="quiz-footer">
+        <div class="quiz-actions">
+          <button class="btn-primary" id="submit-quiz-btn" type="button">Submit Quiz &amp; Get Score</button>
+          <button class="btn-secondary" id="new-quiz-btn" type="button">New Question Set</button>
+        </div>
+        <div class="score-banner" id="score-banner"></div>
+      </div>
+    </section>
+
     <section class="stats">
       <div class="stat-card">
-        <div class="stat-label">Executive Briefs</div>
-        <div class="stat-value" id="stat-total">0</div>
+        <div class="stat-label">Published Briefs</div>
+        <div class="stat-value" id="stat-total">—</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">RBI / Monetary</div>
-        <div class="stat-value" id="stat-rbi">0</div>
+        <div class="stat-label">RBI &amp; SEBI Circulars</div>
+        <div class="stat-value" id="stat-reg">—</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Markets &amp; SEBI</div>
-        <div class="stat-value" id="stat-markets">0</div>
+        <div class="stat-label">Ministry &amp; PIB Releases</div>
+        <div class="stat-value" id="stat-govt">—</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Unique Vacancies</div>
-        <div class="stat-value" id="stat-jobs">0</div>
+        <div class="stat-label">Banking Sector Desk</div>
+        <div class="stat-value" id="stat-news">—</div>
       </div>
     </section>
 
-    <section class="controls" aria-label="Filter Executive Briefs">
+    <section class="controls">
       <div class="filters">
-        <button class="filter-btn active" data-category="ALL">All Briefs</button>
-        <button class="filter-btn" data-category="RBI">RBI &amp; Policy</button>
-        <button class="filter-btn" data-category="SEBI">SEBI &amp; Markets</button>
-        <button class="filter-btn" data-category="EARNINGS">Bank Earnings</button>
-        <button class="filter-btn" data-category="TREASURY">Treasury &amp; FX</button>
+        <button class="filter-btn active" data-filter="ALL">All Briefs</button>
+        <button class="filter-btn" data-filter="REGULATOR">RBI &amp; SEBI</button>
+        <button class="filter-btn" data-filter="GOVT">PIB Finance</button>
+        <button class="filter-btn" data-filter="NEWS">Banking News</button>
       </div>
       <div class="search-box">
-        <input type="text" id="brief-search" placeholder="Search circulars, tickers, or keywords..." />
+        <input type="text" id="search-input" placeholder="Search circulars, rates, tags, or regulators..." />
       </div>
     </section>
 
-    <section class="grid" id="briefs-grid" aria-label="Regulatory Briefs Grid"></section>
+    <section class="grid" id="cards-grid">
+      <div class="state-msg">Loading regulatory briefs from FinchGrid...</div>
+    </section>
   </main>
 
   <footer>
-    FinLedger India • Executive Regulatory &amp; Banking Intelligence • Verify final compliance orders on official RBI, SEBI, and exchange portals.
+    FinLedger India • Regulatory Intelligence, Peer Bank Financials, Bullion, Treasury &amp; Careers Desk • Dual Theme
   </footer>
 
   <script>
-    (function () {
-      const SUPABASE_URL = 'YOUR_SUPABASE_URL';
-      const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const SUPABASE_URL = "https://flbzoycmfrmzeuhiucje.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_sRqGXkI_xbTy-mxmOvq9jw_xj0mio8O";
 
-      const FALLBACK_PEERS = [
-        { bank_name: 'State Bank of India', ticker: 'SBIN', category: 'PSB', quarter: 'Q2 FY27', deposits_cr: 5214800, advances_cr: 3982100, operating_profit_cr: 29240, net_profit_cr: 18331, net_worth_cr: 412500, gnpa_pct: 2.13, nnpa_pct: 0.53, crar_pct: 13.76 },
-        { bank_name: 'Punjab National Bank', ticker: 'PNB', category: 'PSB', quarter: 'Q2 FY27', deposits_cr: 1472300, advances_cr: 1086400, operating_profit_cr: 6890, net_profit_cr: 4303, net_worth_cr: 121400, gnpa_pct: 4.48, nnpa_pct: 0.46, crar_pct: 16.36 },
-        { bank_name: 'Bank of Baroda', ticker: 'BANKBARODA', category: 'PSB', quarter: 'Q2 FY27', deposits_cr: 1368900, advances_cr: 1134200, operating_profit_cr: 8110, net_profit_cr: 5238, net_worth_cr: 129800, gnpa_pct: 2.50, nnpa_pct: 0.60, crar_pct: 16.25 },
-        { bank_name: 'Canara Bank', ticker: 'CANBK', category: 'PSB', quarter: 'Q2 FY27', deposits_cr: 1352100, advances_cr: 1018500, operating_profit_cr: 7640, net_profit_cr: 4015, net_worth_cr: 104200, gnpa_pct: 3.73, nnpa_pct: 0.99, crar_pct: 16.28 },
-        { bank_name: 'HDFC Bank', ticker: 'HDFCBANK', category: 'NEW_PVB', quarter: 'Q2 FY27', deposits_cr: 2501000, advances_cr: 2519000, operating_profit_cr: 24720, net_profit_cr: 16821, net_worth_cr: 486200, gnpa_pct: 1.36, nnpa_pct: 0.41, crar_pct: 19.82 },
-        { bank_name: 'ICICI Bank', ticker: 'ICICIBANK', category: 'NEW_PVB', quarter: 'Q2 FY27', deposits_cr: 1497800, advances_cr: 1277200, operating_profit_cr: 16290, net_profit_cr: 11746, net_worth_cr: 284900, gnpa_pct: 1.97, nnpa_pct: 0.42, crar_pct: 16.64 },
-        { bank_name: 'Axis Bank', ticker: 'AXISBANK', category: 'NEW_PVB', quarter: 'Q2 FY27', deposits_cr: 1096400, advances_cr: 1009300, operating_profit_cr: 10710, net_profit_cr: 6918, net_worth_cr: 168700, gnpa_pct: 1.44, nnpa_pct: 0.34, crar_pct: 16.56 },
-        { bank_name: 'Federal Bank', ticker: 'FEDERALBNK', category: 'OLD_PVB', quarter: 'Q2 FY27', deposits_cr: 269100, advances_cr: 230400, operating_profit_cr: 1560, net_profit_cr: 1057, net_worth_cr: 32400, gnpa_pct: 2.09, nnpa_pct: 0.57, crar_pct: 15.14 },
-        { bank_name: 'Karnataka Bank', ticker: 'KTKBANK', category: 'OLD_PVB', quarter: 'Q2 FY27', deposits_cr: 102400, advances_cr: 76900, operating_profit_cr: 615, net_profit_cr: 334, net_worth_cr: 12800, gnpa_pct: 3.19, nnpa_pct: 1.33, crar_pct: 17.65 },
-        { bank_name: 'City Union Bank', ticker: 'CUB', category: 'OLD_PVB', quarter: 'Q2 FY27', deposits_cr: 58900, advances_cr: 48600, operating_profit_cr: 412, net_profit_cr: 286, net_worth_cr: 9400, gnpa_pct: 3.47, nnpa_pct: 1.42, crar_pct: 22.80 }
-      ];
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      global: {
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
+        fetch: (url, options = {}) => fetch(url, { ...options, cache: "no-store" })
+      }
+    });
 
-      // Raw list includes intentionally repeated IPPB entries from aggregators so dedupeJobs() proves single-entry collapse.
-      const RAW_JOBS = [
-        { bank: 'India Post Payments Bank (IPPB)', advt: 'IPPB/CO/HR/RECT/2026-27/03', role: 'Assistant Manager & Junior Associate (285 Posts, Deputation)', cadre: 'SCALE_1', window: 'Open till 10 Jan 2027', location: 'Pan-India Outlets', eligibility: 'Graduate • Govt/PSU Regular Staff', source: 'https://ippbonline.bank.in/web/ippb/current-openings' },
-        { bank: 'IPPB', advt: 'IPPB/CO/HR/RECT/2026-27/03', role: 'IPPB Recruitment 2026 — 285 Associates & Managers', cadre: 'SCALE_1', window: 'Open till 10 Jan 2027', location: 'India', eligibility: 'Graduate • Deputation', source: 'https://www.adda247.com/exams/bank/ippb-recruitment-2027/' },
-        { bank: 'India Post Payments Bank', advt: 'IPPB/CO/HR/RECT/2026-27/03', role: 'IPPB Junior Associate & Assistant Manager Online Form', cadre: 'CLERICAL', window: 'Open till 10 Jan 2027', location: 'India', eligibility: 'Graduate', source: 'https://www.sarkariresult.com/2026/ippb-ja-am-dec-2026/' },
-        { bank: 'IBPS / Participating PSBs', advt: 'IBPS-PO-2026', role: 'Probationary Officer / Management Trainee', cadre: 'SCALE_1', window: 'Window Open', location: 'Pan-India', eligibility: 'Any Graduate • 20–30 yrs', source: 'https://www.ibps.in' },
-        { bank: 'NABARD', advt: 'NABARD-MGR-2026', role: 'Manager (Rural Development Banking)', cadre: 'SCALE_2', window: 'Upcoming', location: 'Mumbai / Regional Offices', eligibility: 'Graduate (60%) • 25–35 yrs', source: 'https://www.nabard.org' },
-        { bank: 'SIDBI', advt: 'SIDBI-AGM-2026', role: 'Assistant General Manager (Credit & Risk)', cadre: 'SCALE_4_PLUS', window: 'Lateral Desk', location: 'Lucknow / Mumbai / Delhi', eligibility: 'CA / MBA / Postgrad • Banking Exp.', source: 'https://www.sidbi.in' },
-        { bank: 'SBI', advt: 'SBI-JA-2026', role: 'Junior Associate (Customer Support & Sales)', cadre: 'CLERICAL', window: 'Annual Cycle', location: 'Circle-wise India', eligibility: 'Any Graduate • 20–28 yrs', source: 'https://sbi.co.in/web/careers' },
-        { bank: 'Bank of Maharashtra', advt: 'BOM-SM-2026', role: 'Senior Manager (Treasury & Forex)', cadre: 'SCALE_3', window: 'Specialist Window', location: 'Pune / Mumbai', eligibility: 'CA / CFA / Finance PG • 5+ yrs', source: 'https://bankofmaharashtra.in' }
-      ];
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-      function normalizeBankKey(name) {
-        const clean = (name || '').toLowerCase();
-        if (clean.includes('india post payments bank') || /\bippb\b/.test(clean)) return 'IPPB';
-        return clean.replace(/[^a-z0-9]/g, '');
+    // Theme Toggle
+    const rootEl = document.documentElement;
+    const themeToggleBtn = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+
+    function setTheme(theme) {
+      rootEl.setAttribute("data-theme", theme);
+      localStorage.setItem("finledger_theme", theme);
+      if (theme === "light") {
+        themeIcon.textContent = "☾";
+        themeLabel.textContent = "Dark Obsidian";
+      } else {
+        themeIcon.textContent = "☀";
+        themeLabel.textContent = "Warm Light Mode";
+      }
+    }
+
+    setTheme(localStorage.getItem("finledger_theme") || "dark");
+    themeToggleBtn.addEventListener("click", () => {
+      setTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    // Background Bullion & Sovereign Yield Sync
+    const DEFAULT_RATES = {
+      gold24: "₹1,25,452",
+      gold22: "₹1,14,914",
+      silver: "₹1,47,800",
+      tb91: "6.11%",
+      tb182: "6.65%",
+      tb364: "6.75%",
+      gsec10: "6.78%"
+    };
+
+    function formatINR(num) {
+      return "₹" + Math.round(num).toLocaleString("en-IN");
+    }
+
+    function applyRates(r, labelText) {
+      document.getElementById("rate-gold24").textContent = r.gold24;
+      document.getElementById("rate-gold22").textContent = r.gold22;
+      document.getElementById("rate-silver").textContent = r.silver;
+      document.getElementById("rate-tb91").textContent = r.tb91;
+      document.getElementById("rate-tb182").textContent = r.tb182;
+      document.getElementById("rate-tb364").textContent = r.tb364;
+      document.getElementById("rate-gsec10").textContent = r.gsec10;
+
+      const scale = val => {
+        const n = parseFloat(String(val).replace(/[^0-9.]/g, "")) || 6.5;
+        return Math.max(25, Math.min(100, Math.round((n - 5.0) * 42))) + "%";
+      };
+      document.getElementById("bar-91").style.height = scale(r.tb91);
+      document.getElementById("bar-182").style.height = scale(r.tb182);
+      document.getElementById("bar-364").style.height = scale(r.tb364);
+      document.getElementById("bar-10y").style.height = scale(r.gsec10);
+
+      if (labelText) document.getElementById("rates-updated-label").textContent = labelText;
+    }
+
+    async function syncRatesInBackground() {
+      const modeTag = document.getElementById("metals-mode-tag");
+      applyRates(DEFAULT_RATES, "Syncing live spot & FX in background...");
+      try {
+        const [fxRes, metalsRes] = await Promise.all([
+          fetch("https://open.er-api.com/v6/latest/USD", { cache: "no-store" }),
+          fetch("https://api.metals.live/v1/spot", { cache: "no-store" })
+        ]);
+        const fxData = await fxRes.json();
+        const metalsData = await metalsRes.json();
+        const usdInr = fxData?.rates?.INR;
+        const goldRow = Array.isArray(metalsData) ? metalsData.find(m => (m.gold || m.metal === "gold")) : null;
+        const silverRow = Array.isArray(metalsData) ? metalsData.find(m => (m.silver || m.metal === "silver")) : null;
+        const goldOzUsd = goldRow?.gold ?? goldRow?.price;
+        const silverOzUsd = silverRow?.silver ?? silverRow?.price;
+
+        if (usdInr && goldOzUsd && silverOzUsd) {
+          const gold24Per10g = (Number(goldOzUsd) * Number(usdInr) / 31.1035) * 10 * 1.06;
+          const gold22Per10g = gold24Per10g * (22 / 24);
+          const silverPerKg = (Number(silverOzUsd) * Number(usdInr) / 31.1035) * 1000 * 1.06;
+          const nowStr = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+          modeTag.textContent = `Live • ₹${Number(usdInr).toFixed(2)}/$`;
+          applyRates({
+            ...DEFAULT_RATES,
+            gold24: formatINR(gold24Per10g),
+            gold22: formatINR(gold22Per10g),
+            silver: formatINR(silverPerKg)
+          }, `Auto-Synced ${nowStr} IST • RBI T-Bill Cut-Offs`);
+          return;
+        }
+      } catch (_) {}
+      modeTag.textContent = "IBJA 24 Dec";
+      applyRates(DEFAULT_RATES, "Gold & silver: IBJA 24 Dec");
+    }
+
+    // Quarterly Bank Performance Comparison Sheet
+    const FALLBACK_PEER_BANKS = [
+      // PSBs
+      { quarter_code: "Q2 FY27", category: "PSB", bank_name: "State Bank of India", ticker: "SBIN", deposits_cr: 6300000, advances_cr: 5200000, operating_profit_cr: 34226, net_profit_cr: 23038, net_worth_cr: null, gnpa_pct: 1.39, nnpa_pct: 0.36, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Punjab National Bank", ticker: "PNB", deposits_cr: 1777240, advances_cr: 1341194, operating_profit_cr: 7532, net_profit_cr: 5532, net_worth_cr: null, gnpa_pct: 2.55, nnpa_pct: 0.25, crar_pct: 17.95 },
+      { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Bank of Baroda", ticker: "BANKBARODA", deposits_cr: 1745435, advances_cr: 1512448, operating_profit_cr: null, net_profit_cr: 6532, net_worth_cr: null, gnpa_pct: 1.78, nnpa_pct: 0.37, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Canara Bank", ticker: "CANBK", deposits_cr: 1697305, advances_cr: 1375060, operating_profit_cr: 8758, net_profit_cr: 5175, net_worth_cr: null, gnpa_pct: 1.33, nnpa_pct: 0.30, crar_pct: 17.19 },
+      { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Union Bank of India", ticker: "UNIONBANK", deposits_cr: 1319455, advances_cr: 1155875, operating_profit_cr: 8108, net_profit_cr: 5537, net_worth_cr: null, gnpa_pct: 2.42, nnpa_pct: 0.42, crar_pct: 17.94 },
+      { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Indian Bank", ticker: "INDIANB", deposits_cr: null, advances_cr: 667000, operating_profit_cr: 7090.04, net_profit_cr: 3462.24, net_worth_cr: null, gnpa_pct: 1.61, nnpa_pct: 0.14, crar_pct: 16.53 },
+      { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Bank of India", ticker: "BANKINDIA", deposits_cr: 1037530, advances_cr: 855000, operating_profit_cr: null, net_profit_cr: 3202, net_worth_cr: null, gnpa_pct: 1.60, nnpa_pct: 0.42, crar_pct: 17.78 },
+      { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Central Bank of India", ticker: "CENTRALBK", deposits_cr: 508509, advances_cr: 381032, operating_profit_cr: 2268, net_profit_cr: 1469, net_worth_cr: null, gnpa_pct: 2.39, nnpa_pct: 0.31, crar_pct: 17.68 },
+      { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Indian Overseas Bank", ticker: "IOB", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "PSB", bank_name: "UCO Bank", ticker: "UCOBANK", deposits_cr: 349590, advances_cr: 287690, operating_profit_cr: 1872, net_profit_cr: 786, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Bank of Maharashtra", ticker: "MAHABANK", deposits_cr: 376407, advances_cr: 329359, operating_profit_cr: 3369, net_profit_cr: 2310, net_worth_cr: null, gnpa_pct: 1.25, nnpa_pct: 0.12, crar_pct: 18.51 },
+      { quarter_code: "Q2 FY27", category: "PSB", bank_name: "Punjab & Sind Bank", ticker: "PSB", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+
+      // New-Gen Private Sector Banks
+      { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "HDFC Bank", ticker: "HDFCBANK", deposits_cr: 3327400, advances_cr: 3219500, operating_profit_cr: null, net_profit_cr: 19510, net_worth_cr: null, gnpa_pct: 1.11, nnpa_pct: 0.37, crar_pct: 18.90 },
+      { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "ICICI Bank", ticker: "ICICIBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: 14843, net_worth_cr: null, gnpa_pct: 1.20, nnpa_pct: 0.30, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "Axis Bank", ticker: "AXISBANK", deposits_cr: 1452066, advances_cr: 1373727, operating_profit_cr: 10998, net_profit_cr: 7003.28, net_worth_cr: 218749, gnpa_pct: 1.16, nnpa_pct: 0.35, crar_pct: 16.27 },
+      { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "Kotak Mahindra Bank", ticker: "KOTAKBANK", deposits_cr: 647459, advances_cr: 645578, operating_profit_cr: null, net_profit_cr: 4212, net_worth_cr: 194706, gnpa_pct: 1.04, nnpa_pct: 0.24, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "IndusInd Bank", ticker: "INDUSINDBK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "YES Bank", ticker: "YESBANK", deposits_cr: 354004, advances_cr: 309510, operating_profit_cr: 1678, net_profit_cr: 1080, net_worth_cr: null, gnpa_pct: 1.20, nnpa_pct: 0.20, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "IDFC First Bank", ticker: "IDFCFIRSTB", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "Bandhan Bank", ticker: "BANDHANBNK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "NEW_PVB", bank_name: "IDBI Bank", ticker: "IDBI", deposits_cr: 355684, advances_cr: 271533, operating_profit_cr: 2893, net_profit_cr: 2205, net_worth_cr: null, gnpa_pct: 2.12, nnpa_pct: 0.17, crar_pct: 27.10 },
+
+      // Old-Gen Private Sector Banks
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "Karur Vysya Bank", ticker: "KARURVYSYA", deposits_cr: 128123, advances_cr: 111589, operating_profit_cr: 1162, net_profit_cr: 787.69, net_worth_cr: null, gnpa_pct: 0.69, nnpa_pct: 0.18, crar_pct: 17.97 },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "Federal Bank", ticker: "FEDERALBNK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: 16.84 },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "City Union Bank", ticker: "CUB", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "South Indian Bank", ticker: "SOUTHBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: 426, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "Karnataka Bank", ticker: "KTKBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "Tamilnad Mercantile Bank", ticker: "TMB", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "DCB Bank", ticker: "DCBBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "RBL Bank", ticker: "RBLBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "CSB Bank", ticker: "CSBBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "Dhanlaxmi Bank", ticker: "DHANBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null },
+      { quarter_code: "Q2 FY27", category: "OLD_PVB", bank_name: "Jammu & Kashmir Bank", ticker: "J&KBANK", deposits_cr: null, advances_cr: null, operating_profit_cr: null, net_profit_cr: null, net_worth_cr: null, gnpa_pct: null, nnpa_pct: null, crar_pct: null }
+    ];
+
+    let allPeerRows = [...FALLBACK_PEER_BANKS];
+    let currentPeerCategory = "ALL";
+    let selectedQuarter = "Q2 FY27";
+    let peerSearchQuery = "";
+    let peerSortKey = null;
+    let peerSortDir = "desc";
+
+    const CATEGORY_META = {
+      PSB: { title: "Public Sector Banks (PSBs)", short: "PSB" },
+      NEW_PVB: { title: "New-Gen Private Sector Banks", short: "New-Gen PVB" },
+      OLD_PVB: { title: "Old-Gen Private Sector Banks", short: "Old-Gen PVB" }
+    };
+
+    function fmtCr(val) {
+      if (val === null || val === undefined || val === "" || Number.isNaN(Number(val))) {
+        return `<span class="dash-val">—</span>`;
+      }
+      const n = Number(val);
+      return Number.isInteger(n)
+        ? n.toLocaleString("en-IN")
+        : n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtPct(val) {
+      if (val === null || val === undefined || val === "" || Number.isNaN(Number(val))) {
+        return `<span class="dash-val">—</span>`;
+      }
+      return Number(val).toFixed(2) + "%";
+    }
+
+    function enrichRow(r) {
+      const hasDep = r.deposits_cr !== null && r.deposits_cr !== undefined && !Number.isNaN(Number(r.deposits_cr));
+      const hasAdv = r.advances_cr !== null && r.advances_cr !== undefined && !Number.isNaN(Number(r.advances_cr));
+      return {
+        ...r,
+        total_business_cr: hasDep && hasAdv ? Number(r.deposits_cr) + Number(r.advances_cr) : null
+      };
+    }
+
+    function renderPeerRow(r, showTag) {
+      const tag = showTag ? `<span class="cat-pill">${escapeHtml(CATEGORY_META[r.category]?.short || r.category)}</span>` : "";
+      return `
+        <tr>
+          <td>${escapeHtml(r.bank_name)}${tag}</td>
+          <td>${fmtCr(r.deposits_cr)}</td>
+          <td>${fmtCr(r.advances_cr)}</td>
+          <td class="biz-highlight">${fmtCr(r.total_business_cr)}</td>
+          <td>${fmtCr(r.operating_profit_cr)}</td>
+          <td>${fmtCr(r.net_profit_cr)}</td>
+          <td>${fmtCr(r.net_worth_cr)}</td>
+          <td>${fmtPct(r.gnpa_pct)}</td>
+          <td>${fmtPct(r.nnpa_pct)}</td>
+          <td>${fmtPct(r.crar_pct)}</td>
+        </tr>
+      `;
+    }
+
+    function renderPeerTable() {
+      const tbody = document.getElementById("peer-tbody");
+      const q = peerSearchQuery.trim().toLowerCase();
+
+      let rows = allPeerRows
+        .filter(r => r.quarter_code === selectedQuarter)
+        .map(enrichRow);
+
+      if (currentPeerCategory !== "ALL") {
+        rows = rows.filter(r => r.category === currentPeerCategory);
       }
 
-      function dedupeJobs(jobs) {
-        const seen = new Set();
-        return jobs.filter(job => {
-          const bankKey = normalizeBankKey(job.bank);
-          const advtKey = (job.advt || '').trim().toUpperCase();
-          const key = bankKey === 'IPPB' ? `IPPB:${advtKey || '2026-27'}` : `${bankKey}:${advtKey || job.role.toLowerCase()}`;
-          if (seen.has(key)) return false;
-          seen.add(key);
-          return true;
+      if (q) {
+        rows = rows.filter(r => `${r.bank_name} ${r.ticker || ""}`.toLowerCase().includes(q));
+      }
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:26px; color:var(--muted);">No banks match this filter.</td></tr>`;
+        return;
+      }
+
+      const sortRows = list => {
+        if (!peerSortKey) return list;
+        return [...list].sort((a, b) => {
+          const av = a[peerSortKey];
+          const bv = b[peerSortKey];
+          if (av === null || av === undefined) return 1;
+          if (bv === null || bv === undefined) return -1;
+          if (typeof av === "string") {
+            return peerSortDir === "asc" ? av.localeCompare(bv) : bv.localeCompare(av);
+          }
+          return peerSortDir === "asc" ? Number(av) - Number(bv) : Number(bv) - Number(av);
         });
-      }
-
-      const DEDUPED_JOBS = dedupeJobs(RAW_JOBS);
-
-      const FALLBACK_BRIEFS = [
-        {
-          id: 1,
-          category: 'RBI',
-          date: 'Dec 2026',
-          title: 'Liquidity Coverage Ratio (LCR) & Digital Channel Run-Off Calibration',
-          points: [
-            'Refines run-off assumptions on internet and mobile banking deposits to strengthen intra-quarter liquidity buffers.',
-            'Phased transition reduces abrupt capital pressure on retail-heavy mid-sized lenders.'
-          ],
-          figures: 'Target LCR: >= 100% • Digital Retail Run-Off: Tiered 2.5%–10%',
-          takeaway: 'Audit deposit stickiness and sweeping-FD disclosures ahead of ALCO stress tests.',
-          tags: ['RBI', 'Liquidity', 'ALCO']
-        },
-        {
-          id: 2,
-          category: 'SEBI',
-          date: 'Dec 2026',
-          title: 'Faster Settlement & Corporate Bond RFQ Transparency Norms',
-          points: [
-            'Expands brokered trade reporting and T+0/instant settlement readiness across institutional desks.',
-            'Improves price discovery for AA-rated NBFC and bank Tier-II issuances.'
-          ],
-          figures: 'Settlement Cycle: T+1 Core / T+0 Optional • RFQ Audit Trail',
-          takeaway: 'Update OMS reconciliation rules and treasury counterparty limits.',
-          tags: ['SEBI', 'Debt Markets', 'Settlement']
-        },
-        {
-          id: 3,
-          category: 'EARNINGS',
-          date: 'Q2 FY27',
-          title: 'PSU vs. Private Bank Margin & Credit Cost Divergence',
-          points: [
-            'Deposit repricing lags are stabilizing NIMs, while unsecured retail slippages remain the primary watch item.',
-            'Provision coverage ratios stay elevated across top-tier PSBs, supporting credit-cost buffers.'
-          ],
-          figures: 'Sector GNPA: ~1.4%–4.5% • CRAR: 13.7%–22.8%',
-          takeaway: 'Compare operating profit before provisions (PPOP) to separate core franchise strength from write-backs.',
-          tags: ['Earnings', 'NPA', 'CRAR']
-        },
-        {
-          id: 4,
-          category: 'TREASURY',
-          date: 'Dec 2026',
-          title: 'Sovereign Curve Anchoring & HTM Portfolio Valuation Discipline',
-          points: [
-            '10-year G-Sec yields hover near 6.78% as T-bill cut-offs reflect balanced durable liquidity.',
-            'HTM reclassification rules require strict duration and AFS reserve monitoring.'
-          ],
-          figures: '91D T-Bill: 6.14% • 10Y G-Sec: 6.78%',
-          takeaway: 'Lock HTM/AFS bucketing policies before quarter-end DV01 reviews.',
-          tags: ['G-Sec', 'Treasury', 'DV01']
-        }
-      ];
-
-      // Theme toggle
-      const themeBtn = document.getElementById('theme-toggle');
-      const themeIcon = document.getElementById('theme-icon');
-      const themeLabel = document.getElementById('theme-label');
-
-      function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        if (theme === 'light') {
-          themeIcon.textContent = '☾';
-          themeLabel.textContent = 'Dark Mode';
-        } else {
-          themeIcon.textContent = '☀';
-          themeLabel.textContent = 'Warm Light Mode';
-        }
-        try { localStorage.setItem('finledger_theme', theme); } catch (_) {}
-      }
-
-      const savedTheme = (() => { try { return localStorage.getItem('finledger_theme'); } catch (_) { return null; } })() || 'dark';
-      applyTheme(savedTheme);
-      themeBtn.addEventListener('click', () => {
-        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
-      });
-
-      // Peer table state
-      let peerCat = 'ALL';
-      let peerQuery = '';
-      let sortField = 'total_business_cr';
-      let sortAsc = false;
-
-      const GROUP_LABELS = {
-        PSB: 'Public Sector Banks (PSBs)',
-        NEW_PVB: 'New-Gen Private Banks',
-        OLD_PVB: 'Old-Gen Private Banks'
       };
 
-      function fmtNum(val, decimals = 0) {
-        if (val === null || val === undefined || Number.isNaN(Number(val))) {
-          return '<span class="dash-val">—</span>';
-        }
-        return Number(val).toLocaleString('en-IN', {
-          minimumFractionDigits: decimals,
-          maximumFractionDigits: decimals
-        });
+      if (currentPeerCategory === "ALL" && !peerSortKey) {
+        const groups = ["PSB", "NEW_PVB", "OLD_PVB"];
+        tbody.innerHTML = groups.map(cat => {
+          const grpRows = rows.filter(r => r.category === cat);
+          if (!grpRows.length) return "";
+          const header = `<tr class="group-row"><td colspan="10">${escapeHtml(CATEGORY_META[cat].title)} (${grpRows.length})</td></tr>`;
+          return header + grpRows.map(r => renderPeerRow(r, false)).join("");
+        }).join("");
+      } else {
+        const sorted = sortRows(rows);
+        tbody.innerHTML = sorted.map(r => renderPeerRow(r, currentPeerCategory === "ALL")).join("");
       }
+    }
 
-      function computeTotalBusiness(row) {
-        if (row.deposits_cr == null || row.advances_cr == null) return null;
-        return Number(row.deposits_cr) + Number(row.advances_cr);
-      }
+    async function loadPeerPerformance() {
+      const label = document.getElementById("peer-sync-label");
+      try {
+        const { data, error } = await db
+          .from("bank_quarterly_performance")
+          .select("*")
+          .order("bank_name", { ascending: true });
 
-      function renderPeerTable() {
-        const tbody = document.getElementById('peer-tbody');
-        const q = peerQuery.trim().toLowerCase();
-
-        const rows = FALLBACK_PEERS
-          .map(r => ({ ...r, total_business_cr: computeTotalBusiness(r) }))
-          .filter(r => peerCat === 'ALL' || r.category === peerCat)
-          .filter(r => !q || r.bank_name.toLowerCase().includes(q) || (r.ticker && r.ticker.toLowerCase().includes(q)));
-
-        const comparator = (a, b) => {
-          const av = a[sortField];
-          const bv = b[sortField];
-          if (av == null && bv == null) return 0;
-          if (av == null) return 1;
-          if (bv == null) return -1;
-          if (typeof av === 'string') return sortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
-          return sortAsc ? av - bv : bv - av;
-        };
-
-        if (!rows.length) {
-          tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:24px;color:var(--muted);">No matching banks for this filter.</td></tr>';
+        if (!error && Array.isArray(data) && data.length > 0) {
+          allPeerRows = data;
+          const quarters = [...new Set(data.map(d => d.quarter_code))];
+          const sel = document.getElementById("quarter-select");
+          sel.innerHTML = quarters.map(qCode => {
+            const sample = data.find(d => d.quarter_code === qCode);
+            return `<option value="${escapeHtml(qCode)}">${escapeHtml(sample?.quarter_label || qCode)}</option>`;
+          }).join("");
+          selectedQuarter = quarters[0];
+          label.textContent = `FinchGrid Live • ${data.length} Bank Records • (—) Indicates Pending Disclosure`;
+          renderPeerTable();
           return;
         }
+      } catch (_) {}
+      renderPeerTable();
+    }
 
-        const html = [];
-        if (peerCat === 'ALL') {
-          ['PSB', 'NEW_PVB', 'OLD_PVB'].forEach(cat => {
-            const grp = rows.filter(r => r.category === cat).sort(comparator);
-            if (!grp.length) return;
-            html.push(`<tr class="group-row"><td colspan="10">${GROUP_LABELS[cat]} (${grp.length})</td></tr>`);
-            grp.forEach(r => html.push(rowHtml(r, false)));
-          });
-        } else {
-          rows.sort(comparator).forEach(r => html.push(rowHtml(r, true)));
-        }
-        tbody.innerHTML = html.join('');
-      }
-
-      function rowHtml(r, showPill) {
-        return `
-          <tr>
-            <td>${r.bank_name}${showPill ? `<span class="cat-pill">${r.category.replace('_', ' ')}</span>` : ''}</td>
-            <td>${fmtNum(r.deposits_cr)}</td>
-            <td>${fmtNum(r.advances_cr)}</td>
-            <td class="biz-highlight">${fmtNum(r.total_business_cr)}</td>
-            <td>${fmtNum(r.operating_profit_cr)}</td>
-            <td>${fmtNum(r.net_profit_cr)}</td>
-            <td>${fmtNum(r.net_worth_cr)}</td>
-            <td>${fmtNum(r.gnpa_pct, 2)}</td>
-            <td>${fmtNum(r.nnpa_pct, 2)}</td>
-            <td>${fmtNum(r.crar_pct, 2)}</td>
-          </tr>
-        `;
-      }
-
-      document.querySelectorAll('.peer-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.peer-tab').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          peerCat = btn.dataset.peerCat;
-          renderPeerTable();
-        });
-      });
-
-      document.querySelectorAll('.peer-table thead th[data-sort]').forEach(th => {
-        th.addEventListener('click', () => {
-          const field = th.dataset.sort;
-          if (sortField === field) sortAsc = !sortAsc;
-          else { sortField = field; sortAsc = field === 'bank_name'; }
-          renderPeerTable();
-        });
-      });
-
-      document.getElementById('peer-search').addEventListener('input', e => {
-        peerQuery = e.target.value;
+    document.querySelectorAll(".peer-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".peer-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentPeerCategory = btn.dataset.peerCat;
+        peerSortKey = null;
         renderPeerTable();
       });
+    });
 
-      // Vacancies state
-      let activeCadre = 'ALL';
-      let jobQuery = '';
+    document.getElementById("quarter-select").addEventListener("change", e => {
+      selectedQuarter = e.target.value;
+      renderPeerTable();
+    });
 
-      function renderJobs() {
-        const grid = document.getElementById('jobs-grid');
-        const q = jobQuery.trim().toLowerCase();
-        const filtered = DEDUPED_JOBS.filter(j => {
-          const cadreOk = activeCadre === 'ALL' || j.cadre === activeCadre;
-          const textOk = !q || `${j.bank} ${j.advt} ${j.role} ${j.eligibility} ${j.location}`.toLowerCase().includes(q);
-          return cadreOk && textOk;
-        });
+    document.getElementById("peer-search").addEventListener("input", e => {
+      peerSearchQuery = e.target.value;
+      renderPeerTable();
+    });
 
-        document.getElementById('stat-jobs').textContent = String(DEDUPED_JOBS.length);
-
-        if (!filtered.length) {
-          grid.innerHTML = '<div class="state-msg">No vacancies match the selected cadre or keyword.</div>';
-          return;
+    document.querySelectorAll(".peer-table thead th[data-sort]").forEach(th => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        if (peerSortKey === key) {
+          peerSortDir = peerSortDir === "desc" ? "asc" : "desc";
+        } else {
+          peerSortKey = key;
+          peerSortDir = key === "bank_name" ? "asc" : "desc";
         }
+        renderPeerTable();
+      });
+    });
 
-        grid.innerHTML = filtered.map(j => `
-          <article class="job-card">
-            <div>
-              <div class="job-top">
-                <span class="cadre-pill">${j.cadre.replace('_', ' ')}</span>
-                <span class="window-tag">${j.window}</span>
-              </div>
-              <div class="job-bank" style="margin-top:8px;">${j.bank} • ${j.advt}</div>
-              <div class="job-role">${j.role}</div>
-              <div class="job-meta" style="margin-top:6px;"><strong>Eligibility:</strong> ${j.eligibility}</div>
-            </div>
-            <div class="job-foot">
-              <span>${j.location}</span>
-              <a class="source-link" href="${j.source}" target="_blank" rel="noopener noreferrer">Official Portal ↗</a>
-            </div>
-          </article>
-        `).join('');
+    // Banking Vacancies & Cadre Data
+    const FALLBACK_VACANCIES = [{"cadre": "CLERICAL", "cadre_label": "Clerical", "bank": "Education Times", "role": "Bank Clerk Vacancy 2027-28: 2,950 more posts proposed, SBI and PNB among major recruiters; Check bank wise posts available", "eligibility": "Please check the official notification.", "application_window": "News: 26 Dec 2026", "source_url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOYVVzOThjZDliT2xqU2w4WTJrdFVCcUs3eFBuek1BMmVtMm83MWNrTkU3d2JtbDhrcmxZLVVWZkhIREdMOW5sWUxiSEJ1bFhCQmY5Wmd5NjAtbHVqNXRSdmFvRXJMVEphaDRlamc5VlhwME1nQy1uaWxKOUtOb2lIblh2N2JreTlPWXpJLUZsSkJXdVNsQlExWi05YlB1ZEJHaE91aUFYZjRtdnNqRE1pSUlTTHdvNU1MN28zaHd5dWRybmc4SjdLU1E3dldVWllfN0FzbU15N05QM0g4SjNENlRISnFVRDFtazRYalg1WEd5cnV2TTF3THcxYnJrdWxKZVJQOENXZzR3NHpX0gGSAkFVX3lxTFB5NEllQlRNNnlndXhSMkFMaENQeVpsRUY2aWVwZUhiZjhYcU5wUkxMYmJfSTdfNFFqeHhvTjR3RUVLX1Z0ZDg0MWQzVjhSLTU1eXBwV180R3BIWU1zSUxmbVk1VXoyclZWanJBZ052czV3UVhBdmpJOEUxT1E1MjNzeGE1ODJHakQwcVhSdGxWeVBXcndkMWdGLTIwb2FhcUFBSV9lSWhwelhlZE5aWGF2a1ZfY3hnM3dQZ05QWkFMTm1DQ1RnemR1aTJ5NHkwUFdFUUJ3N0dSSzgyR2VRQ2paVmxHRENzVkw5OEhvU2VSOXg1aGdLNnlNa3ZUckRGV2taMVp5S2paeWdkYVNaOWY0R0E?oc=5"}, {"cadre": "SCALE_2", "cadre_label": "Scale II", "bank": "Adda247", "role": "IPPB Recruitment 2026 Out For 285 Associates and Managers Posts, Apply Online Starts Now", "eligibility": "Please check the official notification.", "application_window": "News: 21 Dec 2026", "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB1cW4yYm1leEE4MkRrSXEyS3BxZHI2bWJiMlBiczJyVWMzX18tNnl0bkRweGNoX0VXSFFveWVzM1JlX001dTdSMkNzRWlXQS1tazhCaDFhcnV2TUQ3anlYemgzczdMcUhU?oc=5"}, {"cadre": "OTHER", "cadre_label": "General", "bank": "Jagran Josh", "role": "IPPB Recruitment 2026: Notification Out for 285 Vacancies, Check Eligibility and Apply Online Here", "eligibility": "Please check the official notification.", "application_window": "News: 20 Dec 2026", "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxONFNLZVlLRFY5dk1ZRXZnYTM1MVFyMjBSMXFVOE1FN2NPMW40eWRxczctczFBMkgyOTlrOGZndTBtVUZ0RXc4QTA4c2VVcFE0X0dpLTBUeXF6cUtzVzZJVnFlUzhSOXdGWmt0SF9LazRBY19NbFM4d2FfcjdCcFp3WXFhX2RWTllLRk5CQ2QxRXdObjdWUGQydEZCdHpOMVp6b2ltVnExSnpQSEk3VGZJdnRhWU5pZVdDeHVLNFV5RFdSdk9Ub0ZxalliNUI2UWJtODkxMU4wamFfS3RxdmfSAeQBQVVfeXFMT3NvTXkxRTRNVmx4My1COXBEWlVDRjBQR0RjRUNtdGpPeVp5R1lZT3hBTHNJamRUeU1nU3hZeFA4dWtiUVhyQWVnZUVqbEgtb04zeWw2TFZpVVFfZHZULVl4ODQ1OVQwcTJxaTFLWnE2RUJjUkd5NW43RDlKODlkRFc5bnBsdEFVSWxINDcxZ2pNRkRORTR6UFdReWVtNEdadVFDWUJKTXFhR1E4TDZLdWc0ZUxmRGJQQ3lWNE9nelZ1VVJoei00Qk50RGtnRDVmT1lqeldiN2p4ckdTaDJZQVVqSDNE?oc=5"}, {"cadre": "OTHER", "cadre_label": "General", "bank": "Career Power", "role": "RBI Grade A Officer Recruitment 2026 Out (40 Vacancies), Apply Before 24 December", "eligibility": "Please check the official notification.", "application_window": "News: 20 Dec 2026", "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE83eEpiV2RxeWxPZlg4WDMwenBtZUR3dEZIWG9KV3VMNklpRlpGbUhySmNNcExwYTFyeHBkc0JWYXNzc3FjUzVVVU9GWE5XVHIzbnNRTnhEa1Y2azFoU3U3NDVWdUF4cWtuQXcyRw?oc=5"}, {"cadre": "SCALE_2", "cadre_label": "Scale II", "bank": "India Today", "role": "IPPB recruitment 2027: Apply for 285 Assistant Manager and Junior Associate posts at ippbonline.bank.in", "eligibility": "Please check the official notification.", "application_window": "News: 21 Dec 2026", "source_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOYTZUc3lVeXNPQXNCMGx0OThMUUtqejRqQnVCNmVRd2JGZ0o2emZyX3dYeVI3NldkWUZLc1F4MThBc0JGZkpVRGZwcGJ1VmxIc3phaVJ2ZDhuVUpFZ2kxdlZrakVhRFk0ZVJtc3g1Skc1YUJnaENqcDRVWTVJUDZRWVBweU9jSmZ4X0NPOGRoTkpnTUFBRUZvakpWYVRIRml2UklYa2V0eTBOU2R1S3R5SzlYaFBKYWxPaVN6dk5RaTBmUEdoNU5nM0VPN0tpSlhUQU5Wai1mMWFlVnBvd3RJaTF0cGg5RnFF?oc=5"}, {"cadre": "CLERICAL", "cadre_label": "Clerical", "bank": "Thekanal", "role": "‘Actual Recruitment is Much Less than the Indent Placed, Recruit More Clerks and CSA Staff’ AIBEA", "eligibility": "Please check the official notification.", "application_window": "News: 25 Dec 2026", "source_url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPeGx4bHByMHVPWXl1QVdFTWZHSExWX25HUEFTQ0ltbFZXU19EeC00RE5IMTYwNkQycDdfbDVnVkJfOFNNWG01WExmcmNyWHpZNnN5YzV1MGlySWxtZWxLZC00OWdDc0I3TDlwX3ZXRFZLS1lQVTNobTd2cVMxd1B1M21JZF9STU81LUh6LTA3bkRIZURrVVJhcXV6SHJjRmdrWXpJWlpRb1VSMFJXT3dRZHptXzRLOUtiN29DSnhBU2dqWlg5dl92NXdjb0N3UQ?oc=5"}, {"cadre": "SCALE_2", "cadre_label": "Scale II", "bank": "Bankersadda", "role": "IPPB Recruitment 2026-27 Out For 285 Junior Associates & Assistant Managers, Notification PDF Out", "eligibility": "Please check the official notification.", "application_window": "News: 22 Dec 2026", "source_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBSa3lLTHhqWHpSMGJhY2tJWmh1V1FYOC1KNGI3d1Q5NGpWZVRPMERjR09YWlhYZ3ppWXZPcl9BZ0U2SU41aWhjQ20xQVJKa2J6VFBNMVpJbEJacTZCbkV4TU8xcw?oc=5"}, {"cadre": "OTHER", "cadre_label": "General", "bank": "College Mentor", "role": "Cybersecurity Careers in India: Top Jobs, Courses and Colleges", "eligibility": "Please check the official notification.", "application_window": "News: 26 Dec 2026", "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQVHd2MHlMbFZWT3BJc0d3THF3TS03T28ySDB6VzltLWtLTFhKWF9OLVY1ZDZfUnZjelBNRHQtdlU2d0d6LXFhTHl3SmRYZUlvR0k3LVl2QUI2VlFnNlRYdjcwLUxyZmxUcGZGb05MMkdPcVZPMm9uWHdyc2JhbDlyQ1ljbVd0RjM4MUtrREJsMVRDYUFsWlZr?oc=5"}, {"cadre": "SCALE_1", "cadre_label": "Scale I", "bank": "The Times of India", "role": "J&K Bank PO admit card 2026 released at jkb.bank.in: Check direct link to download hall ticket here", "eligibility": "Please check the official notification.", "application_window": "News: 24 Dec 2026", "source_url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOMTdUWWRTdTJnRDJWR3U5VHEydzlXZWE0OXU2SjRhSXpjX0FnR3p4WlFBMERWUk1wVGtHQ2I3dkNXYmtoVDJ5Y2x2R3doczBneXdaRjdQZXlWMDJTeWRvTzcyRlFzaHloZG9iMHBDQ28xeFAtcjJCalhXakhzYWpydDFqbE5MRmV3TzlQcmZwdF9idERwMmxWd3ZmYlhDbVZQQXFyVFN0QU5Ub3hTLW45b1VfdzMzRVFvVENNUU8zT2c2RldjcnotM0F1VnAyS0U0bUxPRnh0cmhkUmRhLWhCQ3hlZGI5Snp2R2dSTS1HN3FpelgwYml2SEt0TVdqXzhjOXhsa9IBigJBVV95cUxPOFVkUDh6YXZnWjZMalR5RjdlVkFueEduVDB0Y2g1U3dfTEJ3UC1EQzlXcmRzdVFJckZoQWh0SXN6ZUw2SEZFQjBPREpyTzVpdWtfUWNSdmJzNmN0cVJoQ2lnNEF2c1Q1akVMaWlLWmx1MG1FRmZBaXNFRHhTdmtQQTFLb1JNYkd5VGJaVmNCMmZkVUQ2ZHItUG4xZGV2MzlaVm1wc0FMcm9CdDdPalBKdmFKTV9vMUlHbHJKZU9BMzNzZlNnTnpCTFoyUnRvNVJpTnFiX2tfUFFGWUZjbzFSNERWZXBKYzQ0dVo4djRFYjQ3aGdmTHFyaU5jenVYSk5aVTlKUEtYdWtXZw?oc=5"}, {"cadre": "SCALE_2", "cadre_label": "Scale II", "bank": "Hindustan Times", "role": "IPPB Recruitment 2027: Apply for 285 Assistant Manager and Junior Associate posts at ippbonline.bank.in, details here | Hindustan Times", "eligibility": "Please check the official notification.", "application_window": "News: 21 Dec 2026", "source_url": "https://news.google.com/rss/articles/CBMingJBVV95cUxQanpwU29sd3FzMk54N0xieVlBREFNaUJVVXR2N3RwVUhDeHl0RTVMWUN2M3BaVURfWFlPcEJQaTlYX2RDTkl6dk9URXdTY1EycUQ1c3lIVHhzckhwdndhUU03bFQtTmVyZTVLTVg1eEtWRWNqbXc1YzVsOUtnVVNCLW1UeTd4c3FTdnViU3psQnRWY1N5YXhTY0dOdXpfYnNhN0YxMGhITGktdkpVVDhTQ0xvS1FwZTRvQk9KSWt1amltdXM5T0dLZ2xKV1dzS1IzbktnalFROURKcU42dFp1WTg2UWI4a05sbjNwakpkX2pJUzFORUluN1NVT083aEZoOHNGYUkwdHhmMWFoZkozVnFIWF93NmN3TXdPUkVn0gGjAkFVX3lxTE81ckNQOEZJbklJMzZRQ0JjaDhnN01Zd19BcWtCUV9iTnN2MFRJV0hWbFcwRG9xU244c2JJTWhKMnNybmpPc05qMEZhOW5XLTJqckxSWExPb3pJalF5TldTQzdZTHRUMEp4WjQxb1FzUm1NMVkyWEFtWWotRUFkWFpLYk1TcWE0RlJTQ0ZsaHNIbXpYblpaTW04bk0zRUw0bzNURnRsU3B6V18yaG9RRWNzckdhN0FTd1NMU0hHNWRCRkxnaTBQeG13QUlZUHRHNFoxTkNFNGk0VFV1QmRsd19XYW53MmJYS1NTYkdMbGhNUnFsTXZNSF80M3VNWHR1cC0zc0o5bWEwTXdRMkRrTEJJVmRRajdWTHRsX0NVT01rZE03RQ?oc=5"}, {"cadre": "SCALE_2", "cadre_label": "Scale II", "bank": "Career Power", "role": "IPPB Recruitment 2026 Notification Out for 285 Junior Associate and Assistant Manager Posts, Apply Online Starts", "eligibility": "Please check the official notification.", "application_window": "News: 23 Dec 2026", "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSUQwX213RmpIcWtZUkhaVTUzcURSMUVIb3M2Z1F4Y1ozTmxZbnBJRGtIU1FMbWltdUl4TVZaWmg5eVhOS2poSXFfdDl0Y1Q3Q0dBV01hNzhPNWlzYi0zclI2MGFlbTRzc1hPUUNSeWVMa3AwU1FqYlVUWlhWQmdsOEpETW8xWEh0SXVjSVRwaXFVbmxkNldv?oc=5"}, {"cadre": "SCALE_2", "cadre_label": "Scale II", "bank": "Adda247", "role": "EXIM Bank Exam Date 2026, Check Exam Schedule for MT and Manager Posts", "eligibility": "Please check the official notification.", "application_window": "News: 22 Dec 2026", "source_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE01QTZYNmJ1VnJOV04zZWtHbkdGTnh0RDNWLTB6VmVhcTBULS1BU2NGNDl0ZDB0LTRDdGtNTEo1Nm9GNXlHSG9Yd1RRdWlvM3NsNnppeTJVclJNX3FKYmE5M000dXpNNGg3V0FMa04tUnRpSFU?oc=5"}, {"cadre": "OTHER", "cadre_label": "General", "bank": "Jagran Josh", "role": "Indian Navy SSC Officer Recruitment 2026: Notification Out for 270 Vacancies, Apply Online from January 1", "eligibility": "Please check the official notification.", "application_window": "News: 25 Dec 2026", "source_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQVlQ4RXFBenNxWVhmR1d3TTdUc3VzY1JnYThsQ2VmTnFHU19YVnFELXdMNk13V0JNdEVPOGgtdlp5bGxBZXR3dXM3T05LSHhKaFNud1lsaExHM1VFY01veHFnTTVKNWg1TGRWMXhjMm1SOFBjVmV1RHRzY2VBc0JRTi1VckNVSkU3b250N0E1TUNGNGlIb1k5bW1ublMxRWZsTDFkeGtNSXZHTVpDdVZickdJMjdodXp4eGlMdXNsRXE5M0RRN1lfWHA1ZmFEdVR6M0N6R0JhWG1CQ3FpNkJrZ3Q2N0JhdGfSAe4BQVVfeXFMT0ZJUFZCRDVmOHhVYmVHU0RtSkN1dGotSGtrcXp5VnVPQ21BRFhlcE9uVTBQYm9FQWhqWUx4bjBBRnJsR2t2STVkVTBzbVV5alBKWVdUWW9HTFphem10WVZXbzJ4aWJKbkVJSUo1RWozVGVrWXlHUndWbEJwSkpTYXRtWjZfamRLRU02UGs4VFNRWlk5cFFBV2Vsc0dKX0NmV1FXWDFHRkx5Qkt1bU4zOVotN2V6R2c3UjhPN1RXT3lVZTdPR1RrTDM2SHhmUDc4YVc0RktraWVjWW9QY1lGZlNqaUxabko2YXhXLXREUQ?oc=5"}, {"cadre": "OTHER", "cadre_label": "General", "bank": "Adda247", "role": "RBI Grade A Notification 2026 Out, Apply Online Ends Today For 40 Officer Posts", "eligibility": "Please check the official notification.", "application_window": "News: 24 Dec 2026", "source_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1BaVcyOTkwTG1vUVBXWFNEMXJ3ZGE1dVVRaTk0aVdFelhiODRSNlZxbHE1SlFpTUQzODF2bklGNVlqVHQ2SlRnZkVCZHQzY0lnaGZYQWliNGg3OWlHNkZiME5ELW9TLWdacXh2enZrWllkUDlFVUtZUA?oc=5"}, {"cadre": "CLERICAL", "cadre_label": "Clerical", "bank": "Career Power", "role": "IBPS Clerk Vacancy 2026 Increased to 14353, Check Revised State-wise and Bank-wise Details", "eligibility": "Please check the official notification.", "application_window": "News: 23 Dec 2026", "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9vdF9uRnZCTUo5UElpdXo1UVdPekZfemV5RllPeldpWk1wMThHU3FWVXp2Y2pBLTRnWGZsSkpzT1Jkb1JnOVJXN2tfaWQ1UUh1UHBzZG53bGNkZlU2Z3NJLUxvTzgtcGh6OHY0?oc=5"}, {"cadre": "OTHER", "cadre_label": "General", "bank": "Career Power", "role": "RBI Grade A Apply Online 2026 Last Date Today, Submit Application for 40 Posts", "eligibility": "Please check the official notification.", "application_window": "News: 24 Dec 2026", "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5VRDFaUERCb0l5OVRWMEpuVlRwQjRHMXQyalFKZWJFT0J5U2gxVVNMVFNhVW1PbmxKRFlud0twMGRkTHJDWVJDWkJfM1p1UllZeUVCSGVDNVlnaTJwbE9MT3NfUDZhazNhTW9YTmtR?oc=5"}, {"cadre": "OTHER", "cadre_label": "General", "bank": "Adda247", "role": "Punjab and Sind Bank SO Exam Date 2026, Check Written Exam Schedule", "eligibility": "Please check the official notification.", "application_window": "News: 22 Dec 2026", "source_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5XNTJoZ3BVVktjRkU2ajB3WFl6Wm5zSWZOQmVfUEhCY21SbXFkMm1QUVR2czZWOVRFUE1rYnlfR0NIX2F0ZV9VRHdZWWZxQlFRUTNHbmtJd1hXUi1kelg3SE5YcmsyVEM3M09zaEZaZzFXRlk?oc=5"}, {"cadre": "CLERICAL", "cadre_label": "Clerical", "bank": "Adda247", "role": "IBPS Clerk Mains Exam Date 2026 Out, Check 27 December Exam Schedule, Revised Vacancy", "eligibility": "Please check the official notification.", "application_window": "News: 23 Dec 2026", "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTFAzQktjbG5va2stZkVIdXVzTEJ5dzNlamlDdHN5UEpqUDdZbHh4VWVDWUV5THJFYVN2NW5PNTBXTVliRVpxRXlBVHIzaWs3dWVxVmpXS2JYLTlnc1ExYVU3bThxMEhUQl9MLWs1M3ZmSDAwUQ?oc=5"}];
+
+    let allVacancies = [...FALLBACK_VACANCIES];
+    let currentCadre = "ALL";
+    let jobQuery = "";
+
+    function renderJobs() {
+      const grid = document.getElementById("jobs-grid");
+      const q = jobQuery.trim().toLowerCase();
+
+      const list = allVacancies.filter(j => {
+        const cadreOk = currentCadre === "ALL" || j.cadre === currentCadre;
+        if (!cadreOk) return false;
+        if (!q) return true;
+        return `${j.cadre_label} ${j.bank} ${j.role} ${j.eligibility} ${j.application_window}`.toLowerCase().includes(q);
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="state-msg">No banking openings match this cadre or search filter.</div>`;
+        return;
       }
 
-      document.querySelectorAll('.cadre-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.cadre-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          activeCadre = btn.dataset.cadre;
+      grid.innerHTML = list.map(j => `
+        <article class="job-card">
+          <div>
+            <div class="job-top">
+              <span class="cadre-pill">${escapeHtml(j.cadre_label)}</span>
+              <span class="window-tag">${escapeHtml(j.application_window)}</span>
+            </div>
+            <div class="job-bank" style="margin-top: 10px;">${escapeHtml(j.bank)}</div>
+            <h3 class="job-role" style="margin-top: 4px;">${escapeHtml(j.role)}</h3>
+          </div>
+          <div class="job-meta"><strong>Eligibility:</strong> ${escapeHtml(j.eligibility)}</div>
+          <div class="job-foot">
+            <span>Verify official PDF &amp; cut-off dates</span>
+            <a class="source-link" href="${escapeHtml(j.source_url)}" target="_blank" rel="noopener noreferrer">Official Portal ↗</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    async function loadVacancies() {
+      const label = document.getElementById("vacancies-sync-label");
+      try {
+        const { data, error } = await db
+          .from("bank_vacancies")
+          .select("*")
+          .eq("is_active", true)
+          .order("sort_order", { ascending: true });
+
+        if (!error && Array.isArray(data) && data.length > 0) {
+          allVacancies = data;
+          label.textContent = `FinchGrid Live • ${data.length} Active Cadre Tracks`;
           renderJobs();
-        });
-      });
-
-      document.getElementById('job-search').addEventListener('input', e => {
-        jobQuery = e.target.value;
-        renderJobs();
-      });
-
-      // Briefs filter & grid
-      let activeCat = 'ALL';
-      let briefQuery = '';
-
-      function renderBriefs() {
-        const grid = document.getElementById('briefs-grid');
-        const q = briefQuery.trim().toLowerCase();
-        const filtered = FALLBACK_BRIEFS.filter(b => {
-          const catOk = activeCat === 'ALL' || b.category === activeCat;
-          const textOk = !q || `${b.title} ${b.points.join(' ')} ${b.figures} ${b.tags.join(' ')}`.toLowerCase().includes(q);
-          return catOk && textOk;
-        });
-
-        document.getElementById('stat-total').textContent = String(FALLBACK_BRIEFS.length);
-        document.getElementById('stat-rbi').textContent = String(FALLBACK_BRIEFS.filter(b => b.category === 'RBI').length);
-        document.getElementById('stat-markets').textContent = String(FALLBACK_BRIEFS.filter(b => b.category === 'SEBI' || b.category === 'TREASURY').length);
-
-        if (!filtered.length) {
-          grid.innerHTML = '<div class="state-msg">No executive briefs match your current filter.</div>';
           return;
         }
+      } catch (_) {}
+      renderJobs();
+    }
 
-        grid.innerHTML = filtered.map(b => `
+    document.querySelectorAll(".cadre-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cadre-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCadre = btn.dataset.cadre;
+        renderJobs();
+      });
+    });
+
+    document.getElementById("job-search").addEventListener("input", e => {
+      jobQuery = e.target.value;
+      renderJobs();
+    });
+
+    // Hindi -> English Translation Helper for Legacy PIB Rows
+    const translationCache = new Map();
+    function hasDevanagari(str) {
+      return /[\u0900-\u097F]/.test(String(str || ""));
+    }
+
+    function itemHasDevanagari(item) {
+      return hasDevanagari(item.title) ||
+        hasDevanagari(item.key_figures) ||
+        hasDevanagari(item.exam_takeaway) ||
+        (Array.isArray(item.ai_summary) && item.ai_summary.some(hasDevanagari)) ||
+        (Array.isArray(item.tags) && item.tags.some(hasDevanagari));
+    }
+
+    async function toEnglishText(text) {
+      const clean = String(text || "").trim();
+      if (!clean || !hasDevanagari(clean)) return clean;
+      if (translationCache.has(clean)) return translationCache.get(clean);
+
+      try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=hi&tl=en&dt=t&q=${encodeURIComponent(clean)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const translated = Array.isArray(data?.[0])
+          ? data[0].map(part => part[0] || "").join("").trim()
+          : clean;
+        const result = translated || clean;
+        translationCache.set(clean, result);
+        return result;
+      } catch (_) {
+        return clean;
+      }
+    }
+
+    async function normalizeItemToEnglish(item) {
+      if (!itemHasDevanagari(item)) return item;
+      const title = await toEnglishText(item.title);
+      const keyFigures = await toEnglishText(item.key_figures);
+      const takeaway = await toEnglishText(item.exam_takeaway);
+      const summary = Array.isArray(item.ai_summary)
+        ? await Promise.all(item.ai_summary.map(b => toEnglishText(b)))
+        : [];
+      const tags = Array.isArray(item.tags)
+        ? await Promise.all(item.tags.map(t => toEnglishText(t)))
+        : [];
+
+      return { ...item, title, key_figures: keyFigures, exam_takeaway: takeaway, ai_summary: summary, tags };
+    }
+
+    // Live RSS Fallback Feed Fetcher when DB lacks current-day entries
+    const LIVE_RSS_FEEDS = [
+      {
+        url: "https://bfsi.economictimes.indiatimes.com/rss/banking",
+        source_type: "NEWS",
+        regulator_or_outlet: "ET BFSI Banking",
+        tags: ["Banking", "BFSI", "India"]
+      },
+      {
+        url: "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+        source_type: "GOVT",
+        regulator_or_outlet: "PIB Finance",
+        tags: ["PIB", "MinistryOfFinance", "Policy"]
+      },
+      {
+        url: "https://www.rbi.org.in/pressreleases_rss.xml",
+        source_type: "REGULATOR",
+        regulator_or_outlet: "RBI Press Releases",
+        tags: ["RBI", "Regulation", "Banking"]
+      }
+    ];
+
+    function stripHtmlTags(html) {
+      const div = document.createElement("div");
+      div.innerHTML = String(html || "");
+      return (div.textContent || div.innerText || "").replace(/\s+/g, " ").trim();
+    }
+
+    async function fetchLiveRssSupplement(existingItems) {
+      const existingTitles = new Set(existingItems.map(x => String(x.title || "").trim().toLowerCase()));
+      const existingUrls = new Set(existingItems.map(x => String(x.source_url || "").trim().toLowerCase()));
+      const supplemented = [];
+
+      await Promise.allSettled(LIVE_RSS_FEEDS.map(async feed => {
+        try {
+          const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`;
+          const res = await fetch(apiUrl, { cache: "no-store" });
+          const json = await res.json();
+          if (json?.status !== "ok" || !Array.isArray(json.items)) return;
+
+          json.items.slice(0, 8).forEach(entry => {
+            const title = stripHtmlTags(entry.title);
+            const link = String(entry.link || "").trim();
+            if (!title) return;
+            if (existingTitles.has(title.toLowerCase()) || (link && existingUrls.has(link.toLowerCase()))) return;
+
+            const desc = stripHtmlTags(entry.description || entry.content || "");
+            const snippet = desc.length > 220 ? desc.slice(0, 217) + "..." : desc;
+            const pubDate = entry.pubDate ? new Date(entry.pubDate.replace(" ", "T") + "Z") : new Date();
+            const validIso = Number.isNaN(pubDate.getTime()) ? new Date().toISOString() : pubDate.toISOString();
+
+            existingTitles.add(title.toLowerCase());
+            if (link) existingUrls.add(link.toLowerCase());
+
+            supplemented.push({
+              title,
+              source_type: feed.source_type,
+              regulator_or_outlet: feed.regulator_or_outlet,
+              published_at: validIso,
+              source_url: link || feed.url,
+              ai_summary: snippet ? [snippet] : [],
+              key_figures: "None mentioned",
+              exam_takeaway: "",
+              tags: feed.tags
+            });
+          });
+        } catch (_) {}
+      }));
+
+      return supplemented;
+    }
+
+    // Morning Brief Quiz
+    const BASE_QUIZ_BANK = [
+      {
+        topic: "Sovereign Yield Curve",
+        question: "Which sovereign tenor in the India Treasury & G-Sec curve typically serves as the long-term benchmark yield rather than a short-term money-market Treasury Bill?",
+        options: ["10-Year G-Sec", "91-Day T-Bill", "182-Day T-Bill", "364-Day T-Bill"],
+        answer: 0,
+        explanation: "91-day, 182-day, and 364-day instruments are short-term Government of India Treasury Bills, while the 10-Year G-Sec acts as the benchmark sovereign bond."
+      },
+      {
+        topic: "Capital Markets & Banking",
+        question: "Which Indian regulator oversees securities and capital market intermediaries, while the Reserve Bank of India regulates commercial banks and monetary operations?",
+        options: ["SEBI (Securities and Exchange Board of India)", "IRDAI", "PFRDA", "IFSCA"],
+        answer: 0,
+        explanation: "SEBI regulates securities and capital markets, whereas the RBI regulates banking, payments, and monetary policy in India."
+      },
+      {
+        topic: "Fiscal & Policy Releases",
+        question: "Where do official press releases and policy announcements from Union Ministries, including the Ministry of Finance, get published centrally by the Government of India?",
+        options: ["Press Information Bureau (PIB)", "National Stock Exchange (NSE)", "Clearing Corporation of India (CCIL)", "Association of Mutual Funds (AMFI)"],
+        answer: 0,
+        explanation: "The Press Information Bureau (PIB) is the nodal agency of the Government of India for disseminating official ministerial releases."
+      },
+      {
+        topic: "Bullion Standards",
+        question: "In standard Indian bullion quoting, what purity level corresponds to 24-karat fine gold?",
+        options: ["999 fineness", "750 fineness", "585 fineness", "833 fineness"],
+        answer: 0,
+        explanation: "24-karat gold corresponds to 99.9% purity (999 fineness), whereas 22-karat gold corresponds to 91.6% purity (916 hallmark)."
+      }
+    ];
+
+    let activeQuizQuestions = [];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuizFromCirculars(items) {
+      const pool = [...BASE_QUIZ_BANK];
+      const validItems = (items || []).filter(x => x && x.title && x.regulator_or_outlet);
+
+      if (validItems.length >= 4) {
+        const picked = shuffleArray(validItems)[0];
+        const otherOutlets = [...new Set(
+          validItems.map(x => x.regulator_or_outlet).filter(o => o && o !== picked.regulator_or_outlet)
+        )];
+        const fallbackOutlets = ["RBI Press Releases", "SEBI", "PIB Finance", "ET Banking & Finance"]
+          .filter(o => o !== picked.regulator_or_outlet);
+
+        const distractors = shuffleArray([...otherOutlets, ...fallbackOutlets]).slice(0, 3);
+        if (distractors.length === 3) {
+          const shortTitle = picked.title.length > 105 ? picked.title.slice(0, 102) + "..." : picked.title;
+          const opts = shuffleArray([picked.regulator_or_outlet, ...distractors]);
+          pool.push({
+            topic: "Today's Brief Check",
+            question: `According to FinLedger's published briefs, which source/outlet covered: "${shortTitle}"?`,
+            options: opts,
+            answer: opts.indexOf(picked.regulator_or_outlet),
+            explanation: `This brief was filed under ${picked.regulator_or_outlet}.`
+          });
+        }
+      }
+
+      activeQuizQuestions = shuffleArray(pool).slice(0, 5);
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-questions");
+      const banner = document.getElementById("score-banner");
+      banner.classList.remove("show");
+      banner.textContent = "";
+
+      container.innerHTML = activeQuizQuestions.map((q, qIdx) => {
+        const optionsHtml = q.options.map((opt, oIdx) => `
+          <label class="q-option">
+            <input type="radio" name="quiz_q_${qIdx}" value="${oIdx}" />
+            <span>${escapeHtml(opt)}</span>
+          </label>
+        `).join("");
+
+        return `
+          <div class="q-card" id="q-card-${qIdx}">
+            <div class="q-top">
+              <span class="q-badge">Question ${qIdx + 1} • ${escapeHtml(q.topic)}</span>
+            </div>
+            <div class="q-prompt">${escapeHtml(q.question)}</div>
+            <div class="q-options">${optionsHtml}</div>
+            <div class="q-feedback" id="q-feedback-${qIdx}"></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      const total = activeQuizQuestions.length;
+
+      activeQuizQuestions.forEach((q, qIdx) => {
+        const card = document.getElementById(`q-card-${qIdx}`);
+        const fb = document.getElementById(`q-feedback-${qIdx}`);
+        const selected = document.querySelector(`input[name="quiz_q_${qIdx}"]:checked`);
+        const chosenIdx = selected ? Number(selected.value) : -1;
+
+        card.classList.remove("correct", "incorrect");
+
+        if (chosenIdx === q.answer) {
+          score += 1;
+          card.classList.add("correct");
+          fb.textContent = `Correct — ${q.explanation}`;
+        } else {
+          card.classList.add("incorrect");
+          const rightText = q.options[q.answer];
+          fb.textContent = chosenIdx === -1
+            ? `Unanswered — Correct answer: ${rightText}. ${q.explanation}`
+            : `Not quite — Correct answer: ${rightText}. ${q.explanation}`;
+        }
+      });
+
+      const pct = total ? Math.round((score / total) * 100) : 0;
+      const banner = document.getElementById("score-banner");
+      let remark = "Good start — review the briefs below and try another set.";
+      if (pct >= 80) remark = "Sharp desk command — your regulatory & market recall is spot-on.";
+      else if (pct >= 60) remark = "Solid grasp — you are catching key RBI, policy, and market details.";
+
+      banner.innerHTML = `<strong>Score: ${score} / ${total} (${pct}%)</strong> — ${escapeHtml(remark)}`;
+      banner.classList.add("show");
+    }
+
+    document.getElementById("submit-quiz-btn").addEventListener("click", gradeQuiz);
+    document.getElementById("new-quiz-btn").addEventListener("click", () => buildQuizFromCirculars(allCirculars));
+
+    // Circulars Feed
+    let allCirculars = [];
+    let currentFilter = "ALL";
+    let searchQuery = "";
+
+    function formatDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function updateStats(items) {
+      document.getElementById("stat-total").textContent = items.length;
+      document.getElementById("stat-reg").textContent = items.filter(x => x.source_type === "REGULATOR").length;
+      document.getElementById("stat-govt").textContent = items.filter(x => x.source_type === "GOVT").length;
+      document.getElementById("stat-news").textContent = items.filter(x => x.source_type === "NEWS").length;
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cards-grid");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = allCirculars.filter(item => {
+        const matchesType = currentFilter === "ALL" || item.source_type === currentFilter;
+        if (!matchesType) return false;
+        if (!q) return true;
+        const hay = [
+          item.title,
+          item.regulator_or_outlet,
+          item.key_figures,
+          item.exam_takeaway,
+          ...(Array.isArray(item.ai_summary) ? item.ai_summary : []),
+          ...(Array.isArray(item.tags) ? item.tags : [])
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="state-msg">No matching briefs found for this filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const bullets = Array.isArray(item.ai_summary) && item.ai_summary.length
+          ? `<ul class="summary-list">${item.ai_summary.map(b => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
+          : "";
+
+        const figures = item.key_figures && item.key_figures !== "None mentioned"
+          ? `<div class="figures-box"><strong>Key Figures &amp; Limits</strong>${escapeHtml(item.key_figures)}</div>`
+          : "";
+
+        const takeaway = item.exam_takeaway
+          ? `<div class="takeaway"><strong>Compliance &amp; Exam Takeaway</strong>${escapeHtml(item.exam_takeaway)}</div>`
+          : "";
+
+        const tags = Array.isArray(item.tags)
+          ? item.tags.map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join("")
+          : "";
+
+        return `
           <article class="card">
             <div>
               <div class="card-meta">
-                <span class="badge">${b.category}</span>
-                <span class="date-text">${b.date}</span>
+                <span class="badge">${escapeHtml(item.regulator_or_outlet)}</span>
+                <span class="date-text">${formatDate(item.published_at)}</span>
               </div>
-              <h2 class="card-title">${b.title}</h2>
-              <ul class="summary-list" style="margin-top:10px;">
-                ${b.points.map(p => `<li>${p}</li>`).join('')}
-              </ul>
+              <h2 class="card-title">${escapeHtml(item.title)}</h2>
             </div>
-            <div style="display:flex;flex-direction:column;gap:10px;">
-              <div class="figures-box"><strong>Key Figures</strong>${b.figures}</div>
-              <div class="takeaway"><strong>Desk Takeaway</strong>${b.takeaway}</div>
-              <div class="card-footer">
-                <div class="tags">${b.tags.map(t => `<span class="tag">#${t}</span>`).join('')}</div>
-              </div>
+
+            ${bullets}
+            ${figures}
+            ${takeaway}
+
+            <div class="card-footer">
+              <div class="tags">${tags}</div>
+              <a class="source-link" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener noreferrer">
+                Official Source ↗
+              </a>
             </div>
           </article>
-        `).join('');
-      }
+        `;
+      }).join("");
+    }
 
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          activeCat = btn.dataset.category;
-          renderBriefs();
-        });
+    function sortByLatest(items) {
+      return [...items].sort((a, b) => {
+        const ta = a.published_at ? new Date(a.published_at).getTime() : 0;
+        const tb = b.published_at ? new Date(b.published_at).getTime() : 0;
+        return (Number.isNaN(tb) ? 0 : tb) - (Number.isNaN(ta) ? 0 : ta);
+      });
+    }
+
+    async function loadCirculars() {
+      const statusEl = document.getElementById("sync-status");
+      const grid = document.getElementById("cards-grid");
+
+      const { data, error } = await db
+        .from("circulars")
+        .select("*")
+        .order("published_at", { ascending: false, nullsFirst: false })
+        .limit(100);
+
+      let rawItems = (!error && Array.isArray(data)) ? data : [];
+
+      // Check if today's briefs exist in DB; if not, pull live RSS feeds automatically
+      const todayKey = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+      const hasTodayInDb = rawItems.some(item => {
+        if (!item.published_at) return false;
+        const d = new Date(item.published_at);
+        return !Number.isNaN(d.getTime()) && d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }) === todayKey;
       });
 
-      document.getElementById('brief-search').addEventListener('input', e => {
-        briefQuery = e.target.value;
-        renderBriefs();
-      });
-
-      async function initSync() {
-        const statusEl = document.getElementById('sync-status');
-        if (!window.supabase || SUPABASE_URL.startsWith('YOUR_') || SUPABASE_ANON_KEY.startsWith('YOUR_')) {
-          statusEl.textContent = 'Demo Snapshot Ready';
-          return;
-        }
-        try {
-          const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-          const { error } = await client.from('peer_bank_results').select('bank_name').limit(1);
-          statusEl.textContent = error ? 'Fallback Active' : 'FinchGrid Live';
-        } catch (_) {
-          statusEl.textContent = 'Fallback Active';
-        }
+      if (!hasTodayInDb || error) {
+        const liveRssItems = await fetchLiveRssSupplement(rawItems);
+        rawItems = [...liveRssItems, ...rawItems];
       }
 
-      renderPeerTable();
-      renderJobs();
-      renderBriefs();
-      initSync();
-    })();
+      if (error && rawItems.length === 0) {
+        statusEl.textContent = "Feed Error";
+        grid.innerHTML = `<div class="state-msg">Could not load briefs: ${escapeHtml(error.message)}</div>`;
+        buildQuizFromCirculars([]);
+        return;
+      }
+
+      // Render immediately without blocking on legacy Hindi translation
+      allCirculars = sortByLatest(rawItems);
+      statusEl.textContent = `Live • ${allCirculars.length} Briefs`;
+      updateStats(allCirculars);
+      renderCards();
+      buildQuizFromCirculars(allCirculars);
+
+      // Translate any Devanagari items asynchronously in background and re-render once done
+      if (allCirculars.some(itemHasDevanagari)) {
+        const translated = await Promise.all(allCirculars.map(normalizeItemToEnglish));
+        allCirculars = sortByLatest(translated);
+        renderCards();
+      }
+    }
+
+    document.querySelectorAll(".filter-btn[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn[data-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderCards();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    renderPeerTable();
+    loadPeerPerformance();
+    renderJobs();
+    buildQuizFromCirculars([]);
+    syncRatesInBackground();
+    loadCirculars();
+
+    // Auto-refresh briefs and live rates every 5 minutes
+    setInterval(() => {
+      loadCirculars();
+      syncRatesInBackground();
+    }, 5 * 60 * 1000);
   </script>
 </body>
 </html>
+<script>
+(function () {
+  const grid = document.getElementById("jobs-grid");
+  if (!grid) return;
+
+  const clean = (v) =>
+    String(v || "")
+      .toLowerCase()
+      .replace(/\b(recruitment|notification|apply online|vacancy|vacancies|official|portal|source|view|more)\b/g, " ")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+
+  function dedupeDomJobs() {
+    const seen = new Set();
+    const cards = Array.from(grid.children);
+    for (const card of cards) {
+      if (card.dataset.dedupeHidden === "1") continue;
+      const bank = clean(card.querySelector(".job-bank")?.textContent);
+      const cadre = clean(card.querySelector(".cadre-pill")?.textContent);
+      const role = clean(card.querySelector(".job-role")?.textContent);
+      const win = clean(card.querySelector(".window-tag")?.textContent);
+      const fallback = clean(card.textContent).slice(0, 120);
+      const key = [bank, cadre, role, win].filter(Boolean).join("|") || fallback;
+      if (!key) continue;
+      if (seen.has(key)) {
+        card.style.display = "none";
+        card.dataset.dedupeHidden = "1";
+      } else {
+        seen.add(key);
+      }
+    }
+  }
+
+  dedupeDomJobs();
+  new MutationObserver(() => {
+    for (const card of grid.children) {
+      if (card.dataset.dedupeHidden === "1") card.dataset.dedupeHidden = "";
+    }
+    dedupeDomJobs();
+  }).observe(grid, { childList: true, subtree: true });
+})();
+</script>
